@@ -1563,3 +1563,15 @@ Add newest entries first.
   - Verify encrypted, malformed, Unicode/CJK, scanned, rotated, mixed-size, and large PDFs.
   - Verify PNG, JPEG, and WebP through the existing image encoder and independent viewers.
   - Reassess resource limits on representative desktop and mobile devices.
+
+
+### 2026-11-28 — Phase 9 manual browser QA harness
+- Status: Harness added; real-file browser verification pending.
+- Changes:
+  - Added `tests/browser-pdf-to-image.html` and `tests/browser-pdf-to-image.js`.
+  - The harness lets the owner select a local PDF, inspect page count and first-page metadata, render a chosen page at supported DPI values, and export PNG/JPEG/WebP through the existing `convertImageDataToFormat()` service.
+  - Added an in-memory password prompt, cancellation control, progress status, preview/download, and document/Object URL cleanup.
+  - Added `docs/PHASE_9_ENGINE_QA.md` with required PDF fixture coverage, worker checks, local asset checks, privacy checks, and production-preview checks.
+- Verification:
+  - Automated CI remains green on the engine checkpoint before this harness addition.
+  - The harness has not yet been run in a real browser. User QA is required for real PDFs and worker/asset behavior.
