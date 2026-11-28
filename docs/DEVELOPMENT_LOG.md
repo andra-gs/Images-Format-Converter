@@ -1469,3 +1469,30 @@ Add newest entries first.
   - Transparent background remains disabled pending its independent verification gate.
 - Next step:
   - Open the final UI integration PR from `phase-8-pdf-ui` to `main` for maintainer review. Do not push feature work directly to `main`.
+
+
+### 2026-11-28 — Phase 9 PDF to Image engine initial implementation
+- Status: Initial implementation committed to `phase-9-pdf-engine`; automated CI verification pending.
+- Changes:
+  - Added `createPdfToImageEngine()` with an injectable PDF.js adapter and the public `openPdfDocument()` entry point.
+  - Added local PDF.js core-worker configuration through Vite's `?url` asset import.
+  - Implemented local Blob validation, PDF header validation, file/page-count limits, page metadata, intrinsic rotation handling, sequential one-page rendering, DPI validation, raster limit checks before Canvas allocation, progress callbacks, password prompt/retry/cancel bridging, AbortSignal cancellation, typed errors, and idempotent document cleanup.
+  - Added mocked-adapter tests for loading, validation, page metadata, rotation, rendering, limits, password flow, cancellation, callback isolation, and cleanup.
+- Files changed:
+  - `src/js/documents/pdf-to-image.js`
+  - `src/js/documents/pdfjs-runtime.js`
+  - `tests/pdf-to-image.test.js`
+  - `docs/PHASE_9_API_CONTRACT.md`
+  - `docs/DEVELOPMENT_ROADMAP.md`
+  - `docs/DEVELOPMENT_LOG.md`
+  - `.github/workflows/phase-9-pdf-to-image.yml`
+- Verification:
+  - Dependency installation and the existing full suite/build were previously reported successful by the owner before engine implementation.
+  - The new engine tests and production build have not yet been verified in CI at this checkpoint.
+  - Real-PDF browser testing has not been performed.
+- Remaining work:
+  - Verify the Vite worker output and PDF.js runtime in production build.
+  - Verify CMap, standard-font, ICC, and WASM asset requirements using real fixtures.
+  - Add and run a browser harness against ordinary, rotated, mixed-size, encrypted, malformed, Unicode, and large PDFs.
+  - Confirm the existing image encoder bridge for PNG, JPEG, and WebP in the browser.
+  - Reassess provisional memory and resource limits on representative devices.

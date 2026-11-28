@@ -489,7 +489,7 @@ Remaining gates and constraints:
 
 ### Phase 9: PDF to Image
 
-**Status: In progress.** API and ownership boundaries are agreed in principle. Farrel's proposed 200-page document limit is accepted provisionally. Other resource limits and the PDF.js runtime/asset strategy remain subject to technical and real-device verification. Engine work is on `phase-9-pdf-engine`; UI work is owned separately by Farrel. No PDF.js loading or page-rendering implementation is complete yet.
+**Status: In progress.** API and ownership boundaries are agreed. The initial PDF.js loading and page-rendering engine is implemented on `phase-9-pdf-engine`; automated verification is pending. Farrel owns the separate UI branch. Resource limits, worker emission, supporting assets, browser compatibility, and real-device memory behavior still require verification.
 
 **Current decisions:**
 - One PDF document may contain up to 200 pages, provisionally.
