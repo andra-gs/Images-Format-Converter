@@ -1575,3 +1575,13 @@ Add newest entries first.
 - Verification:
   - Automated CI remains green on the engine checkpoint before this harness addition.
   - The harness has not yet been run in a real browser. User QA is required for real PDFs and worker/asset behavior.
+
+
+### 2026-11-28 — Phase 9 browser harness CI validation
+- Status: Harness files committed; CI passed. Manual browser QA remains open.
+- GitHub Actions run #8 completed successfully on commit `6c83c8b561f3e2dccf6e10fd631129e9fcf581f5`.
+- Results:
+  - `npm ci`: passed.
+  - `npm test`: 204/204 passed, 0 failed.
+  - `npm run build`: passed.
+- The CI run validates syntax and integration with the existing project test/build pipeline. It does not replace real-browser testing with representative PDFs.
