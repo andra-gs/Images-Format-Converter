@@ -191,6 +191,20 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
   const exportObjectUrls = [];
   const exportSettings = { format: "png", dpi: 150, quality: 0.85 };
   const exportLimits = { maxDimension: 8192, maxPixelsPerPage: 16_000_000, maxPixelsPerJob: 100_000_000 };
+  const pendingDestroyEntries = new Set();
+  const exportLockedSections = [
+    $(".pdf-upload-card"),
+    $(".pdf-documents-card"),
+    $(".pdf-pages-card"),
+    $(".pdf-export-card")
+  ].filter(Boolean);
+
+  const setExportInteractionLock = (locked) => {
+    for (const section of exportLockedSections) {
+      section.inert = locked;
+      section.setAttribute("aria-busy", String(locked));
+    }
+  };
 
   const formatBytes = (bytes) => bytes < 1024 ** 2
     ? `${(bytes / 1024).toFixed(1)} KB`
@@ -528,6 +542,11 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
     if (isLoading || isPreviewing || isExporting) return;
     const selected = getSelectedPages();
     if (!selected.length) return;
+    const exportPlan = selected.map((page) => ({
+      page: { ...page, info: { ...page.info } },
+      entry: documents.find((item) => item.id === page.documentId)
+    }));
+    const settings = { ...exportSettings };
     renderExportConfiguration();
     if ($("#pdf-export-validation").dataset.state === "error") {
       exportFeedback.textContent = "The current export settings exceed the raster limits. Reduce the DPI or select fewer pages.";
@@ -538,6 +557,7 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
 
     clearExportResults();
     isExporting = true;
+    setExportInteractionLock(true);
     exportController = new AbortController();
     const { signal } = exportController;
     exportCancelButton.hidden = false;
@@ -552,10 +572,9 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
     const errors = [];
     let completed = 0;
     try {
-      for (let index = 0; index < selected.length; index += 1) {
+      for (let index = 0; index < exportPlan.length; index += 1) {
         if (signal.aborted) break;
-        const page = selected[index];
-        const entry = documents.find((item) => item.id === page.documentId);
+        const { page, entry } = exportPlan[index];
         if (!entry) {
           errors.push(`Page ${page.pageNumber}: its PDF document is no longer available.`);
           exportProgressBar.value = index + 1;
@@ -566,7 +585,7 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
         try {
           exportProgressLabel.textContent = `Rendering page ${index + 1} of ${selected.length}…`;
           rendered = await entry.session.renderPage(page.pageNumber, {
-            dpi: exportSettings.dpi,
+            dpi: settings.dpi,
             signal,
             onProgress() {
               exportProgressLabel.textContent = `Rendering page ${index + 1} of ${selected.length}…`;
@@ -574,10 +593,10 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
           });
           if (signal.aborted) break;
 
-          const options = exportSettings.format === "png"
+          const options = settings.format === "png"
             ? {}
-            : { quality: exportSettings.quality, backgroundColor: "#ffffff" };
-          const encoded = await convertImageDataToFormat(rendered.imageData, exportSettings.format, options);
+            : { quality: settings.quality, backgroundColor: "#ffffff" };
+          const encoded = await convertImageDataToFormat(rendered.imageData, settings.format, options);
           if (signal.aborted) break;
 
           const filename = makeOutputName(page, entry);
@@ -606,6 +625,7 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
       const wasCancelled = signal.aborted;
       exportController = null;
       isExporting = false;
+      setExportInteractionLock(false);
       exportCancelButton.hidden = true;
       exportProgressBar.value = wasCancelled ? completed : selected.length;
       exportProgressLabel.textContent = wasCancelled
@@ -633,10 +653,17 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
       updateSummary();
       renderDocuments();
       renderPages();
+      const pendingEntries = [...pendingDestroyEntries];
+      pendingDestroyEntries.clear();
+      await Promise.all(pendingEntries.map(destroyDocument));
     }
   };
 
   const destroyDocument = async (entry) => {
+    if (isExporting) {
+      pendingDestroyEntries.add(entry);
+      return;
+    }
     try {
       await entry.session?.destroy();
     } catch (error) {
@@ -771,6 +798,7 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
   dropzone.addEventListener("drop", (event) => addFiles(event.dataTransfer.files));
 
   documentList.addEventListener("click", (event) => {
+    if (isLoading || isPreviewing || isExporting) return;
     const button = event.target.closest("[data-remove-document]");
     if (button) removeDocument(Number(button.dataset.removeDocument));
   });
@@ -825,16 +853,19 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
   exportCancelButton.addEventListener("click", () => exportController?.abort());
 
   $("#pdf-output-format").addEventListener("change", (event) => {
+    if (isLoading || isPreviewing || isExporting) return;
     clearPreview();
     exportSettings.format = event.target.value;
     renderExportConfiguration();
   });
   $("#pdf-output-dpi").addEventListener("input", (event) => {
+    if (isLoading || isPreviewing || isExporting) return;
     clearPreview();
     exportSettings.dpi = Number(event.target.value);
     renderExportConfiguration();
   });
   $("#pdf-output-quality").addEventListener("input", (event) => {
+    if (isLoading || isPreviewing || isExporting) return;
     clearPreview();
     exportSettings.quality = Number(event.target.value) / 100;
     renderExportConfiguration();
