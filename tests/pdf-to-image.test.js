@@ -162,10 +162,7 @@ test("renders one page at the requested DPI and releases its temporary canvas", 
     canvasFactory: canvases
   }).openPdfDocument(makePdfFile());
 
-  const rendered = await session.renderPage(2, { dpi: 72 }).catch((error) => {
-    console.error("PDF_RENDER_DEBUG", error.cause?.stack || error.cause || error.stack);
-    throw error;
-  });
+  const rendered = await session.renderPage(2, { dpi: 72 });
   assert.equal(rendered.pageNumber, 2);
   assert.equal(rendered.dpi, 72);
   assert.equal(rendered.width, 612);

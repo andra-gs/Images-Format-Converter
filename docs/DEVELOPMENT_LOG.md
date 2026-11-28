@@ -1534,3 +1534,10 @@ Add newest entries first.
 - The second CI run caught a duplicate `renderInProgress` declaration introduced while applying the concurrent-render guard. This caused the PDF engine test module to fail parsing before its tests ran.
 - Removed the duplicate declaration. The previous test-helper and error-mapping fixes remain included.
 - Verification: awaiting the next GitHub Actions run.
+
+
+### 2026-11-28 — Phase 9 Canvas factory wiring correction
+- Status: Corrected and committed; CI rerun pending.
+- CI isolated the remaining render failures to a missing dependency handoff: `canvasFactory` was accepted by the injectable engine factory but was not passed into the document-session factory.
+- Passed the configured Canvas factory into each session and removed the temporary diagnostic logging from the test.
+- The raster-limit and abort-mapping tests now pass in the previous run; render success and cancellation tests remain to be confirmed after this wiring fix.

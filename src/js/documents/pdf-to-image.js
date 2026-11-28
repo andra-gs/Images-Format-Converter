@@ -237,7 +237,7 @@ export function createPdfToImageEngine({
         throw new PdfToImageError("LIMIT_EXCEEDED", "The PDF exceeds the 200-page limit.");
       }
 
-      return createDocumentSession(pdfDocument, loadingTask, configuredLimits);
+      return createDocumentSession(pdfDocument, loadingTask, configuredLimits, canvasFactory);
     } catch (error) {
       try { await loadingTask?.destroy?.(); } catch { /* preserve the original error */ }
       throw normalizePdfError(error, pdfjs);
@@ -254,7 +254,7 @@ export function createPdfToImageEngine({
   return Object.freeze({ openPdfDocument });
 }
 
-function createDocumentSession(pdfDocument, loadingTask, limits) {
+function createDocumentSession(pdfDocument, loadingTask, limits, canvasFactory) {
   const activeRenderTasks = new Set();
   let destroyed = false;
   let destroyPromise = null;
