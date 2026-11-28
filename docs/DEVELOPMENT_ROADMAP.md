@@ -489,13 +489,13 @@ Remaining gates and constraints:
 
 ### Phase 9: PDF to Image
 
-**Status: In progress.** API and ownership boundaries are agreed. The initial PDF.js loading and page-rendering engine is implemented on `phase-9-pdf-engine`; automated verification is pending. Farrel owns the separate UI branch. Resource limits, worker emission, supporting assets, browser compatibility, and real-device memory behavior still require verification.
+**Status: In progress.** API and ownership boundaries are agreed. The initial PDF.js loading and page-rendering engine is implemented on `phase-9-pdf-engine`; local supporting-asset copying and a sequential-render guard are included. Automated verification is pending. Farrel owns the separate UI branch. Resource limits, worker emission, supporting assets, browser compatibility, and real-device memory behavior still require verification.
 
 **Current decisions:**
 - One PDF document may contain up to 200 pages, provisionally.
 - Render selected pages sequentially, with one active page render and a 100 MP total export-job pixel cap.
 - Use `pdfjs-dist@6.5.438` as the candidate, with one local core worker. Do not add renderer workers or remote assets in the initial implementation.
-- Provide local CMaps, standard fonts, ICC, or WASM assets only when required and verified.
+- Copy PDF.js CMaps, standard fonts, ICC profiles, and WASM decoder assets into ignored `public/pdfjs/` at Vite startup so dynamically named local assets are available in dev and production builds.
 - Password prompt/retry/cancel is required; passwords remain in memory only.
 - Target-size optimization is outside Phase 9 scope.
 

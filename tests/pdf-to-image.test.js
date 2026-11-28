@@ -59,6 +59,7 @@ function makePdfJs(document, { beforeResolve } = {}) {
         promise: new Promise((resolve, reject) => {
           queueMicrotask(async () => {
             try {
+              loadingTask.onProgress?.({ loaded: 8, total: 12 });
               await beforeResolve?.(loadingTask, params);
               resolve(document);
             } catch (error) {
@@ -274,4 +275,34 @@ test("rejects opening an already-aborted operation", async () => {
     createPdfToImageEngine({ pdfjs }).openPdfDocument(makePdfFile(), { signal: controller.signal }),
     (error) => error instanceof PdfToImageError && error.code === "ABORTED"
   );
+});
+
+
+test("prevents concurrent page renders in the same document session", async () => {
+  const mock = makeDocument({
+    render: () => {
+      let reject;
+      const promise = new Promise((_, rejectPromise) => { reject = rejectPromise; });
+      return {
+        promise,
+        cancel() {
+          const error = new Error("cancelled");
+          error.name = "RenderingCancelledException";
+          reject(error);
+        }
+      };
+    }
+  });
+  const { pdfjs } = makePdfJs(mock.document);
+  const session = await createPdfToImageEngine({
+    pdfjs,
+    canvasFactory: makeCanvasFactory()
+  }).openPdfDocument(makePdfFile());
+  const controller = new AbortController();
+  const firstRender = session.renderPage(1, { signal: controller.signal });
+
+  await assert.rejects(session.renderPage(2), { code: "INVALID_OPTIONS" });
+  controller.abort();
+  await assert.rejects(firstRender, { code: "ABORTED" });
+  await session.destroy();
 });

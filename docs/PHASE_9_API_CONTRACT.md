@@ -188,7 +188,7 @@ The existing optimizer accepts a File/Blob or an object containing an original F
 
 ## 5. Resolution and resource limits
 
-The dependency-free helper at `src/js/documents/pdf-raster-geometry.js` calculates integer raster dimensions from a PDF viewport measured in points at scale 1 and checks configurable DPI, maximum dimension, and per-page pixel limits before Canvas allocation. Its focused tests are in `tests/pdf-raster-geometry.test.js` and have passed locally (10/10). The initial engine implementation now exists in `src/js/documents/pdf-to-image.js`, with PDF.js worker setup isolated in `src/js/documents/pdfjs-runtime.js`. The engine has an injectable PDF.js adapter so Node tests do not import Vite's `?url` worker module. Automated integration tests and production build are pending CI verification.
+The dependency-free helper at `src/js/documents/pdf-raster-geometry.js` calculates integer raster dimensions from a PDF viewport measured in points at scale 1 and checks configurable DPI, maximum dimension, and per-page pixel limits before Canvas allocation. Its focused tests are in `tests/pdf-raster-geometry.test.js` and have passed locally (10/10). The initial engine implementation now exists in `src/js/documents/pdf-to-image.js`, with PDF.js worker setup isolated in `src/js/documents/pdfjs-runtime.js`. The engine has an injectable PDF.js adapter so Node tests do not import Vite's `?url` worker module. A sequential-render guard is implemented. Automated integration tests and production build are pending CI verification.
 
 The following are the agreed provisional starting limits after team review. They must be confirmed with real-browser memory tests before being treated as final production limits.
 
@@ -326,7 +326,7 @@ Acceptance gate:
 
 1. Public API and ownership boundary: agreed. The UI must call `destroy()` in a `finally` cleanup path and release references to returned `ImageData` after encoding/export.
 2. Page-count limit: 200 pages accepted provisionally. Other file/page/DPI/pixel limits remain provisional pending real-device memory tests.
-3. PDF.js `6.5.438` is pinned in `package.json`. The initial runtime configures one local core worker through Vite's `?url` asset import. Vite worker emission, bundle size, browser compatibility, and required CMap/standard-font/ICC/WASM asset coverage remain to be verified.
+3. PDF.js `6.5.438` is pinned in `package.json`. The initial runtime configures one local core worker through Vite's `?url` asset import. Vite worker emission and bundle size remain to be verified. Vite now copies PDF.js CMaps, standard fonts, WASM decoders, and ICC profiles from the installed package into ignored `public/pdfjs/` assets. Runtime requests use same-origin paths derived from Vite's base URL. Real-PDF fixture verification is still required.
 4. Password prompt, incorrect-password retry, cancellation, and in-memory-only handling are agreed requirements. The `onPassword` callback is implemented as an asynchronous prompt bridge and still requires validation against real encrypted PDFs and the installed PDF.js runtime.
 5. Target-size optimization is outside the initial Phase 9 scope. A per-page optimization adapter may be evaluated separately later.
 

@@ -204,7 +204,7 @@ export function createPdfToImageEngine({
               passwordReject(new PdfToImageError(code, "The password request was cancelled."));
               return;
             }
-            if (typeof password !== "string" || password.length === 0) {
+            if (typeof password !== "string") {
               passwordReject(new PdfToImageError("INVALID_OPTIONS", "The password callback must return a non-empty string or null."));
               return;
             }
@@ -258,6 +258,8 @@ function createDocumentSession(pdfDocument, loadingTask, limits) {
   const activeRenderTasks = new Set();
   let destroyed = false;
   let destroyPromise = null;
+  let renderInProgress = false;
+  let renderInProgress = false;
 
   function assertActive() {
     if (destroyed) {
@@ -300,6 +302,10 @@ function createDocumentSession(pdfDocument, loadingTask, limits) {
     if (!Number.isFinite(dpi) || dpi < limits.minDpi || dpi > limits.maxDpi) {
       throw new PdfToImageError("INVALID_OPTIONS", `DPI must be between ${limits.minDpi} and ${limits.maxDpi}.`, { pageNumber });
     }
+    if (renderInProgress) {
+      throw new PdfToImageError("INVALID_OPTIONS", "Only one PDF page may render at a time.", { pageNumber });
+    }
+    renderInProgress = true;
 
     let page;
     let canvas;
@@ -369,6 +375,7 @@ function createDocumentSession(pdfDocument, loadingTask, limits) {
       }
       throw normalized;
     } finally {
+      renderInProgress = false;
       if (signal && abortHandler) signal.removeEventListener("abort", abortHandler);
       if (renderTask) activeRenderTasks.delete(renderTask);
       page?.cleanup?.();

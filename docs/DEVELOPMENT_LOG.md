@@ -1496,3 +1496,15 @@ Add newest entries first.
   - Add and run a browser harness against ordinary, rotated, mixed-size, encrypted, malformed, Unicode, and large PDFs.
   - Confirm the existing image encoder bridge for PNG, JPEG, and WebP in the browser.
   - Reassess provisional memory and resource limits on representative devices.
+
+
+### 2026-11-28 — Phase 9 PDF.js local supporting assets
+- Status: Implemented on `phase-9-pdf-engine`; production verification pending.
+- Changes:
+  - Added Vite startup copying for PDF.js `cmaps`, `standard_fonts`, `wasm`, and `iccs` directories into ignored `public/pdfjs/`.
+  - Configured the runtime to use same-origin asset URLs based on Vite's `BASE_URL`, with no CDN dependency.
+  - Added a session-level guard that rejects concurrent page renders.
+  - Allowed an empty password string from the password callback because the API contract accepts any string or null.
+- Verification:
+  - Source and configuration have been committed.
+  - Production output paths and real-document requests still require build and browser verification.
