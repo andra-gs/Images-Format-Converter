@@ -1541,3 +1541,25 @@ Add newest entries first.
 - CI isolated the remaining render failures to a missing dependency handoff: `canvasFactory` was accepted by the injectable engine factory but was not passed into the document-session factory.
 - Passed the configured Canvas factory into each session and removed the temporary diagnostic logging from the test.
 - The raster-limit and abort-mapping tests now pass in the previous run; render success and cancellation tests remain to be confirmed after this wiring fix.
+
+
+### 2026-11-28 — Phase 9 engine automated validation passed
+- Status: Initial engine implementation and automated validation passed; real-browser QA remains open.
+- CI:
+  - GitHub Actions run #4 completed successfully on commit `1d38fb491717f58653a68a8dcdc168b7009003a2`.
+  - `npm ci`: passed.
+  - `npm test`: 204/204 passed, 0 failed, 0 cancelled.
+  - `npm run build`: passed.
+- Confirmed fixes:
+  - Canvas factory is passed into document sessions.
+  - Temporary Canvas cleanup assertions now inspect the created Canvas instances.
+  - Raster limit errors map to `LIMIT_EXCEEDED`.
+  - Render cancellation maps to `ABORTED`.
+  - Concurrent page renders are rejected.
+- Remaining acceptance work:
+  - Run the browser harness with real PDF files.
+  - Verify the worker starts without a fake-worker fallback.
+  - Verify CMap, standard-font, ICC, and WASM requests resolve from local `public/pdfjs/` assets in both dev and production preview.
+  - Verify encrypted, malformed, Unicode/CJK, scanned, rotated, mixed-size, and large PDFs.
+  - Verify PNG, JPEG, and WebP through the existing image encoder and independent viewers.
+  - Reassess resource limits on representative desktop and mobile devices.

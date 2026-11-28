@@ -489,7 +489,7 @@ Remaining gates and constraints:
 
 ### Phase 9: PDF to Image
 
-**Status: In progress.** API and ownership boundaries are agreed. The initial PDF.js loading and page-rendering engine is implemented on `phase-9-pdf-engine`; local supporting-asset copying and a sequential-render guard are included. Automated verification is pending. Farrel owns the separate UI branch. Resource limits, worker emission, supporting assets, browser compatibility, and real-device memory behavior still require verification.
+**Status: In progress.** API and ownership boundaries are agreed. The initial PDF.js loading and page-rendering engine is implemented on `phase-9-pdf-engine`; local supporting-asset copying and a sequential-render guard are included. GitHub Actions passed 204/204 automated tests and the production build on 2026-11-28. Real-PDF browser and device verification remain open. Farrel owns the separate UI branch. Resource limits, worker emission, supporting assets, browser compatibility, and real-device memory behavior still require verification.
 
 **Current decisions:**
 - One PDF document may contain up to 200 pages, provisionally.
