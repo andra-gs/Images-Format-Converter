@@ -80,7 +80,7 @@ function makePdfJs(document, { beforeResolve } = {}) {
 
 function makeCanvasFactory() {
   const canvases = [];
-  return (width, height) => {
+  const factory = (width, height) => {
     const canvas = {
       width,
       height
@@ -97,6 +97,8 @@ function makeCanvasFactory() {
     canvases.push(canvas);
     return { canvas, context };
   };
+  factory.createdCanvases = canvases;
+  return factory;
 }
 
 test("opens a local PDF Blob and exposes page count and fingerprint", async () => {
@@ -166,14 +168,14 @@ test("renders one page at the requested DPI and releases its temporary canvas", 
   assert.equal(rendered.width, 612);
   assert.equal(rendered.height, 792);
   assert.equal(rendered.imageData.width, 612);
-  assert.equal(canvases[0].width, 0);
-  assert.equal(canvases[0].height, 0);
+  assert.equal(canvases.createdCanvases[0].width, 0);
+  assert.equal(canvases.createdCanvases[0].height, 0);
   assert.equal(mock.renderCalls.length, 1);
   await session.destroy();
 });
 
 test("rejects invalid DPI and resource-limit violations before canvas allocation", async () => {
-  const { pdfjs } = makePdfJs(makeDocument({ width: 2000, height: 2000 }));
+  const { pdfjs } = makePdfJs(makeDocument({ width: 2000, height: 2000 }).document);
   const canvases = makeCanvasFactory();
   const session = await createPdfToImageEngine({
     pdfjs,
@@ -182,7 +184,7 @@ test("rejects invalid DPI and resource-limit violations before canvas allocation
 
   await assert.rejects(session.renderPage(1, { dpi: 601 }), { code: "INVALID_OPTIONS" });
   await assert.rejects(session.renderPage(1, { dpi: 300 }), { code: "LIMIT_EXCEEDED" });
-  assert.equal(canvases.length, 0);
+  assert.equal(canvases.createdCanvases.length, 0);
   await session.destroy();
 });
 

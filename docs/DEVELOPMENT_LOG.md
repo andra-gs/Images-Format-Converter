@@ -1508,3 +1508,22 @@ Add newest entries first.
 - Verification:
   - Source and configuration have been committed.
   - Production output paths and real-document requests still require build and browser verification.
+
+
+### 2026-11-28 — Phase 9 initial CI failure analysis and fixes
+- Status: Fixes committed; rerun pending.
+- CI result on the first engine checkpoint:
+  - 200/203 tests passed.
+  - Three failures were identified in the new PDF-to-image test group.
+- Root causes:
+  - The Canvas test helper did not expose the canvases it created, so cleanup assertions inspected the factory function instead of its recorded canvases.
+  - The raster-limit test passed the wrapper returned by the mock-document helper instead of the mock PDF document itself.
+  - The render error mapper checked generic PDF errors before checking `RangeError`, and it did not prioritize the caller's aborted signal when PDF.js cancellation raced with the local abort promise.
+- Fixes:
+  - Exposed created mock canvases for cleanup assertions.
+  - Corrected the mock PDF document passed to the test adapter.
+  - Mapped raster geometry `RangeError` to `LIMIT_EXCEEDED` before generic PDF error normalization.
+  - Prioritized an aborted `AbortSignal` when mapping render cancellation.
+- Verification:
+  - Fixes are committed to `phase-9-pdf-engine`.
+  - CI rerun is pending. Do not treat the engine as validated until the complete suite and production build pass.

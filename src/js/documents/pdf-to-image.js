@@ -363,15 +363,16 @@ function createDocumentSession(pdfDocument, loadingTask, limits) {
         imageData
       };
     } catch (error) {
+      if (signal?.aborted) throw abortError();
+      if (error instanceof RangeError) {
+        throw new PdfToImageError("LIMIT_EXCEEDED", error.message, { pageNumber, cause: error });
+      }
       const normalized = normalizePdfError(error, null);
       if (normalized.code === "INVALID_PDF") {
         throw new PdfToImageError("RENDER_FAILED", "The selected PDF page could not be rendered.", {
           pageNumber,
           cause: error
         });
-      }
-      if (error instanceof RangeError) {
-        throw new PdfToImageError("LIMIT_EXCEEDED", error.message, { pageNumber, cause: error });
       }
       throw normalized;
     } finally {
