@@ -259,7 +259,6 @@ function createDocumentSession(pdfDocument, loadingTask, limits) {
   let destroyed = false;
   let destroyPromise = null;
   let renderInProgress = false;
-  let renderInProgress = false;
 
   function assertActive() {
     if (destroyed) {

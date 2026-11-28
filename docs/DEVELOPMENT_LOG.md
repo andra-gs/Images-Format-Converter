@@ -1527,3 +1527,10 @@ Add newest entries first.
 - Verification:
   - Fixes are committed to `phase-9-pdf-engine`.
   - CI rerun is pending. Do not treat the engine as validated until the complete suite and production build pass.
+
+
+### 2026-11-28 — Phase 9 duplicate declaration correction
+- Status: Corrected and committed; CI rerun pending.
+- The second CI run caught a duplicate `renderInProgress` declaration introduced while applying the concurrent-render guard. This caused the PDF engine test module to fail parsing before its tests ran.
+- Removed the duplicate declaration. The previous test-helper and error-mapping fixes remain included.
+- Verification: awaiting the next GitHub Actions run.
