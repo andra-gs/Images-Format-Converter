@@ -370,12 +370,6 @@ function createDocumentSession(pdfDocument, loadingTask, limits, canvasFactory) 
       if (normalized.code === "INVALID_PDF") {
         const causeName = error?.name || "Error";
         const causeMessage = error?.message || "Unknown PDF.js rendering error.";
-        console.error("[PDF Render Diagnostic]", {
-          pageNumber,
-          causeName,
-          causeMessage,
-          cause: error
-        });
         throw new PdfToImageError(
           "RENDER_FAILED",
           `The selected PDF page could not be rendered (${causeName}): ${causeMessage}`,
