@@ -1,3 +1,5 @@
+// Install required collection-method compatibility before PDF.js is evaluated.
+import "./pdfjs-compat.js";
 import * as pdfjsLib from "pdfjs-dist";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 
