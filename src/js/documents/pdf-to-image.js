@@ -368,10 +368,19 @@ function createDocumentSession(pdfDocument, loadingTask, limits, canvasFactory) 
       }
       const normalized = normalizePdfError(error, null);
       if (normalized.code === "INVALID_PDF") {
-        throw new PdfToImageError("RENDER_FAILED", "The selected PDF page could not be rendered.", {
+        const causeName = error?.name || "Error";
+        const causeMessage = error?.message || "Unknown PDF.js rendering error.";
+        console.error("[PDF Render Diagnostic]", {
           pageNumber,
+          causeName,
+          causeMessage,
           cause: error
         });
+        throw new PdfToImageError(
+          "RENDER_FAILED",
+          `The selected PDF page could not be rendered (${causeName}): ${causeMessage}`,
+          { pageNumber, cause: error }
+        );
       }
       throw normalized;
     } finally {
