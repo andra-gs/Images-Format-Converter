@@ -1,3 +1,19 @@
+## 2026-11-29 — Phase 9.6.3–9.6.5 implementation checkpoint
+
+- **9.6.3 — Validation and error handling:** added `validatePdfFile()` for Blob validity, empty files, PDF filename/MIME recognition, and the 50 MiB limit. The UI now uses the shared validator for both file-picker and dropzone paths and maps typed engine errors to clearer file-specific feedback. The PDF engine remains responsible for authoritative signature/content validation.
+- **9.6.4 — Lifecycle and resource cleanup:** made UI session destruction idempotent with a `WeakSet`, while preserving deferred destruction during export. Existing preview/export Object URL revocation, temporary ImageData release, operation aborts on unload, and session cleanup were audited and retained.
+- **9.6.5 — Mock integration and verification:** added an adapter contract test and `docs/PHASE_9_6_UI_QA.md` with automated and manual checks for all Phase 9.6 subphases. The mock adapter remains isolated from PDF.js and does not claim to render real PDF content.
+- Additional password fixture correction: preserve trailing spaces in the mock-only fixture password.
+- Commits:
+  - `b255479` — shared PDF file validation helper.
+  - `4a96161` — wire validation and typed error feedback into the UI.
+  - `bc4fcdc` — validation unit tests.
+  - `46f4e18` — idempotent PDF session cleanup.
+  - `92a73b9` — isolated adapter contract test.
+  - `991fb41` — Phase 9.6 browser/automated QA checklist.
+  - `e616b36` — preserve trailing spaces in mock password fixtures.
+- **Verification status:** no local checkout is available in this environment, and the latest commit has no reported CI status checks. Therefore `npm test`, `npm run build`, and browser QA remain unverified. The implementation is committed, but Phase 9.6 must not be marked complete until the checklist is run against the latest branch.
+
 ## 2026-11-29 — Phase 9.6.2 password flow integration
 
 - Replaced the browser `window.prompt()` password request with the accessible in-app PDF password dialog.
