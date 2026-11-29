@@ -4,7 +4,8 @@
  * Keep this module isolated from production engine code. Replace the UI import
  * with ../documents/pdf-to-image.js when Andra's PDF.js engine is integrated.
  * The mock intentionally reports a fixed three-page document; it does not
- * parse or render the supplied PDF bytes.
+ * parse or render the supplied PDF bytes. Encrypted test fixtures may use the
+ * explicit marker documented below; this is not real PDF encryption support.
  */
 
 export class PdfToImageError extends Error {
@@ -41,7 +42,20 @@ const PAGE_SIZES = [
  * It is for UI development only and must never be used as a production engine.
  */
 export async function openPdfDocument(file, options = {}) {
-  const { signal, onProgress } = options;
+  if (!options || typeof options !== "object" || Array.isArray(options)) {
+    throw new PdfToImageError("INVALID_OPTIONS", "PDF loading options must be an object.");
+  }
+  if (Object.keys(options).some((key) => !["password", "onPassword", "signal", "onProgress"].includes(key))) {
+    throw new PdfToImageError("INVALID_OPTIONS", "An unsupported PDF loading option was provided.");
+  }
+  if (options.password !== undefined && typeof options.password !== "string") {
+    throw new PdfToImageError("INVALID_OPTIONS", "The PDF password must be a string.");
+  }
+  if (options.onPassword !== undefined && typeof options.onPassword !== "function") {
+    throw new PdfToImageError("INVALID_OPTIONS", "onPassword must be a function.");
+  }
+
+  const { signal, onProgress, onPassword } = options;
   throwIfAborted(signal);
 
   if (!(file instanceof Blob) || file.size === 0) {
@@ -58,6 +72,39 @@ export async function openPdfDocument(file, options = {}) {
   if (signature !== "%PDF-") {
     throw new PdfToImageError("INVALID_PDF", "The selected file does not have a PDF signature.");
   }
+
+  // UI-only fixture format: add "%MOCK-ENCRYPTED:PASSWORD=<value>" after
+  // the PDF header. This marker is deliberately not a real encryption parser.
+  const fixtureText = await file.slice(0, Math.min(file.size, 2048)).text();
+  const passwordMarker = fixtureText.match(/^%MOCK-ENCRYPTED:PASSWORD=(.*)$/m);
+  if (passwordMarker) {
+    const expectedPassword = passwordMarker[1].trimEnd();
+    let suppliedPassword = options.password;
+    let reason = suppliedPassword === undefined ? "required" : "incorrect";
+    while (suppliedPassword !== expectedPassword) {
+      throwIfAborted(signal);
+      if (typeof onPassword !== "function") {
+        throw new PdfToImageError(reason === "incorrect" ? "INCORRECT_PASSWORD" : "PASSWORD_REQUIRED",
+          reason === "incorrect" ? "The PDF password is incorrect." : "This PDF requires a password.");
+      }
+      let nextPassword;
+      try {
+        nextPassword = await onPassword({ reason });
+      } catch (error) {
+        throw new PdfToImageError("INVALID_OPTIONS", "The password callback failed.", { cause: error });
+      }
+      if (nextPassword === null || nextPassword === undefined) {
+        throw new PdfToImageError(reason === "incorrect" ? "INCORRECT_PASSWORD" : "PASSWORD_REQUIRED",
+          "The password request was cancelled.");
+      }
+      if (typeof nextPassword !== "string") {
+        throw new PdfToImageError("INVALID_OPTIONS", "The password callback must return a string or null.");
+      }
+      suppliedPassword = nextPassword;
+      reason = "incorrect";
+    }
+  }
+  throwIfAborted(signal);
   notify(onProgress, { phase: "loading", loaded: file.size, total: file.size });
 
   let destroyed = false;
