@@ -329,11 +329,11 @@ Images-Format-Converter/
 | 6 | Image optimization and export workflow | Complete |
 | 7 | Testing and documentation | Complete, v1.0.0 released |
 | 8 | Image to PDF | Planned |
-| 9 | PDF to Image | Planned |
+| 9 | PDF to Image | Implemented on feature branch; pending main integration |
 | 10 | DOCX to PDF | Research / prototype gate |
 | 11 | PDF document management | Planned |
 
-Phase 7 testing and documentation are complete. The first stable release, `v1.0.0`, was published on 2026-11-26. The planned post-release roadmap adds Image to PDF, PDF to Image, a research-gated DOCX to PDF workflow, and PDF page management. These document features are planned and are not available in the current release.
+Phase 7 testing and documentation are complete. The first stable release, `v1.0.0`, was published on 2026-11-26. Post-release development adds Image to PDF, PDF to Image, a research-gated DOCX to PDF workflow, and PDF page management. Phase 9 PDF to Image implementation and feature-branch QA are complete; main-branch integration and a future release are still pending. These document workflows are not part of the current `v1.0.0` release.
 
 ## Release
 
