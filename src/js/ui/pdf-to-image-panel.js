@@ -879,7 +879,6 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
   });
 
   window.addEventListener("beforeunload", () => {
-    loadController?.abort();
     previewController?.abort();
     exportController?.abort();
     for (const url of previewObjectUrls) URL.revokeObjectURL(url);
