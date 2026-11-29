@@ -44,6 +44,7 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
         <div class="pdf-loading" id="pdf-loading" hidden>
           <span class="pdf-loading-spinner" aria-hidden="true"></span>
           <span id="pdf-loading-label">Opening PDF…</span>
+          <button class="pdf-cancel-button" id="pdf-loading-cancel" type="button" hidden>Cancel opening</button>
         </div>
       </section>
 
@@ -159,6 +160,7 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
   const pageList = $("#pdf-page-list");
   const loading = $("#pdf-loading");
   const loadingLabel = $("#pdf-loading-label");
+  const loadCancelButton = $("#pdf-loading-cancel");
   const addButton = $("#pdf-add-button");
   const clearButton = $("#pdf-clear-button");
   const selectAllButton = $("#pdf-select-all-button");
@@ -373,6 +375,7 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
   const setLoading = (active, label = "Opening PDF…") => {
     isLoading = active;
     loading.hidden = !active;
+    loadCancelButton.hidden = !active;
     loadingLabel.textContent = label;
     addButton.disabled = active;
     fileInput.disabled = active;
@@ -754,6 +757,10 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
         }
         addedCount += 1;
       } catch (error) {
+        if (controller.signal.aborted || error?.code === "ABORTED") {
+          rejected.push(`${file.name}: opening was cancelled.`);
+          break;
+        }
         rejected.push(`${file.name}: ${error.message || "Could not open this PDF."}`);
       } finally {
         loadController = null;
@@ -769,6 +776,7 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
   };
 
   addButton.addEventListener("click", () => fileInput.click());
+  loadCancelButton.addEventListener("click", () => loadController?.abort());
   fileInput.addEventListener("change", (event) => {
     addFiles(event.target.files);
     fileInput.value = "";
