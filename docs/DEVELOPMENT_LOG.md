@@ -1,3 +1,13 @@
+## 2026-11-29 — Phase 9.6.1 scope adjustment: remove Cancel opening
+
+- Status: Cancel opening was removed from `phase-9-pdf-ui` after scope review.
+- Removed only the loading-time Cancel opening button, its AbortController wiring, and its cancellation-specific feedback.
+- Preserved the PDF mock contract tests, loading/progress state, document removal, page management, preview cancellation, and export cancellation.
+- The earlier 2026-11-29 entry describing Cancel opening is retained as historical implementation context; this entry supersedes that feature decision.
+- Commit: `3d85f1d` — `refactor(phase-9.6): remove PDF opening cancellation control`.
+- No local test suite, production build, or browser checks have been run for this removal yet.
+- Next: synchronize `phase-9-pdf-ui` with the latest `main` before Phase 9.7 production-engine integration.
+
 ## 2026-11-29 — Phase 9.6.1: loading cancellation and mock contract tests
 
 - Status: implementation committed on `phase-9-pdf-ui`; local automated tests and production build have not yet been run for these changes.
