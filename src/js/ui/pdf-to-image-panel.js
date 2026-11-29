@@ -1,6 +1,7 @@
 import { createIcons, FileText, Images, Info, ArrowUp, ArrowDown, X, Trash2, Check } from "lucide";
 import "../../styles/pdf-to-image.css";
 import { openPdfDocument } from "../documents/pdf-to-image.js";
+import { requestPdfPassword } from "./pdf-password-dialog.js";
 import { convertImageDataToFormat } from "../core/conversion-service.js";
 import JSZip from "jszip";
 
@@ -712,12 +713,10 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
       let session = null;
       try {
         session = await openPdfDocument(file, {
-          onPassword: async ({ reason }) => {
-            const message = reason === "incorrect"
-              ? `The password for ${file.name} was incorrect. Try again:`
-              : `This PDF is password-protected. Enter its password:`;
-            return window.prompt(message);
-          },
+          onPassword: ({ reason }) => requestPdfPassword({
+            fileName: file.name,
+            reason
+          }),
           onProgress(snapshot) {
             if (snapshot.phase === "loading" && snapshot.total) {
               const percent = Math.round((snapshot.loaded / snapshot.total) * 100);
