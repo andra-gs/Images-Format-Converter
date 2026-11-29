@@ -92,6 +92,10 @@ export function requestPdfPassword({ fileName, reason = "required", signal } = {
       }
       finish(password);
     });
+    if (signal?.aborted) {
+      finish(null);
+      return;
+    }
     signal?.addEventListener("abort", onAbort, { once: true });
 
     if (typeof dialog.showModal === "function") dialog.showModal();
