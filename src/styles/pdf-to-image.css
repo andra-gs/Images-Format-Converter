@@ -125,6 +125,8 @@
   .pdf-page-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+.pdf-export-card[hidden] { display: none !important; }
+
 .pdf-export-card {
   display: grid;
   gap: 17px;
