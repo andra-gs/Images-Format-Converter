@@ -1677,3 +1677,18 @@ Add newest entries first.
   - `npm run build`: passed.
 - The CI run validates syntax and integration with the existing project test/build pipeline. It does not replace real-browser testing with representative PDFs.
 
+### 2026-11-29 — Phase 9 PDF-to-Image UI integration and QA completed
+- Status: Complete on `phase-9-pdf-ui`; main-branch integration and stable release inclusion remain pending.
+- The branch owner confirmed all Phase 9.8 browser checks passed with real PDF input:
+  - Multi-page preview and page-selection refresh.
+  - Resolution and output-format changes.
+  - Single-page and multi-page export.
+  - Preview and export cancellation.
+  - PDF removal and replacement.
+  - Browser-console check.
+- The owner also reported `npm test` and `npm run build` passing after pinning `pdfjs-dist@5.4.624`.
+- Compatibility finding: `pdfjs-dist@6.5.438` failed in the tested browser because the renderer called `Map.prototype.getOrInsertComputed`, which was unavailable. Pinning `5.4.624` resolved the observed preview failure.
+- Updated `package.json` and `package-lock.json` to the pinned version. Lockfile synchronization was committed as `1c78223` and pushed to `phase-9-pdf-ui`.
+- Removed temporary diagnostic logging while retaining informative render-error feedback.
+- QA record: `docs/PHASE_9_PDF_TO_IMAGE_QA.md`.
+- Remaining gates: code review/merge into `main` and inclusion in a stable release. Mobile-device verification, independent-viewer comparisons, memory benchmarks, and performance measurements are not claimed as complete.
