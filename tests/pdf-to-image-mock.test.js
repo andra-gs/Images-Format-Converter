@@ -3,6 +3,9 @@ import assert from "node:assert/strict";
 import { openPdfDocument, PdfToImageError } from "../src/js/documents/pdf-to-image-mock.js";
 
 const makePdf = () => new Blob(["%PDF-1.7\nmock document"], { type: "application/pdf" });
+const makeProtectedPdf = (password = "correct horse") => new Blob([
+  `%PDF-1.7\n%MOCK-ENCRYPTED:PASSWORD=${password}\nmock document`
+], { type: "application/pdf" });
 
 class TestImageData {
   constructor(width, height) {
@@ -119,4 +122,61 @@ test("destroy is idempotent and prevents later session work", async () => {
     code: "INVALID_INPUT"
   });
   assert.ok(PdfToImageError);
+});
+
+
+test("mock requests the password for an explicitly marked protected fixture", async () => {
+  const requests = [];
+  const session = await openPdfDocument(makeProtectedPdf(), {
+    onPassword({ reason }) {
+      requests.push(reason);
+      return "correct horse";
+    }
+  });
+
+  assert.deepEqual(requests, ["required"]);
+  assert.equal(session.numPages, 3);
+  await session.destroy();
+});
+
+test("mock retries an incorrect password and opens after the correct password", async () => {
+  const requests = [];
+  const answers = ["wrong password", "correct horse"];
+  const session = await openPdfDocument(makeProtectedPdf(), {
+    onPassword({ reason }) {
+      requests.push(reason);
+      return answers.shift();
+    }
+  });
+
+  assert.deepEqual(requests, ["required", "incorrect"]);
+  await session.destroy();
+});
+
+test("mock reports PASSWORD_REQUIRED when password entry is cancelled", async () => {
+  await assert.rejects(
+    openPdfDocument(makeProtectedPdf(), { onPassword: () => null }),
+    { name: "PdfToImageError", code: "PASSWORD_REQUIRED" }
+  );
+});
+
+test("mock reports INCORRECT_PASSWORD when a retry is cancelled", async () => {
+  let calls = 0;
+  await assert.rejects(
+    openPdfDocument(makeProtectedPdf(), {
+      onPassword() {
+        calls += 1;
+        return calls === 1 ? "wrong password" : null;
+      }
+    }),
+    { name: "PdfToImageError", code: "INCORRECT_PASSWORD" }
+  );
+  assert.equal(calls, 2);
+});
+
+test("mock rejects invalid password callback options", async () => {
+  await assert.rejects(
+    openPdfDocument(makeProtectedPdf(), { onPassword: "not a callback" }),
+    { name: "PdfToImageError", code: "INVALID_OPTIONS" }
+  );
 });
