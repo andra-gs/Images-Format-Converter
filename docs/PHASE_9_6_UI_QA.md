@@ -23,6 +23,9 @@ The assistant has committed the tests but has not executed them in a local check
 - [ ] Confirm loading progress is shown and the document queue updates.
 - [ ] Remove one document and confirm its pages disappear.
 - [ ] Clear all documents and confirm the empty state returns.
+- [ ] Confirm **Export configuration** is hidden while the queue is empty.
+- [ ] Add a valid PDF and confirm **Export configuration** appears only after it is successfully added.
+- [ ] Remove the last queued PDF and confirm **Export configuration** is hidden again.
 - [ ] Confirm there is no **Cancel opening** control.
 - [ ] Confirm page selection, page reordering, preview cancellation, and export cancellation remain available.
 
