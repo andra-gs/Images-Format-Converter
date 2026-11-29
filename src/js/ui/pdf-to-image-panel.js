@@ -281,6 +281,8 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
 
   const updateSummary = () => {
     const selectedCount = getSelectedPages().length;
+    // Keep export settings out of the way until at least one PDF is in the queue.
+    $(".pdf-export-card").hidden = documents.length === 0;
     $("#pdf-document-count").textContent = documents.length
       ? `${documents.length} ${documents.length === 1 ? "document" : "documents"} · ${pages.length} total pages`
       : "No documents added";
