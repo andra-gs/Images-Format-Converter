@@ -1,3 +1,15 @@
+## 2026-11-29 — Phase 9.6.1: loading cancellation and mock contract tests
+
+- Status: implementation committed on `phase-9-pdf-ui`; local automated tests and production build have not yet been run for these changes.
+- Added a visible Cancel opening control to the PDF loading state. It aborts the active mock loading operation through its AbortController.
+- When opening is cancelled, the current file is reported as cancelled and the remaining files in that same selection batch are not opened.
+- Added `tests/pdf-to-image-mock.test.js` covering invalid inputs/signatures, page metadata and numbering, invalid pages, DPI-based mock rendering, progress callback isolation, pre-aborted loading, and idempotent session destruction.
+- The UI continues to import only `src/js/documents/pdf-to-image-mock.js`; no production engine module was changed or imported.
+- Commits:
+  - `c11a66d` — add PDF loading cancellation control.
+  - `f774974` — add isolated mock contract tests.
+- Verification still required locally: `npm test`, `npm run build`, and browser interaction checks for cancelling PDF opening and ensuring the rest of the selected batch does not start.
+
 # Development Log
 
 ### 2026-11-28 — Phase 9 raster geometry floating-point fix
