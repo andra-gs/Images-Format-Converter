@@ -1533,3 +1533,16 @@ Add newest entries first.
   - Transparent background remains disabled pending its independent verification gate.
 - Next step:
   - Open the final UI integration PR from `phase-8-pdf-ui` to `main` for maintainer review. Do not push feature work directly to `main`.
+
+
+### 2026-11-29 — Phase 9 PDF export configuration visibility
+- Status: Implemented on `phase-9-pdf-ui`; owner-reported automated and browser checks passed before this small UI refinement.
+- Changes:
+  - Hide the PDF **Export configuration** card while the document queue is empty.
+  - Show it after a PDF has been successfully opened and added to the queue.
+  - Hide it again when the final queued document is removed.
+  - Added the three visibility scenarios to `docs/PHASE_9_6_UI_QA.md`.
+- Verification:
+  - The owner reported that the existing Phase 9.6 checks passed before this refinement.
+  - This refinement still needs its focused browser check: empty queue, successful add, then remove the final document.
+  - Do not treat the earlier test/build result as verification of this latest commit.
