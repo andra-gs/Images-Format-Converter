@@ -1,3 +1,19 @@
+## 2026-11-29 — Phase 9.6.2 password flow integration
+
+- Replaced the browser `window.prompt()` password request with the accessible in-app PDF password dialog.
+- The dialog distinguishes first-time password requests from incorrect-password retries, supports explicit Cancel and Escape, clears the input on close, and includes focus handling and a race-safe AbortSignal check.
+- Added dialog styling consistent with the PDF workspace theme.
+- Extended the isolated mock adapter with an explicitly test-only encrypted-fixture marker (`%MOCK-ENCRYPTED:PASSWORD=<value>`). This simulates the agreed password callback contract only; it does not decrypt or claim to parse real encrypted PDFs.
+- Added mock tests for successful password entry, wrong-password retry followed by success, cancellation on initial prompt, cancellation after an incorrect password, and invalid callback options.
+- Commits:
+  - `4c4369a` — integrate the accessible password dialog into PDF opening.
+  - `5f42997` — simulate protected fixtures in the isolated mock.
+  - `5b1444b` — add password retry/cancellation tests.
+  - `de15c22` — handle the dialog AbortSignal registration race.
+  - `dd8b4e7` — style the password dialog.
+- Status: implementation is wired into the UI and mock contract. Automated tests, production build, and browser verification have not yet been run; Phase 9.6.2 remains pending verification.
+- The earlier foundation-only note below is historical and is superseded by this entry.
+
 ## 2026-11-29 — Phase 9.6.2 password-dialog foundation
 
 - Added `src/js/ui/pdf-password-dialog.js`, an accessible native-dialog helper for entering PDF passwords.
