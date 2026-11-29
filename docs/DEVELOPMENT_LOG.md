@@ -1,3 +1,13 @@
+## 2026-11-29 — Phase 9.6.2 password-dialog foundation
+
+- Added `src/js/ui/pdf-password-dialog.js`, an accessible native-dialog helper for entering PDF passwords.
+- The helper handles required/incorrect-password messaging, explicit cancellation, AbortSignal cancellation, focus, and cleanup. Password input is cleared when the dialog closes and is not persisted.
+- Added `src/js/documents/pdf-to-image.js` as a Phase 9.6 adapter that deliberately re-exports the isolated mock. This restores the UI import path without connecting the production PDF.js engine prematurely.
+- Commits:
+  - `75652e9` — add accessible PDF password dialog helper.
+  - `df3cf3a` — route PDF UI through isolated mock adapter.
+- Status: foundation only. The password dialog is not yet wired into `addFiles()`, the mock does not yet simulate encrypted fixtures, and no tests/build/browser checks have been run. Do not mark Phase 9.6.2 complete.
+
 ## 2026-11-29 — Phase 9.6.1 scope adjustment: remove Cancel opening
 
 - Status: Cancel opening was removed from `phase-9-pdf-ui` after scope review.
