@@ -1,3 +1,17 @@
+## 2026-11-29 — Phase 9.7–9.8: production PDF.js integration and browser QA complete
+
+- **Status:** Farrel's PDF-to-Image UI integration branch has passed the reported automated, production-build, and browser QA checks. This records completion on `phase-9-pdf-ui`; it does not mean the feature has been merged into `main` or included in a stable release.
+- Connected the PDF workspace to the production PDF.js engine and verified real PDF page previews and export workflows in the browser.
+- Browser QA reported passed: multi-page preview and page selection, preview updates, resolution/format settings, single-page export, multi-page export, preview/export cancellation, document removal and replacement, and browser-console checks.
+- The owner also reported that `npm test` and `npm run build` passed after the PDF.js version change.
+- **Compatibility correction:** PDF.js `6.5.438` failed during page rendering in the tested browser because its renderer called `Map.prototype.getOrInsertComputed`, which was unavailable in that runtime. Pinning `pdfjs-dist` to `5.4.624` resolved the observed preview failure.
+- Updated `package.json` and `package-lock.json` to use `pdfjs-dist@5.4.624`. The lockfile synchronization was committed as `1c78223`.
+- Removed temporary render-diagnostic console logging while retaining informative render-error feedback.
+- **Verification record:** browser QA was reported passed by the branch owner; no claim is made here about unreported mobile-device, memory-benchmark, or independent-viewer measurements.
+- **Branch state:** `phase-9-pdf-ui` was pushed and confirmed clean and synchronized with `origin/phase-9-pdf-ui`. Main-branch integration/review remains a separate step.
+- Detailed checklist and result: `docs/PHASE_9_PDF_TO_IMAGE_QA.md`.
+- This entry supersedes earlier Phase 9 planning and pending-verification notes below; those earlier entries are retained as historical development records.
+
 ## 2026-11-29 — Phase 9.6.3–9.6.5 implementation checkpoint
 
 - **9.6.3 — Validation and error handling:** added `validatePdfFile()` for Blob validity, empty files, PDF filename/MIME recognition, and the 50 MiB limit. The UI now uses the shared validator for both file-picker and dropzone paths and maps typed engine errors to clearer file-specific feedback. The PDF engine remains responsible for authoritative signature/content validation.
