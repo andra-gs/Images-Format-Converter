@@ -1,5 +1,20 @@
 # Development Log
 
+### 2026-11-28 — Phase 9 raster geometry floating-point fix
+- Fixed integer-boundary rounding in `calculatePdfRasterDimensions()`. The previous calculation could produce `1650.0000000000002`, causing `Math.ceil()` to allocate an unnecessary extra pixel.
+- Dimensions are now calculated by multiplying before dividing, with a narrowly bounded machine-precision tolerance around integer boundaries. Genuine fractional dimensions still round upward.
+- Added regression tests for exact integer boundaries and genuinely fractional dimensions.
+- Targeted verification: `node --test tests/pdf-raster-geometry.test.js` passed 10/10 tests on Node.js v22.16.0.
+- Full repository `npm test` and `npm run build` have not been run in this environment. The targeted result is not full-suite or build verification.
+
+### 2026-11-28 — Phase 9 PDF-to-Image engine planning and branch synchronization
+- Status: Phase 9 API contract remains a draft. Andra's engine work is on `phase-9-pdf-engine`; Farrel owns the separate UI branch.
+- Team review: Farrel proposed a 200-page document limit. Andra accepted it provisionally, with sequential rendering, one active page render, and a 100 MP export-job pixel cap. Other resource limits remain provisional pending real-device memory tests.
+- PDF.js `6.5.438` remains the candidate, not an installed dependency. Initial direction is one local core worker, no additional renderer worker, and local supporting assets only when required. Vite worker resolution, package/runtime compatibility, bundle size, asset needs, and browser performance remain to be verified.
+- Password prompt, incorrect-password retry, cancellation, and memory-only handling are agreed requirements. Target-size optimization remains outside Phase 9 scope.
+- Added the dependency-free `calculatePdfRasterDimensions()` helper and focused tests. The current local report identified one floating-point rounding failure (expected 1650 px, received 1651 px); this remains unresolved and must be fixed without weakening the geometry requirement.
+- Branch synchronization is recorded separately in the merge commit. No PDF.js loader or rendering engine has been implemented, and no Phase 9 tests/build are claimed as passing.
+
 ### 2026-11-28 — Phase 8 UI integrated with production PDF engine
 - Status: Engine integration implemented on `phase-8-pdf-ui`; automated and browser verification pending.
 - Changes:
@@ -1454,3 +1469,119 @@ Add newest entries first.
   - Transparent background remains disabled pending its independent verification gate.
 - Next step:
   - Open the final UI integration PR from `phase-8-pdf-ui` to `main` for maintainer review. Do not push feature work directly to `main`.
+
+
+### 2026-11-28 — Phase 9 PDF to Image engine initial implementation
+- Status: Initial implementation committed to `phase-9-pdf-engine`; automated CI verification pending.
+- Changes:
+  - Added `createPdfToImageEngine()` with an injectable PDF.js adapter and the public `openPdfDocument()` entry point.
+  - Added local PDF.js core-worker configuration through Vite's `?url` asset import.
+  - Implemented local Blob validation, PDF header validation, file/page-count limits, page metadata, intrinsic rotation handling, sequential one-page rendering, DPI validation, raster limit checks before Canvas allocation, progress callbacks, password prompt/retry/cancel bridging, AbortSignal cancellation, typed errors, and idempotent document cleanup.
+  - Added mocked-adapter tests for loading, validation, page metadata, rotation, rendering, limits, password flow, cancellation, callback isolation, and cleanup.
+- Files changed:
+  - `src/js/documents/pdf-to-image.js`
+  - `src/js/documents/pdfjs-runtime.js`
+  - `tests/pdf-to-image.test.js`
+  - `docs/PHASE_9_API_CONTRACT.md`
+  - `docs/DEVELOPMENT_ROADMAP.md`
+  - `docs/DEVELOPMENT_LOG.md`
+  - `.github/workflows/phase-9-pdf-to-image.yml`
+- Verification:
+  - Dependency installation and the existing full suite/build were previously reported successful by the owner before engine implementation.
+  - The new engine tests and production build have not yet been verified in CI at this checkpoint.
+  - Real-PDF browser testing has not been performed.
+- Remaining work:
+  - Verify the Vite worker output and PDF.js runtime in production build.
+  - Verify CMap, standard-font, ICC, and WASM asset requirements using real fixtures.
+  - Add and run a browser harness against ordinary, rotated, mixed-size, encrypted, malformed, Unicode, and large PDFs.
+  - Confirm the existing image encoder bridge for PNG, JPEG, and WebP in the browser.
+  - Reassess provisional memory and resource limits on representative devices.
+
+
+### 2026-11-28 — Phase 9 PDF.js local supporting assets
+- Status: Implemented on `phase-9-pdf-engine`; production verification pending.
+- Changes:
+  - Added Vite startup copying for PDF.js `cmaps`, `standard_fonts`, `wasm`, and `iccs` directories into ignored `public/pdfjs/`.
+  - Configured the runtime to use same-origin asset URLs based on Vite's `BASE_URL`, with no CDN dependency.
+  - Added a session-level guard that rejects concurrent page renders.
+  - Allowed an empty password string from the password callback because the API contract accepts any string or null.
+- Verification:
+  - Source and configuration have been committed.
+  - Production output paths and real-document requests still require build and browser verification.
+
+
+### 2026-11-28 — Phase 9 initial CI failure analysis and fixes
+- Status: Fixes committed; rerun pending.
+- CI result on the first engine checkpoint:
+  - 200/203 tests passed.
+  - Three failures were identified in the new PDF-to-image test group.
+- Root causes:
+  - The Canvas test helper did not expose the canvases it created, so cleanup assertions inspected the factory function instead of its recorded canvases.
+  - The raster-limit test passed the wrapper returned by the mock-document helper instead of the mock PDF document itself.
+  - The render error mapper checked generic PDF errors before checking `RangeError`, and it did not prioritize the caller's aborted signal when PDF.js cancellation raced with the local abort promise.
+- Fixes:
+  - Exposed created mock canvases for cleanup assertions.
+  - Corrected the mock PDF document passed to the test adapter.
+  - Mapped raster geometry `RangeError` to `LIMIT_EXCEEDED` before generic PDF error normalization.
+  - Prioritized an aborted `AbortSignal` when mapping render cancellation.
+- Verification:
+  - Fixes are committed to `phase-9-pdf-engine`.
+  - CI rerun is pending. Do not treat the engine as validated until the complete suite and production build pass.
+
+
+### 2026-11-28 — Phase 9 duplicate declaration correction
+- Status: Corrected and committed; CI rerun pending.
+- The second CI run caught a duplicate `renderInProgress` declaration introduced while applying the concurrent-render guard. This caused the PDF engine test module to fail parsing before its tests ran.
+- Removed the duplicate declaration. The previous test-helper and error-mapping fixes remain included.
+- Verification: awaiting the next GitHub Actions run.
+
+
+### 2026-11-28 — Phase 9 Canvas factory wiring correction
+- Status: Corrected and committed; CI rerun pending.
+- CI isolated the remaining render failures to a missing dependency handoff: `canvasFactory` was accepted by the injectable engine factory but was not passed into the document-session factory.
+- Passed the configured Canvas factory into each session and removed the temporary diagnostic logging from the test.
+- The raster-limit and abort-mapping tests now pass in the previous run; render success and cancellation tests remain to be confirmed after this wiring fix.
+
+
+### 2026-11-28 — Phase 9 engine automated validation passed
+- Status: Initial engine implementation and automated validation passed; real-browser QA remains open.
+- CI:
+  - GitHub Actions run #4 completed successfully on commit `1d38fb491717f58653a68a8dcdc168b7009003a2`.
+  - `npm ci`: passed.
+  - `npm test`: 204/204 passed, 0 failed, 0 cancelled.
+  - `npm run build`: passed.
+- Confirmed fixes:
+  - Canvas factory is passed into document sessions.
+  - Temporary Canvas cleanup assertions now inspect the created Canvas instances.
+  - Raster limit errors map to `LIMIT_EXCEEDED`.
+  - Render cancellation maps to `ABORTED`.
+  - Concurrent page renders are rejected.
+- Remaining acceptance work:
+  - Run the browser harness with real PDF files.
+  - Verify the worker starts without a fake-worker fallback.
+  - Verify CMap, standard-font, ICC, and WASM requests resolve from local `public/pdfjs/` assets in both dev and production preview.
+  - Verify encrypted, malformed, Unicode/CJK, scanned, rotated, mixed-size, and large PDFs.
+  - Verify PNG, JPEG, and WebP through the existing image encoder and independent viewers.
+  - Reassess resource limits on representative desktop and mobile devices.
+
+
+### 2026-11-28 — Phase 9 manual browser QA harness
+- Status: Harness added; real-file browser verification pending.
+- Changes:
+  - Added `tests/browser-pdf-to-image.html` and `tests/browser-pdf-to-image.js`.
+  - The harness lets the owner select a local PDF, inspect page count and first-page metadata, render a chosen page at supported DPI values, and export PNG/JPEG/WebP through the existing `convertImageDataToFormat()` service.
+  - Added an in-memory password prompt, cancellation control, progress status, preview/download, and document/Object URL cleanup.
+  - Added `docs/PHASE_9_ENGINE_QA.md` with required PDF fixture coverage, worker checks, local asset checks, privacy checks, and production-preview checks.
+- Verification:
+  - Automated CI remains green on the engine checkpoint before this harness addition.
+  - The harness has not yet been run in a real browser. User QA is required for real PDFs and worker/asset behavior.
+
+
+### 2026-11-28 — Phase 9 browser harness CI validation
+- Status: Harness files committed; CI passed. Manual browser QA remains open.
+- GitHub Actions run #8 completed successfully on commit `6c83c8b561f3e2dccf6e10fd631129e9fcf581f5`.
+- Results:
+  - `npm ci`: passed.
+  - `npm test`: 204/204 passed, 0 failed.
+  - `npm run build`: passed.
+- The CI run validates syntax and integration with the existing project test/build pipeline. It does not replace real-browser testing with representative PDFs.

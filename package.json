@@ -10,13 +10,14 @@
     "test": "node --test"
   },
   "dependencies": {
+    "gifuct-js": "^2.1.2",
     "heic-to": "^1.6.7",
+    "jspdf": "4.2.1",
     "jszip": "^3.10.1",
     "lucide": "^1.74.0",
-    "utif2": "^4.1.0",
-    "gifuct-js": "^2.1.2",
     "modern-gif": "^2.1.0",
-    "jspdf": "4.2.1"
+    "pdfjs-dist": "6.5.438",
+    "utif2": "^4.1.0"
   },
   "devDependencies": {
     "vite": "^7.3.8"
@@ -41,5 +42,8 @@
   "bugs": {
     "url": "https://github.com/andra-gs/Images-Format-Converter/issues"
   },
-  "homepage": "https://github.com/andra-gs/Images-Format-Converter#readme"
+  "homepage": "https://github.com/andra-gs/Images-Format-Converter#readme",
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
 }
