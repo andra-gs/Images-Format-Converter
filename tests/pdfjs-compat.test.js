@@ -4,7 +4,11 @@ import { installPdfJsCompatibility } from "../src/js/documents/pdfjs-compat.js";
 
 test("installs Map.prototype.getOrInsertComputed when it is missing", () => {
   class TestMap extends Map {}
-  delete TestMap.prototype.getOrInsertComputed;
+  Object.defineProperty(TestMap.prototype, "getOrInsertComputed", {
+    configurable: true,
+    writable: true,
+    value: undefined
+  });
 
   const installed = installPdfJsCompatibility(TestMap);
   const map = new TestMap();
@@ -17,7 +21,11 @@ test("installs Map.prototype.getOrInsertComputed when it is missing", () => {
 
 test("passes the missing key to the computation callback", () => {
   class TestMap extends Map {}
-  delete TestMap.prototype.getOrInsertComputed;
+  Object.defineProperty(TestMap.prototype, "getOrInsertComputed", {
+    configurable: true,
+    writable: true,
+    value: undefined
+  });
   installPdfJsCompatibility(TestMap);
 
   const map = new TestMap();
@@ -26,7 +34,11 @@ test("passes the missing key to the computation callback", () => {
 
 test("rejects a non-function computation callback", () => {
   class TestMap extends Map {}
-  delete TestMap.prototype.getOrInsertComputed;
+  Object.defineProperty(TestMap.prototype, "getOrInsertComputed", {
+    configurable: true,
+    writable: true,
+    value: undefined
+  });
   installPdfJsCompatibility(TestMap);
 
   assert.throws(
