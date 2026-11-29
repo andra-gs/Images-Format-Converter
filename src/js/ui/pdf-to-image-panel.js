@@ -709,8 +709,9 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
       if (duplicate) continue;
 
       setLoading(true, `Opening ${file.name}…`);
+      let session = null;
       try {
-        const session = await openPdfDocument(file, {
+        session = await openPdfDocument(file, {
           onPassword: async ({ reason }) => {
             const message = reason === "incorrect"
               ? `The password for ${file.name} was incorrect. Try again:`
@@ -752,6 +753,9 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
         }
         addedCount += 1;
       } catch (error) {
+        if (session && !documents.some((entry) => entry.session === session)) {
+          try { await session.destroy(); } catch { /* Preserve the original loading error. */ }
+        }
         rejected.push(`${file.name}: ${error.message || "Could not open this PDF."}`);
       } finally {
         setLoading(false);
