@@ -79,7 +79,7 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
         <p class="pdf-page-hint">Selected pages will be exported in the order shown. Use the arrows to rearrange pages.</p>
       </section>
 
-      <section class="pdf-export-card" aria-labelledby="pdf-export-title">
+      <section class="pdf-export-card" aria-labelledby="pdf-export-title" hidden>
         <div class="pdf-card-heading">
           <div>
             <h3 id="pdf-export-title">Export configuration</h3>
