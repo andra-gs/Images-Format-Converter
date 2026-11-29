@@ -2,6 +2,7 @@ import { createIcons, FileText, Images, Info, ArrowUp, ArrowDown, X, Trash2, Che
 import "../../styles/pdf-to-image.css";
 import { openPdfDocument } from "../documents/pdf-to-image.js";
 import { requestPdfPassword } from "./pdf-password-dialog.js";
+import { validatePdfFile } from "../documents/pdf-file-validation.js";
 import { convertImageDataToFormat } from "../core/conversion-service.js";
 import JSZip from "jszip";
 
@@ -690,16 +691,9 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
     let addedCount = 0;
 
     for (const file of candidates) {
-      if (!(file instanceof Blob) || file.size === 0) {
-        rejected.push(`${file.name || "Unnamed file"} is empty or invalid.`);
-        continue;
-      }
-      if (!file.name.toLowerCase().endsWith(".pdf") && file.type !== "application/pdf") {
-        rejected.push(`${file.name}: only PDF files are supported.`);
-        continue;
-      }
-      if (file.size > 50 * 1024 * 1024) {
-        rejected.push(`${file.name}: exceeds the 50 MiB file limit.`);
+      const validation = validatePdfFile(file);
+      if (!validation.valid) {
+        rejected.push(`${file?.name || "Unnamed file"}: ${validation.message}`);
         continue;
       }
       const duplicate = documents.some((entry) =>
@@ -755,7 +749,18 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
         if (session && !documents.some((entry) => entry.session === session)) {
           try { await session.destroy(); } catch { /* Preserve the original loading error. */ }
         }
-        rejected.push(`${file.name}: ${error.message || "Could not open this PDF."}`);
+        const cancelled = /password request was cancelled/i.test(error?.message || "");
+        const errorMessages = {
+          INVALID_INPUT: "The selected file could not be read or is not a supported PDF.",
+          INVALID_PDF: "This file is not a valid or supported PDF.",
+          LIMIT_EXCEEDED: "This PDF exceeds the supported file or page limits.",
+          PASSWORD_REQUIRED: "This PDF requires a password.",
+          INCORRECT_PASSWORD: "The password was incorrect."
+        };
+        const detail = cancelled
+          ? "Password entry was cancelled. The PDF was not added."
+          : errorMessages[error?.code] || error?.message || "Could not open this PDF.";
+        rejected.push(`${file.name}: ${detail}`);
       } finally {
         setLoading(false);
       }
