@@ -1,8 +1,9 @@
 /**
  * Phase 9 UI-only mock for the PDF-to-Image engine.
  *
- * Keep this module isolated from production engine code. Replace the UI import
- * with ../documents/pdf-to-image.js when Andra's PDF.js engine is integrated.
+ * Keep this module isolated from production engine code. The UI imports the
+ * adapter at ../documents/pdf-to-image.js; Phase 9.7 replaces the adapter's
+ * mock re-export with Andra's PDF.js engine.
  * The mock intentionally reports a fixed three-page document; it does not
  * parse or render the supplied PDF bytes. Encrypted test fixtures may use the
  * explicit marker documented below; this is not real PDF encryption support.
