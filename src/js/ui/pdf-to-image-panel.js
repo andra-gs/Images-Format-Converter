@@ -193,6 +193,7 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
   const exportSettings = { format: "png", dpi: 150, quality: 0.85 };
   const exportLimits = { maxDimension: 8192, maxPixelsPerPage: 16_000_000, maxPixelsPerJob: 100_000_000 };
   const pendingDestroyEntries = new Set();
+  const destroyedSessions = new WeakSet();
   const exportLockedSections = [
     $(".pdf-upload-card"),
     $(".pdf-documents-card"),
@@ -657,12 +658,16 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
   };
 
   const destroyDocument = async (entry) => {
+    const session = entry?.session;
+    if (!session || destroyedSessions.has(session)) return;
     if (isExporting) {
       pendingDestroyEntries.add(entry);
       return;
     }
+    // Mark before awaiting so concurrent cleanup paths cannot destroy twice.
+    destroyedSessions.add(session);
     try {
-      await entry.session?.destroy();
+      await session.destroy();
     } catch (error) {
       console.warn("Could not destroy PDF session:", error);
     }
