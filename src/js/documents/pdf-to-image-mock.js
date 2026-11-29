@@ -78,7 +78,7 @@ export async function openPdfDocument(file, options = {}) {
   const fixtureText = await file.slice(0, Math.min(file.size, 2048)).text();
   const passwordMarker = fixtureText.match(/^%MOCK-ENCRYPTED:PASSWORD=(.*)$/m);
   if (passwordMarker) {
-    const expectedPassword = passwordMarker[1].trimEnd();
+    const expectedPassword = passwordMarker[1].replace(/\r$/, "");
     let suppliedPassword = options.password;
     let reason = suppliedPassword === undefined ? "required" : "incorrect";
     while (suppliedPassword !== expectedPassword) {
