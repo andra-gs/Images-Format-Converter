@@ -1,6 +1,6 @@
 import { createIcons, FileText, Images, Info, ArrowUp, ArrowDown, X, Trash2, Check } from "lucide";
 import "../../styles/pdf-to-image.css";
-import { openPdfDocument } from "../documents/pdf-to-image-mock.js";
+import { openPdfDocument } from "../documents/pdf-to-image.js";
 import { convertImageDataToFormat } from "../core/conversion-service.js";
 import JSZip from "jszip";
 
@@ -146,7 +146,7 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
         </div>
       </section>
 
-      <p class="pdf-to-image-privacy"><i data-lucide="info"></i><span>Files stay on your device. Page cards and previews currently use mock document data; actual PDF page content will appear after the real PDF engine is integrated.</span></p>
+      <p class="pdf-to-image-privacy"><i data-lucide="info"></i><span>Files stay on your device. PDF documents are opened and rendered locally in your browser.</span></p>
     </section>
   `);
 
@@ -218,12 +218,9 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
   const getSelectedPages = () => pages.filter((page) => page.selected);
 
   const getRasterDimensions = (page, dpi = exportSettings.dpi) => {
-    const rotated = Math.abs(page.info.rotation || 0) % 180 === 90;
-    const widthPt = rotated ? page.info.heightPt : page.info.widthPt;
-    const heightPt = rotated ? page.info.widthPt : page.info.heightPt;
     return {
-      width: Math.ceil(widthPt * dpi / 72),
-      height: Math.ceil(heightPt * dpi / 72)
+      width: Math.ceil(page.info.widthPt * dpi / 72),
+      height: Math.ceil(page.info.heightPt * dpi / 72)
     };
   };
 
@@ -331,8 +328,7 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
     pageList.innerHTML = pages.map((page, index) => {
       const width = page.info.widthPt || 595.28;
       const height = page.info.heightPt || 841.89;
-      const rotated = Math.abs(page.info.rotation || 0) % 180 === 90;
-      const ratio = rotated ? height / width : width / height;
+      const ratio = width / height;
       const documentName = documents.find((entry) => entry.id === page.documentId)?.file.name || "PDF";
       return `
         <article class="pdf-page-item ${page.selected ? "is-selected" : ""}" data-page-id="${page.id}">
@@ -715,6 +711,12 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
       setLoading(true, `Opening ${file.name}…`);
       try {
         const session = await openPdfDocument(file, {
+          onPassword: async ({ reason }) => {
+            const message = reason === "incorrect"
+              ? `The password for ${file.name} was incorrect. Try again:`
+              : `This PDF is password-protected. Enter its password:`;
+            return window.prompt(message);
+          },
           onProgress(snapshot) {
             if (snapshot.phase === "loading" && snapshot.total) {
               const percent = Math.round((snapshot.loaded / snapshot.total) * 100);
