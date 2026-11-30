@@ -1561,7 +1561,6 @@ Add newest entries first.
   - The owner reported that the existing Phase 9.6 checks passed before this refinement.
   - This refinement still needs its focused browser check: empty queue, successful add, then remove the final document.
   - Do not treat the earlier test/build result as verification of this latest commit.
-=======
 ### 2026-11-28 — Phase 9 PDF to Image engine initial implementation
 - Status: Initial implementation committed to `phase-9-pdf-engine`; automated CI verification pending.
 - Changes:
