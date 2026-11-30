@@ -652,6 +652,8 @@ This section records planning constraints only. It does not approve dependencies
 ### Phase 10 DOCX decision gate
 A Go decision requires a representative fixture corpus, a compatibility matrix for fonts/margins/tables/images/headers/footers/page breaks/lists/embedded objects, visual comparison against reference rendering with an agreed fidelity threshold, and evidence of local operation within supported browser, bundle, and memory limits.
 
+Initial candidate findings and the prototype/fixture plan are tracked in `docs/PHASE_10_DOCX_RESEARCH.md`. LibreOffice WASM is the first candidate for a controlled prototype only; no dependency or production architecture is approved at this checkpoint.
+
 If these conditions are not met, defer production DOCX-to-PDF and keep it out of the supported-format matrix.
 
 ### v2.0.0 release gate
