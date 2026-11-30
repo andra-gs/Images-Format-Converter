@@ -1,3 +1,81 @@
+## 2026-11-29 — Phase 9.7–9.8: production PDF.js integration and browser QA complete
+
+- **Status:** Farrel's PDF-to-Image UI integration branch has passed the reported automated, production-build, and browser QA checks. This records completion on `phase-9-pdf-ui`; it does not mean the feature has been merged into `main` or included in a stable release.
+- Connected the PDF workspace to the production PDF.js engine and verified real PDF page previews and export workflows in the browser.
+- Browser QA reported passed: multi-page preview and page selection, preview updates, resolution/format settings, single-page export, multi-page export, preview/export cancellation, document removal and replacement, and browser-console checks.
+- The owner also reported that `npm test` and `npm run build` passed after the PDF.js version change.
+- **Compatibility correction:** PDF.js `6.5.438` failed during page rendering in the tested browser because its renderer called `Map.prototype.getOrInsertComputed`, which was unavailable in that runtime. Pinning `pdfjs-dist` to `5.4.624` resolved the observed preview failure.
+- Updated `package.json` and `package-lock.json` to use `pdfjs-dist@5.4.624`. The lockfile synchronization was committed as `1c78223`.
+- Removed temporary render-diagnostic console logging while retaining informative render-error feedback.
+- **Verification record:** browser QA was reported passed by the branch owner; no claim is made here about unreported mobile-device, memory-benchmark, or independent-viewer measurements.
+- **Branch state:** `phase-9-pdf-ui` was pushed and confirmed clean and synchronized with `origin/phase-9-pdf-ui`. Main-branch integration/review remains a separate step.
+- Detailed checklist and result: `docs/PHASE_9_PDF_TO_IMAGE_QA.md`.
+- This entry supersedes earlier Phase 9 planning and pending-verification notes below; those earlier entries are retained as historical development records.
+
+## 2026-11-29 — Phase 9.6.3–9.6.5 implementation checkpoint
+
+- **9.6.3 — Validation and error handling:** added `validatePdfFile()` for Blob validity, empty files, PDF filename/MIME recognition, and the 50 MiB limit. The UI now uses the shared validator for both file-picker and dropzone paths and maps typed engine errors to clearer file-specific feedback. The PDF engine remains responsible for authoritative signature/content validation.
+- **9.6.4 — Lifecycle and resource cleanup:** made UI session destruction idempotent with a `WeakSet`, while preserving deferred destruction during export. Existing preview/export Object URL revocation, temporary ImageData release, operation aborts on unload, and session cleanup were audited and retained.
+- **9.6.5 — Mock integration and verification:** added an adapter contract test and `docs/PHASE_9_6_UI_QA.md` with automated and manual checks for all Phase 9.6 subphases. The mock adapter remains isolated from PDF.js and does not claim to render real PDF content.
+- Additional password fixture correction: preserve trailing spaces in the mock-only fixture password.
+- Commits:
+  - `b255479` — shared PDF file validation helper.
+  - `4a96161` — wire validation and typed error feedback into the UI.
+  - `bc4fcdc` — validation unit tests.
+  - `46f4e18` — idempotent PDF session cleanup.
+  - `92a73b9` — isolated adapter contract test.
+  - `991fb41` — Phase 9.6 browser/automated QA checklist.
+  - `e616b36` — preserve trailing spaces in mock password fixtures.
+- **Verification status:** no local checkout is available in this environment, and the latest commit has no reported CI status checks. Therefore `npm test`, `npm run build`, and browser QA remain unverified. The implementation is committed, but Phase 9.6 must not be marked complete until the checklist is run against the latest branch.
+
+## 2026-11-29 — Phase 9.6.2 password flow integration
+
+- Replaced the browser `window.prompt()` password request with the accessible in-app PDF password dialog.
+- The dialog distinguishes first-time password requests from incorrect-password retries, supports explicit Cancel and Escape, clears the input on close, and includes focus handling and a race-safe AbortSignal check.
+- Added dialog styling consistent with the PDF workspace theme.
+- Extended the isolated mock adapter with an explicitly test-only encrypted-fixture marker (`%MOCK-ENCRYPTED:PASSWORD=<value>`). This simulates the agreed password callback contract only; it does not decrypt or claim to parse real encrypted PDFs.
+- Added mock tests for successful password entry, wrong-password retry followed by success, cancellation on initial prompt, cancellation after an incorrect password, and invalid callback options.
+- Commits:
+  - `4c4369a` — integrate the accessible password dialog into PDF opening.
+  - `5f42997` — simulate protected fixtures in the isolated mock.
+  - `5b1444b` — add password retry/cancellation tests.
+  - `de15c22` — handle the dialog AbortSignal registration race.
+  - `dd8b4e7` — style the password dialog.
+- Status: implementation is wired into the UI and mock contract. Automated tests, production build, and browser verification have not yet been run; Phase 9.6.2 remains pending verification.
+- The earlier foundation-only note below is historical and is superseded by this entry.
+
+## 2026-11-29 — Phase 9.6.2 password-dialog foundation
+
+- Added `src/js/ui/pdf-password-dialog.js`, an accessible native-dialog helper for entering PDF passwords.
+- The helper handles required/incorrect-password messaging, explicit cancellation, AbortSignal cancellation, focus, and cleanup. Password input is cleared when the dialog closes and is not persisted.
+- Added `src/js/documents/pdf-to-image.js` as a Phase 9.6 adapter that deliberately re-exports the isolated mock. This restores the UI import path without connecting the production PDF.js engine prematurely.
+- Commits:
+  - `75652e9` — add accessible PDF password dialog helper.
+  - `df3cf3a` — route PDF UI through isolated mock adapter.
+- Status: foundation only. The password dialog is not yet wired into `addFiles()`, the mock does not yet simulate encrypted fixtures, and no tests/build/browser checks have been run. Do not mark Phase 9.6.2 complete.
+
+## 2026-11-29 — Phase 9.6.1 scope adjustment: remove Cancel opening
+
+- Status: Cancel opening was removed from `phase-9-pdf-ui` after scope review.
+- Removed only the loading-time Cancel opening button, its AbortController wiring, and its cancellation-specific feedback.
+- Preserved the PDF mock contract tests, loading/progress state, document removal, page management, preview cancellation, and export cancellation.
+- The earlier 2026-11-29 entry describing Cancel opening is retained as historical implementation context; this entry supersedes that feature decision.
+- Commit: `3d85f1d` — `refactor(phase-9.6): remove PDF opening cancellation control`.
+- No local test suite, production build, or browser checks have been run for this removal yet.
+- Next: synchronize `phase-9-pdf-ui` with the latest `main` before Phase 9.7 production-engine integration.
+
+## 2026-11-29 — Phase 9.6.1: loading cancellation and mock contract tests
+
+- Status: implementation committed on `phase-9-pdf-ui`; local automated tests and production build have not yet been run for these changes.
+- Added a visible Cancel opening control to the PDF loading state. It aborts the active mock loading operation through its AbortController.
+- When opening is cancelled, the current file is reported as cancelled and the remaining files in that same selection batch are not opened.
+- Added `tests/pdf-to-image-mock.test.js` covering invalid inputs/signatures, page metadata and numbering, invalid pages, DPI-based mock rendering, progress callback isolation, pre-aborted loading, and idempotent session destruction.
+- The UI continues to import only `src/js/documents/pdf-to-image-mock.js`; no production engine module was changed or imported.
+- Commits:
+  - `c11a66d` — add PDF loading cancellation control.
+  - `f774974` — add isolated mock contract tests.
+- Verification still required locally: `npm test`, `npm run build`, and browser interaction checks for cancelling PDF opening and ensuring the rest of the selected batch does not start.
+
 # Development Log
 
 ### 2026-11-28 — Phase 9 raster geometry floating-point fix
@@ -1471,6 +1549,18 @@ Add newest entries first.
   - Open the final UI integration PR from `phase-8-pdf-ui` to `main` for maintainer review. Do not push feature work directly to `main`.
 
 
+
+### 2026-11-29 — Phase 9 PDF export configuration visibility
+- Status: Implemented on `phase-9-pdf-ui`; owner-reported automated and browser checks passed before this small UI refinement.
+- Changes:
+  - Hide the PDF **Export configuration** card while the document queue is empty.
+  - Show it after a PDF has been successfully opened and added to the queue.
+  - Hide it again when the final queued document is removed.
+  - Added the three visibility scenarios to `docs/PHASE_9_6_UI_QA.md`.
+- Verification:
+  - The owner reported that the existing Phase 9.6 checks passed before this refinement.
+  - This refinement still needs its focused browser check: empty queue, successful add, then remove the final document.
+  - Do not treat the earlier test/build result as verification of this latest commit.
 ### 2026-11-28 — Phase 9 PDF to Image engine initial implementation
 - Status: Initial implementation committed to `phase-9-pdf-engine`; automated CI verification pending.
 - Changes:
@@ -1585,3 +1675,19 @@ Add newest entries first.
   - `npm test`: 204/204 passed, 0 failed.
   - `npm run build`: passed.
 - The CI run validates syntax and integration with the existing project test/build pipeline. It does not replace real-browser testing with representative PDFs.
+
+### 2026-11-29 — Phase 9 PDF-to-Image UI integration and QA completed
+- Status: Complete on `phase-9-pdf-ui`; main-branch integration and stable release inclusion remain pending.
+- The branch owner confirmed all Phase 9.8 browser checks passed with real PDF input:
+  - Multi-page preview and page-selection refresh.
+  - Resolution and output-format changes.
+  - Single-page and multi-page export.
+  - Preview and export cancellation.
+  - PDF removal and replacement.
+  - Browser-console check.
+- The owner also reported `npm test` and `npm run build` passing after pinning `pdfjs-dist@5.4.624`.
+- Compatibility finding: `pdfjs-dist@6.5.438` failed in the tested browser because the renderer called `Map.prototype.getOrInsertComputed`, which was unavailable. Pinning `5.4.624` resolved the observed preview failure.
+- Updated `package.json` and `package-lock.json` to the pinned version. Lockfile synchronization was committed as `1c78223` and pushed to `phase-9-pdf-ui`.
+- Removed temporary diagnostic logging while retaining informative render-error feedback.
+- QA record: `docs/PHASE_9_PDF_TO_IMAGE_QA.md`.
+- Remaining gates: code review/merge into `main` and inclusion in a stable release. Mobile-device verification, independent-viewer comparisons, memory benchmarks, and performance measurements are not claimed as complete.

@@ -1,6 +1,8 @@
 import { createIcons, FileText, Images, Info, ArrowUp, ArrowDown, X, Trash2, Check } from "lucide";
 import "../../styles/pdf-to-image.css";
-import { openPdfDocument } from "../documents/pdf-to-image-mock.js";
+import { openPdfDocument } from "../documents/pdf-to-image.js";
+import { requestPdfPassword } from "./pdf-password-dialog.js";
+import { validatePdfFile } from "../documents/pdf-file-validation.js";
 import { convertImageDataToFormat } from "../core/conversion-service.js";
 import JSZip from "jszip";
 
@@ -77,7 +79,7 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
         <p class="pdf-page-hint">Selected pages will be exported in the order shown. Use the arrows to rearrange pages.</p>
       </section>
 
-      <section class="pdf-export-card" aria-labelledby="pdf-export-title">
+      <section class="pdf-export-card" aria-labelledby="pdf-export-title" hidden>
         <div class="pdf-card-heading">
           <div>
             <h3 id="pdf-export-title">Export configuration</h3>
@@ -146,7 +148,7 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
         </div>
       </section>
 
-      <p class="pdf-to-image-privacy"><i data-lucide="info"></i><span>Files stay on your device. Page cards and previews currently use mock document data; actual PDF page content will appear after the real PDF engine is integrated.</span></p>
+      <p class="pdf-to-image-privacy"><i data-lucide="info"></i><span>Files stay on your device. PDF documents are opened and rendered locally in your browser.</span></p>
     </section>
   `);
 
@@ -182,7 +184,6 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
   const pages = [];
   let nextDocumentId = 1;
   let isLoading = false;
-  let loadController = null;
   let isPreviewing = false;
   let previewController = null;
   let isExporting = false;
@@ -192,6 +193,7 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
   const exportSettings = { format: "png", dpi: 150, quality: 0.85 };
   const exportLimits = { maxDimension: 8192, maxPixelsPerPage: 16_000_000, maxPixelsPerJob: 100_000_000 };
   const pendingDestroyEntries = new Set();
+  const destroyedSessions = new WeakSet();
   const exportLockedSections = [
     $(".pdf-upload-card"),
     $(".pdf-documents-card"),
@@ -219,12 +221,9 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
   const getSelectedPages = () => pages.filter((page) => page.selected);
 
   const getRasterDimensions = (page, dpi = exportSettings.dpi) => {
-    const rotated = Math.abs(page.info.rotation || 0) % 180 === 90;
-    const widthPt = rotated ? page.info.heightPt : page.info.widthPt;
-    const heightPt = rotated ? page.info.widthPt : page.info.heightPt;
     return {
-      width: Math.ceil(widthPt * dpi / 72),
-      height: Math.ceil(heightPt * dpi / 72)
+      width: Math.ceil(page.info.widthPt * dpi / 72),
+      height: Math.ceil(page.info.heightPt * dpi / 72)
     };
   };
 
@@ -282,6 +281,8 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
 
   const updateSummary = () => {
     const selectedCount = getSelectedPages().length;
+    // Keep export settings out of the way until at least one PDF is in the queue.
+    $(".pdf-export-card").hidden = documents.length === 0;
     $("#pdf-document-count").textContent = documents.length
       ? `${documents.length} ${documents.length === 1 ? "document" : "documents"} · ${pages.length} total pages`
       : "No documents added";
@@ -332,8 +333,7 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
     pageList.innerHTML = pages.map((page, index) => {
       const width = page.info.widthPt || 595.28;
       const height = page.info.heightPt || 841.89;
-      const rotated = Math.abs(page.info.rotation || 0) % 180 === 90;
-      const ratio = rotated ? height / width : width / height;
+      const ratio = width / height;
       const documentName = documents.find((entry) => entry.id === page.documentId)?.file.name || "PDF";
       return `
         <article class="pdf-page-item ${page.selected ? "is-selected" : ""}" data-page-id="${page.id}">
@@ -660,12 +660,16 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
   };
 
   const destroyDocument = async (entry) => {
+    const session = entry?.session;
+    if (!session || destroyedSessions.has(session)) return;
     if (isExporting) {
       pendingDestroyEntries.add(entry);
       return;
     }
+    // Mark before awaiting so concurrent cleanup paths cannot destroy twice.
+    destroyedSessions.add(session);
     try {
-      await entry.session?.destroy();
+      await session.destroy();
     } catch (error) {
       console.warn("Could not destroy PDF session:", error);
     }
@@ -694,16 +698,9 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
     let addedCount = 0;
 
     for (const file of candidates) {
-      if (!(file instanceof Blob) || file.size === 0) {
-        rejected.push(`${file.name || "Unnamed file"} is empty or invalid.`);
-        continue;
-      }
-      if (!file.name.toLowerCase().endsWith(".pdf") && file.type !== "application/pdf") {
-        rejected.push(`${file.name}: only PDF files are supported.`);
-        continue;
-      }
-      if (file.size > 50 * 1024 * 1024) {
-        rejected.push(`${file.name}: exceeds the 50 MiB file limit.`);
+      const validation = validatePdfFile(file);
+      if (!validation.valid) {
+        rejected.push(`${file?.name || "Unnamed file"}: ${validation.message}`);
         continue;
       }
       const duplicate = documents.some((entry) =>
@@ -714,11 +711,13 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
       if (duplicate) continue;
 
       setLoading(true, `Opening ${file.name}…`);
-      const controller = new AbortController();
-      loadController = controller;
+      let session = null;
       try {
-        const session = await openPdfDocument(file, {
-          signal: controller.signal,
+        session = await openPdfDocument(file, {
+          onPassword: ({ reason }) => requestPdfPassword({
+            fileName: file.name,
+            reason
+          }),
           onProgress(snapshot) {
             if (snapshot.phase === "loading" && snapshot.total) {
               const percent = Math.round((snapshot.loaded / snapshot.total) * 100);
@@ -754,9 +753,22 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
         }
         addedCount += 1;
       } catch (error) {
-        rejected.push(`${file.name}: ${error.message || "Could not open this PDF."}`);
+        if (session && !documents.some((entry) => entry.session === session)) {
+          try { await session.destroy(); } catch { /* Preserve the original loading error. */ }
+        }
+        const cancelled = /password request was cancelled/i.test(error?.message || "");
+        const errorMessages = {
+          INVALID_INPUT: "The selected file could not be read or is not a supported PDF.",
+          INVALID_PDF: "This file is not a valid or supported PDF.",
+          LIMIT_EXCEEDED: "This PDF exceeds the supported file or page limits.",
+          PASSWORD_REQUIRED: "This PDF requires a password.",
+          INCORRECT_PASSWORD: "The password was incorrect."
+        };
+        const detail = cancelled
+          ? "Password entry was cancelled. The PDF was not added."
+          : errorMessages[error?.code] || error?.message || "Could not open this PDF.";
+        rejected.push(`${file.name}: ${detail}`);
       } finally {
-        loadController = null;
         setLoading(false);
       }
     }
@@ -884,7 +896,6 @@ if (mountPoint && !document.querySelector("#pdf-to-image-panel")) {
   });
 
   window.addEventListener("beforeunload", () => {
-    loadController?.abort();
     previewController?.abort();
     exportController?.abort();
     for (const url of previewObjectUrls) URL.revokeObjectURL(url);

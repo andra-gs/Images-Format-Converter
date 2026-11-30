@@ -249,7 +249,7 @@ The detailed phase scope and acceptance criteria are maintained in docs/DEVELOPM
 
 ## 12. Expanded roadmap and team responsibilities (Phases 8–13)
 
-All responsibilities below are planned, not completed. Detailed scope and acceptance criteria are in docs/DEVELOPMENT_ROADMAP.md.
+Phase 9 feature-branch implementation and owner-reported QA are complete. Phases 10–13 remain planned. Detailed scope and acceptance criteria are in docs/DEVELOPMENT_ROADMAP.md.
 
 | Phase | Andra (andra-gs) | Farrel (FarrelPtrv) |
 |---|---|---|

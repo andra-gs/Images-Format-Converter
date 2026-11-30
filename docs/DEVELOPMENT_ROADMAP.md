@@ -489,15 +489,19 @@ Remaining gates and constraints:
 
 ### Phase 9: PDF to Image
 
-**Status: In progress.** API and ownership boundaries are agreed. The initial PDF.js loading and page-rendering engine is implemented on `phase-9-pdf-engine`; local supporting-asset copying and a sequential-render guard are included. GitHub Actions passed 204/204 automated tests and the production build on 2026-11-28. Real-PDF browser and device verification remain open. Farrel owns the separate UI branch. Resource limits, worker emission, supporting assets, browser compatibility, and real-device memory behavior still require verification.
+**Status: Complete on the feature branches; main-branch integration and release inclusion are pending.** The production PDF.js engine and Farrel's PDF-to-Image UI are integrated on their respective Phase 9 branches. The UI branch passed the reported automated tests, production build, and real-PDF browser QA on 2026-11-29. See `docs/PHASE_9_PDF_TO_IMAGE_QA.md` and the completion entry in `docs/DEVELOPMENT_LOG.md`.
 
-**Current decisions:**
-- One PDF document may contain up to 200 pages, provisionally.
-- Render selected pages sequentially, with one active page render and a 100 MP total export-job pixel cap.
-- Use `pdfjs-dist@6.5.438` as the candidate, with one local core worker. Do not add renderer workers or remote assets in the initial implementation.
-- Copy PDF.js CMaps, standard fonts, ICC profiles, and WASM decoder assets into ignored `public/pdfjs/` at Vite startup so dynamically named local assets are available in dev and production builds.
-- Password prompt/retry/cancel is required; passwords remain in memory only.
-- Target-size optimization is outside Phase 9 scope.
+**Final implementation decisions and verification:**
+- One PDF document may contain up to 200 pages.
+- Selected pages are rendered sequentially, with one active page render and a 100 MP total export-job pixel cap.
+- Pin `pdfjs-dist@5.4.624`. Version `6.5.438` failed in the tested browser because the renderer required `Map.prototype.getOrInsertComputed`; the downgrade resolved the observed preview failure.
+- PDF.js uses one local core worker. No additional renderer worker or remote runtime assets are introduced.
+- PDF.js CMaps, standard fonts, ICC profiles, and WASM decoder assets are copied into ignored `public/pdfjs/` at Vite startup.
+- Password prompt/retry/cancel is supported; passwords remain in memory only.
+- Target-size optimization remains outside Phase 9 scope.
+- Owner-reported browser checks passed for multi-page preview and page selection, preview refresh, resolution/format settings, single and multi-page export, preview/export cancellation, document removal/replacement, and browser-console checks.
+- The owner reported `npm test` and `npm run build` passed after the PDF.js downgrade. Mobile-device, memory-benchmark, and independent-viewer results are not claimed unless separately recorded.
+- Feature-branch QA is complete; merge/review into `main` and release publication are separate gates.
 
 
 **Priority: P1.**
@@ -816,7 +820,7 @@ Create branches from latest main when each phase starts. Names are conventions, 
 | Phase | Andra (andra-gs) | Farrel (FarrelPtrv) |
 |---|---|---|
 | 8 | phase-8-pdf-engine | phase-8-pdf-ui |
-| 9 | phase-9-pdf-renderer | phase-9-pdf-to-image-ui |
+| 9 | phase-9-pdf-engine | phase-9-pdf-ui |
 | 10 | phase-10-docx-research | phase-10-docx-prototype |
 | 11 | phase-11-pdf-engine | phase-11-pdf-management-ui |
 | 12 | phase-12-document-core | phase-12-unified-ui |
