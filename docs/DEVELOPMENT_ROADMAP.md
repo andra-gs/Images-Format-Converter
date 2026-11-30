@@ -489,7 +489,7 @@ Remaining gates and constraints:
 
 ### Phase 9: PDF to Image
 
-**Status: Complete on the feature branches; main-branch integration and release inclusion are pending.** The production PDF.js engine and Farrel's PDF-to-Image UI are integrated on their respective Phase 9 branches. The UI branch passed the reported automated tests, production build, and real-PDF browser QA on 2026-11-29. See `docs/PHASE_9_PDF_TO_IMAGE_QA.md` and the completion entry in `docs/DEVELOPMENT_LOG.md`.
+**Status: Complete on `main`; stable-release publication is pending as a separate release decision.** The production PDF.js engine and Farrel's PDF-to-Image UI were integrated through PR #16 (merge commit `1843e9b`). On 2026-11-30, the project owner reported all 12 manual browser QA categories passed. The PR's GitHub Actions checks also passed, including automated tests, production build, Phase 4/8/9 validation, and CodeQL Advanced. See `docs/PHASE_9_PDF_TO_IMAGE_QA.md` and `docs/DEVELOPMENT_LOG.md`.
 
 **Final implementation decisions and verification:**
 - One PDF document may contain up to 200 pages.
@@ -501,7 +501,7 @@ Remaining gates and constraints:
 - Target-size optimization remains outside Phase 9 scope.
 - Owner-reported browser checks passed for multi-page preview and page selection, preview refresh, resolution/format settings, single and multi-page export, preview/export cancellation, document removal/replacement, and browser-console checks.
 - The owner reported `npm test` and `npm run build` passed after the PDF.js downgrade. Mobile-device, memory-benchmark, and independent-viewer results are not claimed unless separately recorded.
-- Feature-branch QA is complete; merge/review into `main` and release publication are separate gates.
+- Phase 9 implementation, PR review/merge, CI validation, and owner-reported manual browser QA are complete on `main`. Stable-release publication remains a separate release gate.
 
 
 **Priority: P1.**
