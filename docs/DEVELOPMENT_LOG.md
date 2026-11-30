@@ -1,3 +1,13 @@
+## 2026-11-30 — Phase 9 integrated and manual browser QA completed
+
+- **Status:** Phase 9 PDF-to-Image implementation is merged into `main` through PR #16 (merge commit `1843e9b`). The project owner subsequently reported all 12 manual browser QA categories passed.
+- Recorded the post-merge QA result in `docs/PHASE_9_PDF_TO_IMAGE_QA.md`: application preparation; PDF upload/document management; page settings; PNG, JPEG, and WebP; preview/download; progress/cancellation; password/error handling; resource/stability; responsive UI; and final verification.
+- The owner reported no bugs or additional findings. The manual QA result is explicitly marked owner-reported and was not independently rerun during this documentation update.
+- PR #16's GitHub Actions checks passed during review: Phase 4 validation, Phase 8 validation, Phase 9 validation, `npm test`, `npm run build`, and CodeQL Advanced.
+- Updated the Phase 9 roadmap status to reflect completion on `main`. Stable-release publication remains a separate release decision.
+- Provisional PDF resource limits still require dedicated real-device memory/performance measurement; the general resource/stability QA pass is not represented as a formal benchmark.
+- Documentation update commits: QA record `f45b9f1`; this development-log entry and roadmap status follow in separate commits.
+
 ## 2026-11-29 — Phase 9.7–9.8: production PDF.js integration and browser QA complete
 
 - **Status:** Farrel's PDF-to-Image UI integration branch has passed the reported automated, production-build, and browser QA checks. This records completion on `phase-9-pdf-ui`; it does not mean the feature has been merged into `main` or included in a stable release.
