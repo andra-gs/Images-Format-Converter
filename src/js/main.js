@@ -16,7 +16,8 @@ import {
   FileOutput,
   Info,
   Image,
-  FileArchive
+  FileArchive,
+  Check
 } from "lucide";
 import "../styles/main.css";
 import { validateImageFile } from "./core/file-validator.js";
@@ -43,7 +44,8 @@ const iconSet = {
   FileOutput,
   Info,
   Image,
-  FileArchive
+  FileArchive,
+  Check
 };
 
 const renderIcons = () => createIcons({ icons: iconSet });
