@@ -449,13 +449,13 @@ Deliverable: completed QA, synchronized project documentation, and the published
 
 The first stable release focuses on image conversion. The next development track adds document workflows for common academic tasks while preserving the local-first principle. PDF and Word files are document formats, so they must use a document-processing pipeline rather than being forced into the existing raster-image conversion service.
 
-Phases 8–13 are planned, with Phase 8 currently in progress on its engine and UI feature branches. The Image to PDF engine is implemented on `phase-8-image-to-pdf` and is not yet merged into `main` or advertised as a released capability. No PDF or Word conversion capability is available from the stable application yet. Start each phase only after its scope, technical dependencies, ownership, and acceptance criteria are agreed. Keep the existing image pipeline stable and reusable where appropriate.
+Phase 8 Image to PDF is integrated into `main` through PR #14, and Phase 9 PDF to Image is complete on `main` through PR #16. Phase 9's owner-reported browser QA is recorded in `docs/PHASE_9_PDF_TO_IMAGE_QA.md`. The stable `v1.0.0` release predates these document workflows, so do not advertise them as part of that release until a separate release is published. Phase 10 begins as a research/prototype gate. Keep the existing image pipeline stable and reusable where appropriate.
 
 ### Phase 8: Image to PDF
 
 **Priority: P1. First document feature.**
 
-**Status: UI and engine implementation integrated on `phase-8-pdf-ui`; final UI integration PR is pending review and merge.** The production engine was merged into `main` through PR #13. The UI branch now uses that engine and no longer contains the mock implementation.
+**Status: Engine and UI integrated into `main` through PR #13 and PR #14.** The production UI calls the real engine APIs and no longer uses the mock implementation.
 
 Objective: let users convert one or more supported images into a single PDF document entirely in the browser.
 
@@ -474,7 +474,7 @@ Engine and integration:
 - jsPDF 4.2.1 is pinned and isolated inside `src/js/documents/image-to-pdf.js`.
 - The UI calls `calculateImagePdfPageLayout()` and `createImagePdf()`; it does not import jsPDF or duplicate decoding, geometry, or PDF composition.
 - The generated preview/download accepts only the non-empty `application/pdf` Blob returned by the engine. No mock PDF or fake download is used.
-- The engine implementation was merged into `main` through PR #13. The UI integration remains on `phase-8-pdf-ui` pending its own PR review.
+- The engine implementation was merged into `main` through PR #13. The UI integration was merged through PR #14 and uses the production engine.
 
 Verification:
 - The owner reported `npm test` passing **180/180 tests**, with no failures or cancellations.
@@ -485,7 +485,7 @@ Verification:
 Remaining gates and constraints:
 - Transparent background remains disabled until its separate verification gate passes.
 - Production bundle and memory behavior measurements remain follow-up verification items; do not claim these measurements are complete.
-- Final UI integration PR review and merge are still required before advertising Phase 8 as part of the stable `main` application.
+- PR #14 is merged; the Phase 8 engine and UI are integrated on `main`. Transparent background remains disabled, and production bundle/memory measurements remain follow-up verification items. Stable-release publication is a separate release decision.
 
 ### Phase 9: PDF to Image
 
@@ -533,6 +533,8 @@ Completion criteria:
 ### Phase 10: DOCX to PDF
 
 **Priority: P2. Research and prototype gate before full implementation.**
+
+**Status: Research started on `phase-10-docx-engine`. No runtime, dependency, or production architecture has been approved. Initial findings: `docs/PHASE_10_DOCX_RESEARCH.md`.**
 
 Objective: investigate and, only if quality is acceptable, add browser-local conversion of modern Microsoft Word DOCX documents to PDF.
 
@@ -760,7 +762,7 @@ All phases below are planned. Complete implementation and verification gates bef
 
 ### Phase 10: DOCX to PDF research and prototype
 **Andra, research and fidelity gate**
-- Evaluate Mammoth.js, docx-preview, and feasible local/LibreOffice approaches as candidates only.
+- Evaluate Mammoth.js and docx-preview as preview/semantic-extraction tools, and compare feasible local LibreOffice WASM and ONLYOFFICE/x2t WASM approaches as conversion-engine candidates only. See `docs/PHASE_10_DOCX_RESEARCH.md`.
 - Build a representative DOCX corpus covering fonts, margins, headings, tables, images, headers/footers, page breaks, lists, and embedded objects.
 - Compare output against reference rendering. Document compatibility, bundle size, memory, browser support, performance, and licensing.
 - Produce a Go/No-Go recommendation. Do not claim Word-equivalent output without evidence.
