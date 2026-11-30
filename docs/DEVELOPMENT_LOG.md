@@ -1,3 +1,12 @@
+## 2026-11-30 — Phase 10 DOCX-to-PDF research started
+
+- **Status:** Phase 10 is active as a research and prototype gate on `phase-10-docx-engine`. No production engine, dependency, or API contract has been approved.
+- Confirmed Phase 8's engine/UI integration is merged into `main` through PR #13 and PR #14. Corrected stale roadmap statements that still described the Phase 8 UI PR as pending.
+- Confirmed Phase 9 is integrated into `main` through PR #16 (merge commit `1843e9b`); the project owner's 12-category browser QA report is recorded in `docs/PHASE_9_PDF_TO_IMAGE_QA.md`.
+- Added `docs/PHASE_10_DOCX_RESEARCH.md` with initial candidate analysis, local-first constraints, a representative DOCX fixture plan, prototype steps, and Go/No-Go criteria.
+- Initial desk research identifies LibreOffice WASM as the strongest first prototype candidate, not an approved production dependency. Browser compatibility, runtime size, peak memory, responsiveness, license obligations, and visual fidelity still require validation. ONLYOFFICE/x2t WASM remains a secondary candidate with AGPL licensing implications. Mammoth.js and docx-preview are not considered faithful PDF layout engines.
+- No application source code or dependencies were changed. Automated tests and production build were not run because this checkpoint contains documentation only.
+
 ## 2026-11-30 — Phase 9 integrated and manual browser QA completed
 
 - **Status:** Phase 9 PDF-to-Image implementation is merged into `main` through PR #16 (merge commit `1843e9b`). The project owner subsequently reported all 12 manual browser QA categories passed.
