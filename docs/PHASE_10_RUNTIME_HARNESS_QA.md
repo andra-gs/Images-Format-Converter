@@ -26,7 +26,7 @@ Open:
 
 The fetch script downloads the pinned upstream wrapper, engine page, cooperative-thread helper, license notices, and four compressed runtime assets. It verifies each compressed binary with its recorded SHA-256 before extraction.
 
-The runtime is placed in `public/docx-runtime/`, which is ignored by Git. Do not commit the extracted binaries. The harness loads them from the same origin as the Vite development server.
+The runtime is placed in `tests/runtime-assets/`, which is ignored by Git and remains outside the production build. Do not commit the extracted binaries. The harness loads them from the same origin as the Vite development server.
 
 ## 2. Runtime and browser checks
 
