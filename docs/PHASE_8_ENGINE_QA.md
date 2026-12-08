@@ -1,6 +1,8 @@
 # Phase 8 Engine Browser QA
 
-This checklist is for the Image to PDF engine on branch `phase-8-image-to-pdf`. It is not a release sign-off. Record actual results before marking Phase 8 complete.
+This is the detailed browser-harness checklist created during Phase 8 engine development on `phase-8-image-to-pdf`. The engine and UI integration are now merged into `main` through PR #13 and PR #14. The owner-reported integrated UI verification is recorded in `docs/PHASE_8_PDF_UI.md`.
+
+The unchecked items below were not individually recorded in this checklist. They must not be interpreted as failed tests, but they also must not be claimed as passed. In particular, independent-viewer coverage, mobile-class device testing, measured memory/performance behavior, and transparency remain separate verification items. Transparent page backgrounds remain disabled.
 
 ## Run the browser harness
 
