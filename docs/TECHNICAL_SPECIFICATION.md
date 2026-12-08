@@ -586,7 +586,7 @@ Phases 8 and 9 are implemented and integrated into `main`. This section records 
 
 ### Separation from the image pipeline
 
-PDF and DOCX are document formats. Do not add them to the raster image decoder/encoder registry as if they were ordinary image codecs. Introduce a separate document-processing layer when Phase 8 begins.
+PDF and DOCX are document formats. Do not add them to the raster image decoder/encoder registry as if they were ordinary image codecs. Phase 8 and Phase 9 use the separate document-processing layer under `src/js/documents/`.
 
 Conceptual flow:
 
@@ -598,15 +598,15 @@ Presentation: Document UI
   -> Existing image encoders only for PDF-page-to-image export
   -> Local Blob, preview, and download
 
-The exact module boundaries and worker ownership must be designed against the implementation that exists when the phase starts. This flow is a direction, not a prescribed file structure or API.
+The implemented Phase 8 and Phase 9 engine entry points are `src/js/documents/image-to-pdf.js` and `src/js/documents/pdf-to-image.js`. The conceptual flow above describes the separation of UI, orchestration, validation, document adapters, image-encoder bridge, and local output; future document modules must follow the same separation without assuming an unimplemented API.
 
 ### Candidate libraries for evaluation
 
 | Library | Candidate role | Evaluation notes |
 |---|---|---|
 | pdf-lib | Create PDFs, copy/merge pages, page manipulation | Verify image embedding, page operations, document feature preservation, memory, and browser behavior |
-| jsPDF | Create PDFs from raster images and page layouts | Selected for Phase 8 on the `phase-8-image-to-pdf` feature branch at version 4.2.1. Verify page sizing, image quality, transparency, and production bundle impact |
-| PDF.js | Parse PDFs and render pages to Canvas | Review worker setup, fonts, supported PDF features, memory, and rendering fidelity |
+| jsPDF | Create PDFs from raster images and page layouts | Selected and pinned as `jspdf@4.2.1` for Phase 8; integrated into `main` through PR #13. Transparent output and bundle/memory measurements remain limited or unverified |
+| PDF.js | Parse PDFs and render pages to Canvas | Selected and pinned as `pdfjs-dist@5.4.624` for Phase 9; integrated into `main` through PR #15. Uses a local core worker and local supporting assets |
 | Mammoth.js | Extract DOCX semantic content to HTML | Not a Microsoft Word layout engine; do not claim exact pagination or visual fidelity |
 | docx-preview | Render DOCX content in a browser for preview | Preview does not establish a reliable PDF export path or Word-equivalent layout |
 | LibreOffice | Reference renderer for DOCX fidelity evaluation | A remote service is outside the privacy model; local/WASM feasibility must be demonstrated before adoption |
