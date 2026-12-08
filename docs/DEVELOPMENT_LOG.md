@@ -1710,3 +1710,14 @@ Add newest entries first.
 - Removed temporary diagnostic logging while retaining informative render-error feedback.
 - QA record: `docs/PHASE_9_PDF_TO_IMAGE_QA.md`.
 - Remaining gates: code review/merge into `main` and inclusion in a stable release. Mobile-device verification, independent-viewer comparisons, memory benchmarks, and performance measurements are not claimed as complete.
+
+
+### 2026-12-08 — Phase 10 LibreOffice WASM P0 source review
+- Status: Upstream source/release review completed on `phase-10-docx-engine`; runtime execution remains pending.
+- Pinned the controlled-prototype reference to upstream `libreoffice-wasm v0.2.0` tag commit `f01a1827a39d4d9edede31a3512b9c9151ca31b9`, using the release's published asset checksums.
+- Confirmed the release is built from LibreOffice core 27.2 alpha with Emscripten 4.0.10 and includes headless Writer, Calc, and Impress.
+- Recorded the four compressed runtime assets at 80,429,391 bytes total, their SHA-256 values, same-origin hosting requirement, and separate MIT/MPL-2.0/third-party/font licensing obligations.
+- Reviewed the upstream API and documented serial fresh-runtime jobs, approximately 1 GB upstream-reported WASM memory per job, 10-minute default timeout, lack of an explicit cancellation API, and the need for independent PDF output validation.
+- Updated the JSPI compatibility note: current support references list Chrome/Edge 137+, Firefox 153+, and Safari 27+. Browser compatibility still requires a real runtime test.
+- No application dependency, source code, UI, or production architecture was changed. No WASM binary was downloaded or executed. No conversion, memory, or fidelity result is claimed.
+- Next: build an isolated localhost browser harness and checksum-verifying asset-fetch script, then run real DOCX smoke tests before proceeding to the fixture fidelity gate.
