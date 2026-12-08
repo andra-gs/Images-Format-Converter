@@ -159,7 +159,7 @@ A conversion is successful only when:
 
 ## 8. Current phase and out of scope for the initial MVP
 
-Phase 4 (Advanced Format Support) was completed on 2026-11-20. Phase 5 (Image Manipulation) was merged through PR #5 and its integrated Editor workflow was verified. Phase 6 (Image Optimization and Export Workflow) was completed through PR #7 and PR #9, both merged into `main` by 2026-11-25. PR #9 reports 156/156 automated tests passing, a successful production build, successful integrated browser checks, and passing GitHub Actions. Phase 7 testing and documentation were completed on 2026-11-26, based on the project owner's confirmation that all planned QA activities were performed. The first stable GitHub release `v1.0.0` was published on 2026-11-26 at tag commit `df882784d4bd18854067663191bc4b00dae5c0d5`. A previously reported startup-skeleton theme mismatch remains a separately tracked UI issue for a future maintenance update.
+Phase 4 (Advanced Format Support) was completed on 2026-11-20. Phase 5 (Image Manipulation) was merged through PR #5 and its integrated Editor workflow was verified. Phase 6 (Image Optimization and Export Workflow) was completed through PR #7 and PR #9, both merged into `main` by 2026-11-25. PR #9 reports 156/156 automated tests passing, a successful production build, successful integrated browser checks, and passing GitHub Actions. Phase 7 testing and documentation were completed on 2026-11-26, based on the project owner's confirmation that all planned QA activities were performed. The first stable GitHub release `v1.0.0` was published on 2026-11-26 at tag commit `df882784d4bd18854067663191bc4b00dae5c0d5`. After that release, Phase 8 (Image to PDF) was integrated through PR #13 and PR #14, and Phase 9 (PDF to Image) through PR #15 and PR #16. Both workflows are present on `main` but are not included in the published `v1.0.0` release. The owner confirmed on 2026-12-08 that the startup-skeleton theme mismatch has been fixed on `main`.
 
 - User accounts and authentication.
 - Cloud storage.
@@ -218,7 +218,7 @@ ChatGPT must read the root-level `AGENTS.md` first and identify the developer's 
 - Phase 6: Image Optimization Engine and Export UI production integration are complete.
 - Phase 7: testing and documentation complete, based on project-owner confirmation. Stable release `v1.0.0` published on 2026-11-26.
 - Deferred backlog: Metadata Management remains unassigned and outside Phase 6.
-- Known UI issue in `v1.0.0`: the startup skeleton was last reported to always appear in the light theme. The application theme itself switches between light and dark, and the no-unstyled-content-flash check passed. Track this separately for a future maintenance update until a fix and retest are recorded.
+- Historical `v1.0.0` limitation: the startup skeleton theme mismatch was reported after the original release. The project owner confirmed on 2026-12-08 that the issue is fixed on `main`; do not treat the fix as part of the already-published `v1.0.0` tag.
 - Release: https://github.com/andra-gs/Images-Format-Converter/releases/tag/v1.0.0
 
 
@@ -238,7 +238,9 @@ Planned sequence:
 - Keep document parsing, rendering, composition, and export in a separate document-processing layer. Reuse existing image decoders and encoders only through stable interfaces.
 - Preserve local-first privacy. Selected documents and their contents must not be uploaded to a backend, cloud storage, or remote conversion service.
 - Evaluate libraries for licensing, maintenance, browser compatibility, bundle size, performance, memory use, and real-document fidelity before selecting dependencies.
-- PDF.js is a candidate for PDF parsing and page rendering. pdf-lib and jsPDF are candidates for PDF creation and page manipulation. These are candidates only, not approved dependencies.
+- Phase 8 uses the approved and pinned `jspdf@4.2.1` dependency for image-to-PDF generation.
+- Phase 9 uses the approved and pinned `pdfjs-dist@5.4.624` dependency for PDF loading and page rendering. Version `6.5.438` was rejected after a browser compatibility failure.
+- `pdf-lib` is not installed. Future PDF management dependencies require a separate evaluation.
 - Mammoth.js and docx-preview may be evaluated for DOCX content extraction or browser preview. Neither should be assumed to reproduce Microsoft Word's layout faithfully.
 - Do not implement DOCX-to-PDF by taking screenshots of HTML and presenting the result as a faithful Word conversion.
 - Establish limits for file size, page count, rendered pixel count, and concurrent document operations. Process long documents incrementally and release canvases, workers, object URLs, and large buffers.
@@ -249,7 +251,7 @@ The detailed phase scope and acceptance criteria are maintained in docs/DEVELOPM
 
 ## 12. Expanded roadmap and team responsibilities (Phases 8–13)
 
-Phase 9 feature-branch implementation and owner-reported QA are complete. Phases 10–13 remain planned. Detailed scope and acceptance criteria are in docs/DEVELOPMENT_ROADMAP.md.
+Phases 8 and 9 are implemented and integrated into `main` through PRs #13/#14 and #15/#16. Phase 9 owner-reported QA is recorded in `docs/PHASE_9_PDF_TO_IMAGE_QA.md`. Phase 10 remains a research/prototype decision gate; Phases 11–13 remain planned. Detailed scope and acceptance criteria are in `docs/DEVELOPMENT_ROADMAP.md`.
 
 | Phase | Andra (andra-gs) | Farrel (FarrelPtrv) |
 |---|---|---|
