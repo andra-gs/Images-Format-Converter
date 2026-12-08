@@ -224,13 +224,14 @@ ChatGPT must read the root-level `AGENTS.md` first and identify the developer's 
 
 ## 11. Post-v1.0.0 document conversion direction
 
-The first stable release, v1.0.0, covers image conversion, editing, and export optimization. The next planned product track adds document workflows for common academic use cases. These are roadmap items, not current application capabilities.
+The first stable release, `v1.0.0`, covers image conversion, editing, and export optimization. The post-release document track has since delivered Phase 8 and Phase 9 to `main`. These workflows remain separate from the original `v1.0.0` release assets.
 
-Planned sequence:
-1. Image to PDF: combine one or more supported images into a locally generated multi-page PDF with page order, page size, orientation, margins, and image-fit controls.
-2. PDF to Image: render selected or all PDF pages to PNG, JPEG, or WebP, reusing the existing image encoder, validation, optimization, and download pipeline where appropriate.
-3. DOCX to PDF: research and prototype modern DOCX conversion. Implementation is conditional on demonstrated layout fidelity in a representative document corpus. Legacy DOC is out of scope for this phase.
-4. PDF document management: merge PDFs and reorder, rotate, or remove pages after the creation and rendering pipelines are stable.
+Current implementation and future sequence:
+1. **Image to PDF, implemented on `main`:** combine supported images into a locally generated multi-page PDF with page order, page size, orientation, margins, and image-fit controls.
+2. **PDF to Image, implemented on `main`:** render selected or all PDF pages to PNG, JPEG, or WebP, reusing the existing image encoder and download pipeline where appropriate.
+3. **DOCX to PDF, research/prototype gate:** implementation is conditional on demonstrated layout fidelity in a representative document corpus. Legacy DOC is out of scope.
+4. **PDF document management, planned:** merge PDFs and reorder, rotate, or remove pages after the creation and rendering pipelines are stable.
+5. **Unified document workflow and final QA/release, planned:** consolidate the approved document workflows and complete the v2.0.0 release gates.
 
 ### Document pipeline principles
 
@@ -247,7 +248,7 @@ Planned sequence:
 - Define clear behavior for encrypted/password-protected PDFs, malformed documents, unsupported Word features, fonts, tables, headers/footers, page breaks, and embedded objects.
 - Do not expose a format or conversion path in the UI until its implementation and real-file verification are complete.
 
-The detailed phase scope and acceptance criteria are maintained in docs/DEVELOPMENT_ROADMAP.md. No document conversion dependency or runtime capability is selected by this planning update.
+The detailed phase scope and acceptance criteria are maintained in `docs/DEVELOPMENT_ROADMAP.md`. Phase 8 and Phase 9 dependencies are selected and integrated. Future document dependencies remain subject to separate evaluation.
 
 ## 12. Expanded roadmap and team responsibilities (Phases 8–13)
 
