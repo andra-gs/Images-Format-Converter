@@ -8,5 +8,5 @@ public/pdfjs/
 .DS_Store
 Thumbs.db
 *.log
-/public/docx-runtime/
-/public/.docx-runtime-v0.2.0.tmp/
+/tests/runtime-assets/
+/tests/.runtime-assets-v0.2.0.tmp/
