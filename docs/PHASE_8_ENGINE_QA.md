@@ -6,7 +6,7 @@ The unchecked items below were not individually recorded in this checklist. They
 
 ## Run the browser harness
 
-1. Check out `phase-8-image-to-pdf`.
+1. Check out the latest `main` branch. Phase 8 engine and UI integration are already merged there.
 2. Run `npm ci`.
 3. Run `npm run dev`.
 4. Open `http://localhost:5173/tests/browser-image-to-pdf.html`.
