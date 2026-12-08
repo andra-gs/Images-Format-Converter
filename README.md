@@ -110,6 +110,15 @@ Follow each file as it moves through the conversion queue. Successful results re
 - Cancellation of remaining queued files.
 - Failure isolation so one failed file does not automatically stop unrelated files.
 
+### Document workflows
+
+The current `main` branch also includes two local-first PDF workflows added after the `v1.0.0` release:
+
+- **Images to PDF:** combine supported images into a multi-page PDF. Arrange the page queue, choose page size and orientation, adjust margins and Fit/Fill placement, preview the generated PDF, and download it.
+- **PDF to Image:** open a PDF, select pages, choose PNG/JPEG/WebP and resolution, preview rendered pages, and export selected or multiple pages.
+
+PDF processing runs locally in the browser. The Phase 8 and Phase 9 implementations are integrated into `main`, but they are not included in the published `v1.0.0` release. Phase-specific verification and remaining limitations are documented below.
+
 ### Interface
 
 Use the workspace in the theme and screen size that suit you. The layout adapts from desktop to mobile, with light and dark themes available.
@@ -125,8 +134,9 @@ Use the workspace in the theme and screen size that suit you. The layout adapts 
 - Saved theme preference.
 - Responsive desktop and mobile layouts.
 - Keyboard-accessible controls and custom format dropdown.
-- Startup skeleton while the application initializes.
-- Known issue in `v1.0.0`: the startup skeleton currently appears in light theme even when dark theme is selected. The main application theme still supports light and dark modes.
+- Startup skeleton follows the selected light or dark theme (owner-confirmed on 2026-12-08).
+
+The startup-skeleton theme mismatch was a limitation in the original `v1.0.0` release and has since been fixed on `main`.
 
 ## Supported formats
 
@@ -338,19 +348,21 @@ Images-Format-Converter/
 | Phase | Scope | Status |
 |---|---|---|
 | 0 | Project foundation | Complete |
-| 1 | User interface | Complete, startup skeleton theme matching remains open |
+| 1 | User interface | Complete, including startup skeleton theme matching (owner-confirmed 2026-12-08) |
 | 2 | Core conversion engine | Complete |
 | 3 | Batch processing | Complete |
 | 4 | Advanced format support | Complete |
 | 5 | Image manipulation and editor integration | Complete |
 | 6 | Image optimization and export workflow | Complete |
 | 7 | Testing and documentation | Complete, v1.0.0 released |
-| 8 | Image to PDF | Planned |
-| 9 | PDF to Image | Implemented on feature branch; pending main integration |
-| 10 | DOCX to PDF | Research / prototype gate |
+| 8 | Image to PDF | Complete on `main` through PR #13 and PR #14 |
+| 9 | PDF to Image | Complete on `main` through PR #15 and PR #16 |
+| 10 | DOCX to PDF | Research / prototype gate, not integrated |
 | 11 | PDF document management | Planned |
+| 12 | Unified document workflow | Planned |
+| 13 | Final QA, documentation, and release | Planned |
 
-Phase 7 testing and documentation are complete. The first stable release, `v1.0.0`, was published on 2026-11-26. Post-release development adds Image to PDF, PDF to Image, a research-gated DOCX to PDF workflow, and PDF page management. Phase 9 PDF to Image implementation and feature-branch QA are complete; main-branch integration and a future release are still pending. These document workflows are not part of the current `v1.0.0` release.
+Phase 7 testing and documentation are complete. The first stable release, `v1.0.0`, was published on 2026-11-26. Post-release development has integrated Phase 8 (Image to PDF) through PR #13 and PR #14, and Phase 9 (PDF to Image) through PR #15 and PR #16 into `main`. Phase 9 owner-reported manual QA is recorded in `docs/PHASE_9_PDF_TO_IMAGE_QA.md`. These post-release workflows are present on `main` but are not part of the published `v1.0.0` release. Phase 10 remains a research/prototype gate; Phases 11–13 remain planned.
 
 ## Release
 
@@ -378,6 +390,9 @@ Release verification recorded in the published notes: 156/156 automated tests pa
 | [Phase 6: Optimizer Integration Checklist](docs/PHASE_6_OPTIMIZER_INTEGRATION_CHECKLIST.md) | Optimizer integration checklist |
 | [Phase 6: Optimization](docs/PHASE_6_OPTIMIZATION.md) | Optimization behavior and supported formats |
 | [Phase 6: Optimization API](docs/PHASE_6_OPTIMIZATION_API.md) | Optimizer API contract |
+| [Phase 8: Image to PDF UI](docs/PHASE_8_PDF_UI.md) | Image-to-PDF UI integration and owner-reported checks |
+| [Phase 8: Engine QA checklist](docs/PHASE_8_ENGINE_QA.md) | Detailed engine test checklist; unchecked items remain unclaimed |
+| [Phase 9: PDF to Image QA](docs/PHASE_9_PDF_TO_IMAGE_QA.md) | Integrated PDF-to-image QA record |
 
 ## About
 
