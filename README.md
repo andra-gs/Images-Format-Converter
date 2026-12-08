@@ -295,6 +295,23 @@ Use the local address printed by Vite to open the preview.
 | `npm run build` | Generate the production build in `dist/` |
 | `npm run preview` | Preview the production build locally |
 
+## GitHub Pages deployment
+
+The application is deployed automatically through GitHub Actions after changes reach `main`.
+
+The workflow in `.github/workflows/jekyll-gh-pages.yml` performs these steps:
+
+1. Install the exact dependencies from `package-lock.json` with `npm ci`.
+2. Build the Vite application into `dist/`.
+3. Process the generated static output with Jekyll.
+4. Publish the resulting site to GitHub Pages.
+
+The production build uses the project Pages base path. The expected public URL is:
+
+[https://andra-gs.github.io/Images-Format-Converter/](https://andra-gs.github.io/Images-Format-Converter/)
+
+In repository settings, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source if it is not already selected. A deployment is available only after the workflow completes successfully.
+
 ## Project structure
 
 ```text
