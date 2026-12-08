@@ -107,6 +107,17 @@
 
 # Development Log
 
+## 2026-12-08 — Phase 10 synthetic DOCX corpus preparation
+
+- **Status:** Added a reproducible synthetic DOCX fixture generator, fixture instructions, and a fidelity result matrix on `phase-10-docx-engine`. The generator and corpus have not yet been executed or compared in a browser.
+- Added eight fixture definitions covering basic text, lists, tables, embedded images, headers/footers, sections/pagination, fonts/Unicode, and mixed content.
+- Added an isolated `python-docx` test requirement file. This dependency is for fixture generation only and is not an application/runtime dependency.
+- Added a README with reference-PDF export rules. Microsoft Word is preferred; LibreOffice Desktop references must be labelled separately and cannot establish Word equivalence.
+- Added `docs/PHASE_10_DOCX_FIDELITY_MATRIX.md` with a per-fixture observation record and qualitative scoring guidance. No numeric fidelity threshold is invented; Andra and Farrel must agree before the Go/No-Go gate.
+- **Next:** run the generator locally, inspect the generated DOCX files, export reference PDFs in a recorded environment, then convert each fixture through the browser harness and complete the matrix.
+- No production dependency, application UI, supported-format registry, or production conversion engine was changed. Generator execution, reference export, browser conversion, and build verification remain pending.
+
+
 ### 2026-11-28 — Phase 9 raster geometry floating-point fix
 - Fixed integer-boundary rounding in `calculatePdfRasterDimensions()`. The previous calculation could produce `1650.0000000000002`, causing `Math.ceil()` to allocate an unnecessary extra pixel.
 - Dimensions are now calculated by multiplying before dividing, with a narrowly bounded machine-precision tolerance around integer boundaries. Genuine fractional dimensions still round upward.
