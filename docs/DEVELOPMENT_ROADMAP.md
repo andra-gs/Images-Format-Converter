@@ -546,7 +546,7 @@ Ownership and deliverables:
 
 Scope boundary:
 - Target DOCX first. Legacy binary DOC is explicitly out of scope for this phase.
-- This phase begins with a technical spike and representative-document test corpus. It is not permission to promise Word-compatible rendering.
+- This phase begins with a technical spike and representative-document test corpus. It is not permission to promise Word-compatible rendering. The initial eight-fixture generator and fidelity matrix are in `tests/docx-fixtures/` and `docs/PHASE_10_DOCX_FIDELITY_MATRIX.md`.
 - Evaluate documents containing headings, paragraphs, lists, tables, images, headers/footers, page numbers, page breaks, custom page sizes, margins, and mixed fonts.
 - Assess layout fidelity, font substitution, pagination, RTL and Unicode text, hyperlinks, embedded objects, charts, and unsupported Word features.
 - Compare browser-based rendering options and any feasible local runtime. Evaluate licensing, bundle size, performance, memory, browser support, and maintenance.
@@ -555,7 +555,7 @@ Scope boundary:
 - LibreOffice may be used as a fidelity reference during evaluation. A server-hosted conversion service is not acceptable under the current privacy requirement. A local/WASM approach must be proven feasible before adoption.
 
 Decision gate:
-- Produce a written comparison using a repeatable corpus of real DOCX fixtures.
+- Produce a written comparison using a repeatable corpus of synthetic DOCX fixtures and recorded reference PDFs. The corpus generator is a test-only Python tool and must not become an application dependency.
 - Record visual differences and unsupported features, not just whether a PDF file was generated.
 - Proceed to implementation only if the browser-local solution reaches an explicitly agreed fidelity threshold and acceptable performance.
 - If no candidate meets the threshold, keep DOCX-to-PDF deferred and document the limitation. Do not silently fall back to screenshots or claim Word compatibility.
