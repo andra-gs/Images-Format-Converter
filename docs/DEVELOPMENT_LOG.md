@@ -1728,7 +1728,7 @@ Add newest entries first.
 - Added `scripts/fetch-docx-runtime.mjs` to download the pinned LibreOffice WASM v0.2.0 wrapper, runtime assets, and license notices. The script verifies SHA-256 checksums for all four compressed binary assets before extraction.
 - Added `tests/browser-docx-to-pdf.html` and `tests/browser-docx-to-pdf.js` as a standalone localhost harness. It checks JSPI and same-origin runtime assets, accepts one DOCX file, runs conversion, validates the `%PDF-` signature, previews the generated PDF, and records input/output sizes and combined runtime-boot/conversion time.
 - Added `docs/PHASE_10_RUNTIME_HARNESS_QA.md` with setup, browser, conversion, privacy, performance, and cleanup checks.
-- Added `public/docx-runtime/` and its staging directory to `.gitignore`. Runtime binaries are downloaded locally and are not committed or included in the production entry point.
+- Added `tests/runtime-assets/` and its staging directory to `.gitignore`. Runtime binaries are downloaded locally and are not committed or included in the production entry point.
 - The harness explicitly reports that peak WASM memory is not measured and that the upstream API does not expose in-flight cancellation. No fake Cancel control was added.
 - Verification: source files and documentation were committed through GitHub. The runtime was not downloaded or executed in this environment. No `npm test`, `npm run build`, or real-browser QA result is claimed.
 - Next: run the fetch script and harness locally with a real DOCX, then complete the P0 memory/privacy/cleanup observations before starting the fidelity corpus.
