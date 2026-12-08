@@ -538,6 +538,12 @@ Completion criteria:
 
 Objective: investigate and, only if quality is acceptable, add browser-local conversion of modern Microsoft Word DOCX documents to PDF.
 
+Ownership and deliverables:
+- **Andra:** own the isolated technical conversion harness, candidate runtime, synthetic DOCX fixture corpus and reference PDFs, engine validation, fidelity/performance/memory/privacy/license measurements, and Go/No-Go recommendation.
+- **Farrel:** own the experimental application workflow UI prototype and browser/UI QA. Build against a mock of the reviewed API proposal for file selection/validation, indeterminate progress, errors, PDF preview, and local download. Use Andra's fixtures for visual-comparison workflow checks.
+- Keep the technical harness separate from the workflow UI prototype. Neither is production functionality before the Go gate. The proposed interface is documented in `docs/PHASE_10_DOCX_API_PROPOSAL.md` and requires review by both owners.
+- Do not expose a Cancel action in the prototype unless a tested engine cancellation mechanism is agreed. The current candidate API does not expose cancellation.
+
 Scope boundary:
 - Target DOCX first. Legacy binary DOC is explicitly out of scope for this phase.
 - This phase begins with a technical spike and representative-document test corpus. It is not permission to promise Word-compatible rendering.
