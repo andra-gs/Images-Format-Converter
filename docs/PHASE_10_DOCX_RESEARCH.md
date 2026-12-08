@@ -15,7 +15,7 @@ The word *prototype* refers to two different deliverables and must not be used w
 
 Andra supplies and maintains the synthetic DOCX fixtures and their reference PDFs. Farrel may use those fixtures for UI/preview QA. Neither prototype is production functionality.
 
-The proposed interface for review is documented in [PHASE_10_DOCX_API_PROPOSAL.md](./PHASE_10_DOCX_API_PROPOSAL.md). It is a draft only and does not approve the candidate engine.
+The proposed interface for review is documented in [PHASE_10_DOCX_API_PROPOSAL.md](./PHASE_10_DOCX_API_PROPOSAL.md). It is a draft only and does not approve the candidate engine. The initial synthetic fixture generator is in `tests/docx-fixtures/`, and the comparison record is defined in [PHASE_10_DOCX_FIDELITY_MATRIX.md](./PHASE_10_DOCX_FIDELITY_MATRIX.md).
 
 ## 1. Objective and non-negotiable constraints
 
