@@ -1,3 +1,14 @@
+## 2026-12-08 — Phase 10.1: DOCX workflow UI foundation and mock API
+
+- **Status:** Initial mock API, focused tests, and phase documentation added to `phase-10-docx-ui`. Automated tests, production build, and browser checks have not yet been run; Phase 10.1 is not marked complete.
+- Added `src/js/documents/docx-to-pdf-mock.js` as an isolated UI-only implementation of the proposed `convertDocxToPdf(file, options)` contract.
+- The mock emits the six agreed indeterminate progress stages, isolates progress-callback exceptions, returns a synthetic `application/pdf` Blob and the proposed metadata shape, and exposes `DocxConversionError` with code and stage.
+- Basic mock input checks cover a local File-like Blob, `.docx` extension, non-empty content, and ZIP-container signature. This is not full OOXML package validation.
+- The generated PDF is synthetic and does not contain converted DOCX content. The mock identifies itself as a UI mock, not LibreOffice WASM.
+- Added `tests/docx-to-pdf-mock.test.js` and `docs/PHASE_10_1_UI_FOUNDATION.md`.
+- No production navigation, supported-format registry, package dependencies, or real engine integration were changed.
+- Verification remains pending because no local repository checkout is available in this environment. The phase checklist records the required local test/build and isolation checks.
+
 ## 2026-11-30 — Phase 9 integrated and manual browser QA completed
 
 - **Status:** Phase 9 PDF-to-Image implementation is merged into `main` through PR #16 (merge commit `1843e9b`). The project owner subsequently reported all 12 manual browser QA categories passed.
