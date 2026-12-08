@@ -534,7 +534,7 @@ Completion criteria:
 
 **Priority: P2. Research and prototype gate before full implementation.**
 
-**Status: Research and upstream source/release review are in progress on `phase-10-docx-engine`. An isolated LibreOffice WASM v0.2.0 browser harness and checksum-verifying asset-fetch script have been added; real runtime execution, memory observations, and fidelity testing remain pending. No production dependency or architecture has been approved. See `docs/PHASE_10_DOCX_RESEARCH.md` and `docs/PHASE_10_RUNTIME_HARNESS_QA.md`.**
+**Status: Research/prototype gate is active on `phase-10-docx-engine`. The owner confirmed the first localhost DOCX-to-PDF smoke test succeeded and the output PDF opened. Browser/runtime measurements, privacy and memory checks, and document-fidelity testing remain pending. No production dependency or architecture has been approved. See `docs/PHASE_10_DOCX_RESEARCH.md` and `docs/PHASE_10_RUNTIME_HARNESS_QA.md`.**
 
 Objective: investigate and, only if quality is acceptable, add browser-local conversion of modern Microsoft Word DOCX documents to PDF.
 
