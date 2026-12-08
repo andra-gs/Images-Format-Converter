@@ -5,9 +5,9 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const PUBLIC_DIR = resolve(ROOT, "public");
-const TARGET_DIR = resolve(PUBLIC_DIR, "docx-runtime");
-const STAGING_DIR = resolve(PUBLIC_DIR, ".docx-runtime-v0.2.0.tmp");
+const TESTS_DIR = resolve(ROOT, "tests");
+const TARGET_DIR = resolve(TESTS_DIR, "runtime-assets");
+const STAGING_DIR = resolve(TESTS_DIR, ".runtime-assets-v0.2.0.tmp");
 const VERSION = "v0.2.0";
 const TAG_COMMIT = "f01a1827a39d4d9edede31a3512b9c9151ca31b9";
 const RAW_BASE = `https://raw.githubusercontent.com/eze-paz/libreoffice-wasm/${TAG_COMMIT}`;
@@ -112,8 +112,8 @@ async function main() {
 
     await rm(TARGET_DIR, { recursive: true, force: true });
     await rename(STAGING_DIR, TARGET_DIR);
-    console.log(`LibreOffice WASM ${VERSION} is ready in public/docx-runtime/.`);
-    console.log("The runtime is ignored by Git and is not part of the production app entry point.");
+    console.log(`LibreOffice WASM ${VERSION} is ready in tests/runtime-assets/.`);
+    console.log("The runtime is ignored by Git and kept under tests/, outside the production build.");
   } catch (error) {
     await rm(STAGING_DIR, { recursive: true, force: true });
     throw error;
