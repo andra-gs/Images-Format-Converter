@@ -10,3 +10,8 @@ Thumbs.db
 *.log
 /tests/runtime-assets/
 /tests/.runtime-assets-v0.2.0.tmp/
+
+# Python-based DOCX fixture generation artifacts
+__pycache__/
+*.py[cod]
+/tests/docx-fixtures/generated/
