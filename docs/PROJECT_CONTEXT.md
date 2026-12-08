@@ -266,7 +266,7 @@ The target is v2.0.0 after Phases 8–13. DOCX-to-PDF is included only if its ga
 
 ### Integration sequence
 - Create separate Andra and Farrel feature branches from latest main for each phase.
-- Agree on APIs, data models, errors, progress/cancellation, and resource ownership before integration.
+- Agree on APIs, data models, errors, progress/cancellation capability, and resource ownership before integration. For Phase 10, review the draft in [PHASE_10_DOCX_API_PROPOSAL.md](./PHASE_10_DOCX_API_PROPOSAL.md); do not promise cancellation until the engine proves it.
 - Merge the engine PR first. Farrel updates the UI branch from the new main before completing integration.
 - Merge one PR at a time, then rerun tests, production build, and end-to-end browser checks.
 - Keep PDF/DOCX local and in a separate document-processing layer, not in the raster image capability registry.
