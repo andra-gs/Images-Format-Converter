@@ -1,6 +1,6 @@
 # Phase 10 — LibreOffice WASM Runtime Harness QA
 
-**Status:** Harness source added. Real-browser execution is pending.  
+**Status:** Initial owner-reported localhost smoke test passed: one DOCX converted and the downloaded PDF opened successfully. Broader runtime, browser, privacy, performance, and fidelity checks remain pending.  
 **Branch:** `phase-10-docx-engine`  
 **Pinned runtime:** `eze-paz/libreoffice-wasm v0.2.0`
 
@@ -40,9 +40,9 @@ The runtime is placed in `tests/runtime-assets/`, which is ignored by Git and re
 
 ## 3. Conversion checks
 
-- [ ] Convert one simple DOCX file to a non-empty PDF.
-- [ ] Output starts with the `%PDF-` signature.
-- [ ] Downloaded PDF opens in a separate PDF viewer.
+- [x] Convert one DOCX file to a PDF (owner-reported smoke test, 2026-12-08; fixture details not recorded).
+- [x] Harness accepted the output after `%PDF-` signature validation.
+- [x] Owner confirmed the downloaded PDF opens successfully.
 - [ ] Generated PDF preview loads in the harness.
 - [ ] Input DOCX remains usable after conversion.
 - [ ] Invalid extension is rejected before conversion.
@@ -77,14 +77,14 @@ Use browser DevTools Network and the browser's process/task manager:
 
 | Field | Result |
 |---|---|
-| Test date | Pending |
-| Browser and version | Pending |
-| Operating system/device | Pending |
-| DOCX fixture | Pending |
-| Input size | Pending |
-| Cold-cache runtime + conversion | Pending |
-| Warm-cache runtime + conversion | Pending |
-| Output size | Pending |
-| Peak memory observation | Pending |
-| Privacy/network check | Pending |
-| Result / notes | Pending |
+| Test date | 2026-12-08 |
+| Browser and version | Not recorded |
+| Operating system/device | Not recorded |
+| DOCX fixture | Not recorded |
+| Input size | Not recorded |
+| Cold-cache runtime + conversion | Not recorded |
+| Warm-cache runtime + conversion | Not recorded |
+| Output size | Not recorded |
+| Peak memory observation | Not measured |
+| Privacy/network check | Not recorded |
+| Result / notes | DOCX converted; downloaded PDF opened successfully. This confirms basic conversion only, not layout fidelity. |
