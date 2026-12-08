@@ -54,13 +54,13 @@ async function checkRuntime() {
 
   try {
     const assets = [
-      "/docx-runtime/engine.html",
-      "/docx-runtime/coop.js",
-      "/docx-runtime/libreoffice.js",
-      "/docx-runtime/bin/soffice.js",
-      "/docx-runtime/bin/soffice.wasm",
-      "/docx-runtime/bin/soffice.data",
-      "/docx-runtime/bin/soffice.data.js.metadata"
+      "/tests/runtime-assets/engine.html",
+      "/tests/runtime-assets/coop.js",
+      "/tests/runtime-assets/libreoffice.js",
+      "/tests/runtime-assets/bin/soffice.js",
+      "/tests/runtime-assets/bin/soffice.wasm",
+      "/tests/runtime-assets/bin/soffice.data",
+      "/tests/runtime-assets/bin/soffice.data.js.metadata"
     ];
     await Promise.all(assets.map(checkLocalAsset));
     runtimeAvailable = true;
@@ -83,7 +83,7 @@ async function checkRuntime() {
 
 async function loadRuntime() {
   if (!runtimeModulePromise) {
-    runtimeModulePromise = import("/docx-runtime/libreoffice.js")
+    runtimeModulePromise = import("/tests/runtime-assets/libreoffice.js")
       .then((module) => {
         if (typeof module.convert !== "function") {
           throw new Error("The pinned runtime does not expose convert().");
@@ -100,7 +100,7 @@ async function loadRuntime() {
 
 function getRuntimeRequests() {
   return performance.getEntriesByType("resource")
-    .filter((entry) => new URL(entry.name).pathname.includes("/docx-runtime/bin/"))
+    .filter((entry) => new URL(entry.name).pathname.includes("/tests/runtime-assets/bin/"))
     .map((entry) => ({
       path: new URL(entry.name).pathname,
       durationMs: Number(entry.duration.toFixed(1)),
