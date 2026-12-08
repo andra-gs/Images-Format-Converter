@@ -26,6 +26,9 @@ function copyPdfJsAssets() {
 copyPdfJsAssets();
 
 export default defineConfig({
+  // GitHub Pages serves this project under /Images-Format-Converter/.
+  // Keep the local development server rooted at /.
+  base: process.env.GITHUB_ACTIONS === "true" ? "/Images-Format-Converter/" : "/",
   server: {
     host: "localhost"
   },
