@@ -485,7 +485,6 @@ Verification:
 Remaining gates and constraints:
 - Transparent background remains disabled until its separate verification gate passes.
 - Production bundle and memory behavior measurements remain follow-up verification items; do not claim these measurements are complete.
-- Phase 8 is integrated on `main`. Transparent background remains disabled pending its separate verification gate. Production bundle and memory-behavior measurements remain follow-up items and are not claimed as complete.
 
 ### Phase 9: PDF to Image
 
