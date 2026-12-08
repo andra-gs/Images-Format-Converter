@@ -41,7 +41,7 @@ Tasks:
 - [x] Verify quality slider visibility and value updates (user-confirmed).
 - [x] Verify custom dropdown mouse and keyboard interactions (user-confirmed).
 - [x] Verify startup skeleton prevents an unstyled-content flash (user-confirmed).
-- [ ] Verify startup skeleton follows the selected light/dark theme. The user's last reported test found that it always appears in the light theme; fix and retest are still required.
+- [x] Verify startup skeleton follows the selected light/dark theme (owner-confirmed on 2026-12-08).
 - [x] Verify both panels disappear after clearing the file queue (user-confirmed).
 - [x] Run a fresh production build after the latest UI changes (user-confirmed).
 
@@ -449,13 +449,13 @@ Deliverable: completed QA, synchronized project documentation, and the published
 
 The first stable release focuses on image conversion. The next development track adds document workflows for common academic tasks while preserving the local-first principle. PDF and Word files are document formats, so they must use a document-processing pipeline rather than being forced into the existing raster-image conversion service.
 
-Phases 8–13 are planned, with Phase 8 currently in progress on its engine and UI feature branches. The Image to PDF engine is implemented on `phase-8-image-to-pdf` and is not yet merged into `main` or advertised as a released capability. No PDF or Word conversion capability is available from the stable application yet. Start each phase only after its scope, technical dependencies, ownership, and acceptance criteria are agreed. Keep the existing image pipeline stable and reusable where appropriate.
+Phase 8 (Image to PDF) and Phase 9 (PDF to Image) are integrated into `main` through PRs #13/#14 and #15/#16 respectively. These are post-`v1.0.0` additions and are not included in the published `v1.0.0` release. Phase 10 remains a research/prototype gate; Phases 11–13 remain planned. Keep the existing image pipeline stable and reusable where appropriate.
 
 ### Phase 8: Image to PDF
 
 **Priority: P1. First document feature.**
 
-**Status: UI and engine implementation integrated on `phase-8-pdf-ui`; final UI integration PR is pending review and merge.** The production engine was merged into `main` through PR #13. The UI branch now uses that engine and no longer contains the mock implementation.
+**Status: Engine and UI integrated into `main` through PR #13 and PR #14.** The production UI calls the real engine APIs and no longer uses the mock implementation.
 
 Objective: let users convert one or more supported images into a single PDF document entirely in the browser.
 
@@ -474,7 +474,7 @@ Engine and integration:
 - jsPDF 4.2.1 is pinned and isolated inside `src/js/documents/image-to-pdf.js`.
 - The UI calls `calculateImagePdfPageLayout()` and `createImagePdf()`; it does not import jsPDF or duplicate decoding, geometry, or PDF composition.
 - The generated preview/download accepts only the non-empty `application/pdf` Blob returned by the engine. No mock PDF or fake download is used.
-- The engine implementation was merged into `main` through PR #13. The UI integration remains on `phase-8-pdf-ui` pending its own PR review.
+- The engine implementation was merged through PR #13; the UI integration was merged through PR #14. Both are now part of `main`.
 
 Verification:
 - The owner reported `npm test` passing **180/180 tests**, with no failures or cancellations.
@@ -485,7 +485,7 @@ Verification:
 Remaining gates and constraints:
 - Transparent background remains disabled until its separate verification gate passes.
 - Production bundle and memory behavior measurements remain follow-up verification items; do not claim these measurements are complete.
-- Final UI integration PR review and merge are still required before advertising Phase 8 as part of the stable `main` application.
+- Phase 8 is integrated on `main`. Transparent background remains disabled pending its separate verification gate. Production bundle and memory-behavior measurements remain follow-up items and are not claimed as complete.
 
 ### Phase 9: PDF to Image
 
@@ -723,12 +723,12 @@ PR #9 merged the production Export UI integration into `main` after the Image Op
 
 The current roadmap now marks Phase 5 and Phase 6 complete. Earlier Phase 6 checkpoints in this file that describe production integration or verification as pending are historical checkpoints and are superseded by this completion record.
 
-Known UI issue tracked separately from Phase 7 completion: the last recorded Phase 1 check found that the startup skeleton always appears in the light theme, even when dark theme is selected. The no-unstyled-content-flash check passed. Do not treat this issue as fixed until a specific fix and retest are recorded.
+Historical note: at this 2026-11-25 checkpoint, the Phase 1 startup-skeleton theme mismatch was still unresolved. The project owner later confirmed that the issue was fixed on 2026-12-08. The current Phase 1 checklist above reflects that later confirmation.
 
 
 ## Post-v1.0.0 execution plan: Phase 8–13
 
-All phases below are planned. Complete implementation and verification gates before moving to the next phase.
+Phase 8 and Phase 9 are complete and integrated into `main`. The following Phase 8–9 task breakdown is retained as historical planning context. Phase 10 is a research/prototype gate; Phases 11–13 remain planned and must pass their implementation and verification gates before release.
 
 ### Phase 8: Image to PDF
 **Andra (andra-gs), PDF generation engine**
@@ -842,3 +842,14 @@ Create branches from latest main when each phase starts. Names are conventions, 
 - Include DOCX to PDF only if its fidelity gate passes and production implementation is completed.
 - Deliver separate local-first document processing, unified navigation, responsive/accessibility QA, resource limits, tests, and documentation.
 - Deferred unless separately approved: legacy DOC, OCR, PDF-to-DOCX, cloud storage/synchronization, online collaboration, and advanced metadata management.
+
+
+## 2026-12-08 - Documentation audit: Phase 1 and Phases 8–9
+
+- The project owner confirmed that the Phase 1 startup-skeleton theme issue is resolved. The Phase 1 checklist is now complete; the earlier 2026-11-25 note remains as historical context.
+- Corrected Phase 8 status: engine PR #13 and UI integration PR #14 are both merged into `main`.
+- Confirmed Phase 9 status: engine PR #15 and UI integration PR #16 are merged into `main`. The owner-reported 12-category browser QA and PR checks remain recorded in `docs/PHASE_9_PDF_TO_IMAGE_QA.md`.
+- Phase 8 and Phase 9 are post-`v1.0.0` additions. Their integration into `main` does not retroactively change the published `v1.0.0` release.
+- Remaining Phase 8 limitations: transparent page background remains disabled; production bundle and memory-behavior measurements are not claimed as complete.
+- Cross-branch review found older phase branches retain historical documentation snapshots. Those branches were not modified. The unmerged `phase-10-docx-engine` branch is ahead of and behind `main`; its changes remain pending and were not copied into the source-of-truth documentation.
+- Documentation-only update. No application tests or production build were run for this entry.
