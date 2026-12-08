@@ -1701,3 +1701,12 @@ Add newest entries first.
 - Removed temporary diagnostic logging while retaining informative render-error feedback.
 - QA record: `docs/PHASE_9_PDF_TO_IMAGE_QA.md`.
 - Remaining gates: code review/merge into `main` and inclusion in a stable release. Mobile-device verification, independent-viewer comparisons, memory benchmarks, and performance measurements are not claimed as complete.
+
+### 2026-12-08 — GitHub Pages Jekyll deployment workflow prepared
+- Status: Pull Request #17 is open. Production deployment has not run yet.
+- Reviewed the existing `.github/workflows/` directory and found that `jekyll-gh-pages.yml` was still the starter workflow. It built the repository root directly with Jekyll, which does not build this Vite application.
+- Updated the workflow to install Node.js 22.23.5 dependencies with `npm ci`, run `npm run build`, pass the generated `dist/` directory through Jekyll, upload the Pages artifact, and deploy it with GitHub Pages.
+- Configured Vite to use `/Images-Format-Converter/` as its production base path on GitHub Actions while retaining `/` for local development.
+- Updated the app home links and favicon to use Vite's `BASE_URL`. The PDF.js runtime already derives its local asset paths from `import.meta.env.BASE_URL`.
+- Updated this README with the deployment workflow and expected Pages URL.
+- Verification: repository files and workflow structure reviewed. Pull Request checks are running. Local `npm test`, local `npm run build`, and production deployment have not yet been verified.
