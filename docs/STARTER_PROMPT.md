@@ -38,10 +38,13 @@ Repository sudah mencapai rilis stabil pertama `v1.0.0`. Jangan menganggap Phase
 - Phase 7: Testing and Documentation, selesai pada 2026-11-26. Release stabil pertama `v1.0.0` juga sudah diterbitkan pada 2026-11-26.
 - Release: https://github.com/andra-gs/Images-Format-Converter/releases/tag/v1.0.0
 - Tag commit: `df882784d4bd18854067663191bc4b00dae5c0d5`.
-- Known issue pada `v1.0.0`: startup skeleton terakhir dilaporkan selalu menggunakan tema terang, meskipun dark theme dipilih. Catat sebagai pekerjaan maintenance dan jangan mengklaim sudah diperbaiki sebelum ada perubahan serta pengujian ulang.
+- Startup-skeleton theme mismatch yang pernah dilaporkan pada `v1.0.0` telah dikonfirmasi selesai oleh pemilik proyek pada 2026-12-08 di branch `main`. Perbaikan ini tidak mengubah tag rilis `v1.0.0`.
 - Metadata Management tetap menjadi deferred backlog tanpa owner atau branch.
-- Post-v1.0.0 roadmap: Phase 8 Image to PDF, Phase 9 PDF to Image, Phase 10 DOCX to PDF (research/prototype gate), dan Phase 11 PDF document management, Phase 12 unified document workflow, dan Phase 13 final QA/documentation/release. Semua masih planned, belum diimplementasikan. Target roadmap adalah v2.0.0.
-- Jangan menambahkan PDF/DOCX ke image capability registry sebagai raster codec. Rancang document-processing layer terpisah dan pertahankan local-first. Kandidat library di Technical Specification belum disetujui.
+- Phase 8 Image to PDF: engine PR #13 dan UI PR #14 sudah terintegrasi ke `main`.
+- Phase 9 PDF to Image: engine PR #15 dan UI PR #16 sudah terintegrasi ke `main`. QA manual 12 kategori dilaporkan lulus oleh pemilik proyek dan dicatat di `docs/PHASE_9_PDF_TO_IMAGE_QA.md`.
+- Phase 8 dan 9 merupakan tambahan setelah rilis `v1.0.0`; keduanya belum termasuk dalam aset rilis tersebut.
+- Phase 10 DOCX to PDF tetap menjadi research/prototype gate. Phase 11 PDF management, Phase 12 unified document workflow, dan Phase 13 final QA/release masih direncanakan. Target roadmap adalah v2.0.0.
+- Jangan menambahkan PDF/DOCX ke image capability registry sebagai raster codec. Gunakan document-processing layer terpisah dan pertahankan local-first. Dependency Phase 8 yang disetujui adalah `jspdf@4.2.1`; dependency Phase 9 adalah `pdfjs-dist@5.4.624`. Evaluasi dependency untuk fase berikutnya tetap harus dilakukan secara terpisah.
 - DOCX-to-PDF harus melewati fidelity test corpus dan decision gate. Mammoth.js/docx-preview bukan bukti rendering setara Microsoft Word. Legacy DOC belum termasuk scope. Jika fidelity gate gagal, DOCX-to-PDF ditunda dan tidak masuk supported-format matrix.
 - Pembagian kerja Phase 8–13: Andra (andra-gs) bertanggung jawab atas engine dokumen, evaluasi library, validasi, kontrak data, batas resource, dan automated tests. Farrel (FarrelPtrv) bertanggung jawab atas UI, interaksi, integrasi UI-engine, browser/UI QA, dan dokumentasi pengguna. Engine PR di-merge lebih dahulu, lalu branch UI diperbarui dari main terbaru sebelum integrasi.
 
