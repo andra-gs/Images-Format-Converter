@@ -6,7 +6,18 @@
 **Branch:** `phase-10-docx-engine`  
 **Date:** 2026-11-30
 
-## Ownership clarification\n\nThe word *prototype* refers to two different deliverables and must not be used without qualification:\n\n- **Technical conversion harness — Andra:** isolated research tooling that loads the candidate runtime, converts test fixtures, records diagnostics, and validates output. It is not an application workflow UI.\n- **Workflow UI prototype — Farrel:** experimental application-facing interface for file selection, validation, progress/error states, PDF preview, and visual comparison. It uses a mock until the engine contract and Go/No-Go decision are agreed.\n\nAndra supplies and maintains the synthetic DOCX fixtures and their reference PDFs. Farrel may use those fixtures for UI/preview QA. Neither prototype is production functionality.\n\nThe proposed interface for review is documented in [PHASE_10_DOCX_API_PROPOSAL.md](./PHASE_10_DOCX_API_PROPOSAL.md). It is a draft only and does not approve the candidate engine.\n\n## 1. Objective and non-negotiable constraints
+## Ownership clarification
+
+The word *prototype* refers to two different deliverables and must not be used without qualification:
+
+- **Technical conversion harness — Andra:** isolated research tooling that loads the candidate runtime, converts test fixtures, records diagnostics, and validates output. It is not an application workflow UI.
+- **Workflow UI prototype — Farrel:** experimental application-facing interface for file selection, validation, progress/error states, PDF preview, and visual comparison. It uses a mock until the engine contract and Go/No-Go decision are agreed.
+
+Andra supplies and maintains the synthetic DOCX fixtures and their reference PDFs. Farrel may use those fixtures for UI/preview QA. Neither prototype is production functionality.
+
+The proposed interface for review is documented in [PHASE_10_DOCX_API_PROPOSAL.md](./PHASE_10_DOCX_API_PROPOSAL.md). It is a draft only and does not approve the candidate engine.
+
+## 1. Objective and non-negotiable constraints
 
 Phase 10 investigates whether modern Word `.docx` files can be converted to PDF with acceptable layout fidelity entirely in the browser.
 
