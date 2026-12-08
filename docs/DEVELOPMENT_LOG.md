@@ -1,3 +1,13 @@
+## 2026-12-08 — Phase 10 API proposal and ownership clarification
+
+- **Status:** Draft DOCX-to-PDF UI/engine contract added on `phase-10-docx-engine`; it is not a production API approval or Go decision.
+- Added `docs/PHASE_10_DOCX_API_PROPOSAL.md` for Farrel's review. It defines the proposed single-file input, Blob result, indeterminate stage-based progress, typed errors, UI-owned object URL lifecycle, serialization, and runtime validation.
+- Explicitly excluded `AbortSignal`/Cancel from the first proposed contract because the pinned upstream LibreOffice WASM wrapper has no public cancellation method and iframe removal has not been proven to reclaim memory.
+- Clarified the two separate prototypes: Andra owns the technical conversion harness; Farrel owns the experimental workflow UI prototype. Andra owns creation/maintenance of synthetic DOCX fixtures and reference PDFs.
+- Linked the proposal from the Phase 10 research and project context documentation. Updated the roadmap wording to remove ambiguity about prototype ownership.
+- **Still pending:** Farrel's API review, representative fixture corpus/reference PDFs, browser/version matrix, runtime timing/memory/cleanup/privacy measurements, visual-fidelity threshold, and Go/No-Go decision.
+- No production dependency, application UI, supported-format registry, or production conversion engine was changed. No test/build/browser verification is claimed for this documentation-only checkpoint.
+
 ## 2026-11-30 — Phase 10 DOCX-to-PDF research started
 
 - **Status:** Phase 10 is active as a research and prototype gate on `phase-10-docx-engine`. No production engine, dependency, or API contract has been approved.
