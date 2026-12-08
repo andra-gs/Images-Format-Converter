@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { gunzipSync } from "node:zlib";
-import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -10,7 +10,7 @@ const TARGET_DIR = resolve(PUBLIC_DIR, "docx-runtime");
 const STAGING_DIR = resolve(PUBLIC_DIR, ".docx-runtime-v0.2.0.tmp");
 const VERSION = "v0.2.0";
 const TAG_COMMIT = "f01a1827a39d4d9edede31a3512b9c9151ca31b9";
-const RAW_BASE = `https://raw.githubusercontent.com/eze-paz/libreoffice-wasm/${VERSION}`;
+const RAW_BASE = `https://raw.githubusercontent.com/eze-paz/libreoffice-wasm/${TAG_COMMIT}`;
 const RELEASE_BASE = `https://github.com/eze-paz/libreoffice-wasm/releases/download/${VERSION}`;
 
 const sourceFiles = [
