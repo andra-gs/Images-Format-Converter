@@ -91,6 +91,59 @@ Create an isolated test harness, not a production UI:
 - Repeat on supported desktop browsers and at least one lower-memory/mobile-class environment.
 - Test malformed or adversarial DOCX archives, oversized input, and failure cleanup.
 
+
+### P0 source and release verification — 2026-12-08
+
+This checkpoint verifies the upstream source, release metadata, runtime wrapper, and browser prerequisite. It is source review only. The WASM binaries have not been downloaded or executed in this project, and no conversion, memory, or fidelity measurement is claimed.
+
+**Pinned prototype reference**
+- Upstream project: https://github.com/eze-paz/libreoffice-wasm
+- Prototype release: `v0.2.0`
+- Upstream tag commit: `f01a1827a39d4d9edede31a3512b9c9151ca31b9`
+- LibreOffice core revision reported by the release: `7528c0d406012e10c6ce34c3f24bf277302ec695` (27.2 alpha).
+- Emscripten version: `4.0.10`.
+- Included modules: Writer, Calc, and Impress in headless mode.
+- The upstream repository's `main` had a later commit (`18e5ca261d6649fcbf29955453eb429f66d91f66`) after the `v0.2.0` release. The prototype reference is pinned to the published release rather than moving `main`, so source and binary assets remain reproducible. Re-evaluate newer releases before any production decision.
+
+**Release asset inventory**
+The four compressed runtime assets total 80,429,391 bytes (about 80.4 MB decimal / 76.7 MiB), before any browser cache or runtime memory overhead.
+
+| Asset | Compressed bytes | SHA-256 |
+|---|---:|---|
+| `soffice.wasm.gz` | 52,721,317 | `e1c64d5c9b6064165c5db990f4ec7906c33808dab7e1e54a77e1f77d7f4b91d4` |
+| `soffice.data.gz` | 27,545,260 | `853808776c063a5a9d3268edeef8b935c2e8642cb1b39f69136b1c75f72876eb` |
+| `soffice.js.gz` | 135,829 | `edac977a054d0368bcb888dde14dd0316dd7b3239b893f1477996d8f44ea1fb6` |
+| `soffice.data.js.metadata.gz` | 26,985 | `3fd87295c32661396afe619810b604761520c1c56061f7a90d1690546c587c30` |
+
+The release also publishes `SHA256SUMS`. Any local asset-fetch script must verify these checksums. Do not commit the large binaries to Git. The upstream instructions say GitHub release asset URLs do not provide CORS headers; serve the runtime files from the same origin as the app (or a deliberately configured CORS-enabled asset host). For the local-first app, same-origin hosting is the simplest prototype path.
+
+**Runtime API and operational constraints confirmed from source**
+- The public API is `convert([{ name, bytes }], 'pdf')`; it returns an array of output files containing `name` and `bytes`.
+- The wrapper loads `engine.html` in a hidden same-origin iframe. The engine loads `coop.js` and the four files from its sibling `bin/` directory.
+- Each conversion starts a fresh runtime. Jobs are queued serially. Upstream documents approximately 1 GB of WASM memory while a job runs.
+- The default wrapper timeout is 10 minutes. The public `convert()` API does not expose an AbortSignal or a user cancellation method. Removing the iframe occurs on completion or timeout, but that is not equivalent to verified memory reclamation.
+- The convenience `convert()` function throws when no output file is returned. It does not itself validate PDF signature/MIME, output size, or a non-zero process exit code when some output exists. The harness must validate the returned file independently and use one input per job.
+- Runtime feature detection in the upstream engine checks `WebAssembly.Suspending`. The cooperative runtime also uses JSPI's `WebAssembly.promising`. The harness should require both APIs before starting and show a clear unsupported-browser message.
+- The runtime uses same-origin iframe realms to emulate cooperative pthreads, so it avoids COOP/COEP and cross-origin isolation. This behavior still needs a real localhost browser test.
+
+**Licensing and maturity**
+- The upstream JavaScript glue and wrapper are MIT.
+- The released LibreOffice binaries are not covered by that MIT license. The release identifies LibreOffice under MPL-2.0 with third-party components under their own licenses. Bundled fonts carry separate licenses and notices.
+- The runtime is built from LibreOffice 27.2 alpha. This is a material maturity risk, even though the wrapper exposes a useful prototype API. Preserve upstream license/notice files and perform a redistribution review before shipping any binaries.
+- No project dependency or production architecture is approved by this source review.
+
+**Updated P0 assessment**
+LibreOffice WASM remains the best candidate for a controlled prototype because it uses the full LibreOffice document layout/export engine and does not require cross-origin isolation. It is not production-ready by evidence currently available. The alpha LibreOffice core, roughly 80.4 MB initial runtime download, approximately 1 GB reported per-job WASM memory, and lack of an explicit cancellation API are open blockers.
+
+**Next P0/P1 actions**
+1. Build a separate browser harness that loads the pinned `v0.2.0` runtime from same-origin local assets; keep it out of the production entry point.
+2. Add a checksum-verifying asset-fetch script and retain upstream license/notice files outside the application bundle.
+3. Run a real DOCX-to-PDF smoke test in localhost Chrome/Edge, then test Firefox and Safari only where available.
+4. Record initialization time, conversion time, output size, browser console errors, peak-memory observations, and whether the runtime releases resources after success and failure.
+5. Add explicit PDF signature/output validation and a tested cancellation/timeout strategy before deciding whether the candidate can proceed to P2 fidelity testing.
+
+**P0 status:** source/release review complete; runtime execution and device measurements remain pending. No application dependency, production source code, or UI has been changed.
+
 ## 5. Go/No-Go decision
 
 Proceed to a production engine/API contract only when all of the following are demonstrated:
