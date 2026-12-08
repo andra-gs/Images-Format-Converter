@@ -15,10 +15,12 @@ import zlib
 from pathlib import Path
 
 from docx import Document
-from docx.enum.section import WD_SECTION
+from docx.enum.section import WD_ORIENT, WD_SECTION
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.shared import Inches, Pt, RGBColor
+from docx.shared import Inches, Pt
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "generated"
@@ -38,21 +40,16 @@ def add_footer_page_number(section) -> None:
     paragraph = section.footer.paragraphs[0]
     paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
     paragraph.add_run("Phase 10 fixture | Page ")
-    field = paragraph.add_run()
-    field._r.append(
-        __import__("docx").oxml.OxmlElement("w:fldChar")
-    )
-    field._r[-1].set(
-        __import__("docx").oxml.ns.qn("w:fldCharType"), "begin"
-    )
-    instruction = __import__("docx").oxml.OxmlElement("w:instrText")
-    instruction.set(
-        __import__("docx").oxml.ns.qn("xml:space"), "preserve"
-    )
+    field_run = paragraph.add_run()
+    begin = OxmlElement("w:fldChar")
+    begin.set(qn("w:fldCharType"), "begin")
+    field_run._r.append(begin)
+    instruction = OxmlElement("w:instrText")
+    instruction.set(qn("xml:space"), "preserve")
     instruction.text = " PAGE "
-    field._r.addnext(instruction)
-    end = __import__("docx").oxml.OxmlElement("w:fldChar")
-    end.set(__import__("docx").oxml.ns.qn("w:fldCharType"), "end")
+    field_run._r.addnext(instruction)
+    end = OxmlElement("w:fldChar")
+    end.set(qn("w:fldCharType"), "end")
     instruction.addnext(end)
 
 
@@ -188,7 +185,7 @@ def fixture_06_sections_pagination() -> None:
     for index in range(1, 4):
         doc.add_paragraph(f"Portrait content block {index}. " * 10)
     section = doc.add_section(WD_SECTION.NEW_PAGE)
-    section.orientation = 1  # WD_ORIENT.LANDSCAPE
+    section.orientation = WD_ORIENT.LANDSCAPE
     section.page_width, section.page_height = section.page_height, section.page_width
     doc.add_heading("Landscape section", 0)
     doc.add_paragraph("The next table should fit better on the landscape page.")
