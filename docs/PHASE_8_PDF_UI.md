@@ -61,9 +61,9 @@ The browser results above are contributor-reported verification, not an independ
 
 ## Current status
 
-- The production engine is merged into `main` through PR #13.
+- The production engine is merged into `main` through PR #13, and the UI integration is merged through PR #14.
 - The `phase-8-pdf-ui` branch imports the production engine directly; the mock implementation and mock test have been removed.
 - Generated PDF preview and download use the non-empty `application/pdf` Blob returned by `createImagePdf()`. No fake PDF or mock download is used.
 - The owner-reported automated test suite (180/180), production build, and integrated browser checks have passed.
-- The final UI integration PR is the remaining collaboration/review step. Do not merge directly into `main`; the PR is for review and merge by the repository maintainer.
+- The UI integration was merged into `main` through PR #14. The engine had already been merged through PR #13.
 - Transparent background remains unavailable until its separate verification gate passes.
