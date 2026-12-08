@@ -138,11 +138,11 @@ LibreOffice WASM remains the best candidate for a controlled prototype because i
 **Next P0/P1 actions**
 1. [x] Build a separate browser harness that loads the pinned `v0.2.0` runtime from same-origin local assets; keep it out of the production entry point.
 2. [x] Add a checksum-verifying asset-fetch script and retain upstream license/notice files outside the application bundle.
-3. [ ] Run a real DOCX-to-PDF smoke test in localhost Chrome/Edge, then test Firefox and Safari only where available.
+3. [x] Run an initial real DOCX-to-PDF localhost smoke test. The owner confirmed that the PDF was generated and opened successfully on 2026-12-08. Browser/version and fixture details were not recorded. [ ] Repeat and record the browser/version, then test Firefox and Safari only where available.
 4. [ ] Record runtime-boot/conversion time, output size, browser console errors, peak-memory observations, and whether the runtime releases resources after success and failure.
 5. [x] Add PDF signature/output validation to the harness. A tested cancellation/timeout strategy remains open because the upstream public API has no cancellation method.
 
-**P0 status:** source/release review complete; runtime execution and device measurements remain pending. No application dependency, production source code, or UI has been changed.
+**P0 status:** source/release review complete and one owner-reported localhost conversion smoke test passed. Runtime behavior across browsers, privacy/network inspection, performance, memory, cleanup, and fidelity measurements remain pending. No application dependency, production source code, or UI has been changed.
 
 ## 5. Go/No-Go decision
 
@@ -176,7 +176,7 @@ If no candidate passes, record a No-Go decision and defer DOCX-to-PDF. Do not ad
 - [x] Perform initial desk research and identify candidates.
 - [x] Pin and verify the LibreOffice WASM v0.2.0 source/release metadata, asset checksums, and license-notice locations.
 - [x] Add an isolated browser harness and checksum-verifying runtime fetch script; the downloaded runtime remains outside Git.
-- [ ] Execute the browser harness with a real DOCX and record runtime, memory, and cleanup observations.
+- [x] Execute the browser harness with a real DOCX; owner confirmed the generated PDF opens successfully (2026-12-08). [ ] Record browser/version, runtime timing, memory, privacy/network, and cleanup observations.
 - [ ] Obtain/build the representative DOCX fixture corpus and reference PDFs.
 - [ ] Run the LibreOffice WASM feasibility harness on the target browser/device.
 - [ ] Compare a second full-layout candidate if needed.
