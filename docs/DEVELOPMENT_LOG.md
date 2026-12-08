@@ -1710,3 +1710,13 @@ Add newest entries first.
 - Updated the app home links and favicon to use Vite's `BASE_URL`. The PDF.js runtime already derives its local asset paths from `import.meta.env.BASE_URL`.
 - Updated this README with the deployment workflow and expected Pages URL.
 - Verification: repository files and workflow structure reviewed. Pull Request checks are running. Local `npm test`, local `npm run build`, and production deployment have not yet been verified.
+
+
+### 2026-12-08 - Phase 1–9 documentation audit and synchronization
+- Status: Documentation updated on `main`; no application code changed.
+- Phase 1: The project owner confirmed that the startup-skeleton theme issue is resolved. Updated the roadmap, README, Project Context, Technical Specification, and Starter Prompt. The original `v1.0.0` release record remains historical and unchanged.
+- Phase 8: Confirmed engine PR #13 and UI integration PR #14 are merged into `main`. Updated roadmap and UI integration status. Owner-reported verification remains distinguished from independent test execution. Transparent background remains disabled; production bundle and memory measurements remain follow-up items.
+- Phase 9: Confirmed engine PR #15 and UI integration PR #16 are merged into `main`. The owner-reported 12-category manual QA and successful PR checks remain recorded in `docs/PHASE_9_PDF_TO_IMAGE_QA.md`.
+- Dependency documentation: Confirmed Phase 8 uses `jspdf@4.2.1` and Phase 9 uses `pdfjs-dist@5.4.624`; corrected outdated statements that PDF.js was not yet installed.
+- Cross-branch review: Inspected documentation snapshots on the available phase and maintenance branches. Older feature branches retain historical statuses and were not modified. The unmerged `phase-10-docx-engine` branch is 4 commits ahead and 2 behind `main`; no open PR was found during this audit. Its unmerged documentation was not copied into `main`.
+- Verification: GitHub documentation contents and merge status were inspected. No `npm test`, `npm run build`, or browser QA was run because this was a documentation-only update.
