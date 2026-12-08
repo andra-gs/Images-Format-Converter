@@ -761,13 +761,13 @@ All phases below are planned. Complete implementation and verification gates bef
 **Gate:** selected pages render in correct order/dimensions, outputs open as valid images, resource limits hold, and image-export regressions are absent.
 
 ### Phase 10: DOCX to PDF research and prototype
-**Andra, research and fidelity gate**
+**Andra, technical conversion harness and fidelity gate**
 - Evaluate Mammoth.js and docx-preview as preview/semantic-extraction tools, and compare feasible local LibreOffice WASM and ONLYOFFICE/x2t WASM approaches as conversion-engine candidates only. See `docs/PHASE_10_DOCX_RESEARCH.md`.
-- Build a representative DOCX corpus covering fonts, margins, headings, tables, images, headers/footers, page breaks, lists, and embedded objects.
+- Create and maintain the synthetic DOCX fixture corpus and reference PDFs covering fonts, margins, headings, tables, images, headers/footers, page breaks, lists, and embedded objects. Build/run the isolated technical conversion harness and record fidelity, performance, memory, browser, privacy, and license evidence.
 - Compare output against reference rendering. Document compatibility, bundle size, memory, browser support, performance, and licensing.
 - Produce a Go/No-Go recommendation. Do not claim Word-equivalent output without evidence.
 
-**Farrel, prototype UI and test workflow**
+**Farrel, experimental workflow UI prototype and UI QA**
 - Build a clearly marked prototype for DOCX upload, document information, preview, progress, and errors.
 - Organize test fixtures and visual comparison checklist. Record unsupported features.
 - Keep the prototype out of production choices until a Go decision.
@@ -831,7 +831,7 @@ Create branches from latest main when each phase starts. Names are conventions, 
 ### Working agreement
 1. Confirm scope, acceptance criteria, branches, and shared files before each phase.
 2. Andra owns engines, contracts, validation, resource limits, and core tests. Farrel owns UI, interactions, and UI-engine integration.
-3. Agree on API signatures, input/output shapes, progress/cancellation, errors, and resource ownership before parallel work.
+3. Agree on API signatures, input/output shapes, progress/cancellation capability, errors, and resource ownership before parallel work. For Phase 10, review `docs/PHASE_10_DOCX_API_PROPOSAL.md`; do not promise cancellation until the engine proves it.
 4. Farrel may build against documented mocks while Andra builds the engine. Replace mocks only after the real contract is agreed.
 5. Merge engine PR first. Farrel updates the UI branch from latest main before integration.
 6. Merge one PR at a time, then rerun full tests, build, and end-to-end browser checks.
