@@ -65,5 +65,4 @@ The browser results above are contributor-reported verification, not an independ
 - The `phase-8-pdf-ui` branch imports the production engine directly; the mock implementation and mock test have been removed.
 - Generated PDF preview and download use the non-empty `application/pdf` Blob returned by `createImagePdf()`. No fake PDF or mock download is used.
 - The owner-reported automated test suite (180/180), production build, and integrated browser checks have passed.
-- The UI integration was merged into `main` through PR #14. The engine had already been merged through PR #13.
 - Transparent background remains unavailable until its separate verification gate passes.
