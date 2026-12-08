@@ -1732,3 +1732,13 @@ Add newest entries first.
 - The harness explicitly reports that peak WASM memory is not measured and that the upstream API does not expose in-flight cancellation. No fake Cancel control was added.
 - Verification: source files and documentation were committed through GitHub. The runtime was not downloaded or executed in this environment. No `npm test`, `npm run build`, or real-browser QA result is claimed.
 - Next: run the fetch script and harness locally with a real DOCX, then complete the P0 memory/privacy/cleanup observations before starting the fidelity corpus.
+
+
+### 2026-12-08 — First owner-reported DOCX-to-PDF smoke test passed
+- Status: Initial conversion smoke test passed in the owner's localhost browser environment.
+- The owner confirmed that a DOCX file converted successfully and the generated/downloaded PDF opened successfully.
+- The harness validates the generated output's `%PDF-` signature before exposing the download link, so this run also passed that output-container check.
+- Browser name/version, operating system/device, DOCX fixture identity/size, runtime timing, output size, browser console output, network inspection, and memory observations were not provided. They remain unrecorded rather than inferred.
+- This result confirms basic DOCX-to-PDF conversion for one test document. It does not establish Word layout fidelity, compatibility across browsers, privacy/network behavior, memory safety, or reliable cleanup.
+- QA record: `docs/PHASE_10_RUNTIME_HARNESS_QA.md`.
+- Next: test a representative DOCX with tables, images, headers/footers, page breaks, and non-default fonts; capture browser/runtime measurements and compare the PDF against an independently exported reference PDF.
