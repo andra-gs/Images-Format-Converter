@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOCX to PDF Runtime Feasibility</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { max-width: 920px; margin: 32px auto; padding: 0 20px; line-height: 1.5; }
+    main { display: grid; gap: 16px; }
+    fieldset { display: grid; gap: 12px; border: 1px solid #8886; border-radius: 10px; padding: 16px; }
+    label { display: grid; gap: 5px; }
+    input, button { font: inherit; padding: 8px 10px; }
+    button, a { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    #runtime-status, #status { white-space: pre-wrap; }
+    #runtime-status { padding: 10px; border: 1px solid #8886; border-radius: 8px; }
+    #details { overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: #8882; padding: 12px; border-radius: 8px; }
+    iframe { width: 100%; height: 65vh; border: 1px solid #8886; }
+    .muted { color: #888; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>DOCX to PDF Runtime Feasibility</h1>
+      <p class="muted">Isolated Phase 10 prototype. This page is not part of the production application.</p>
+    </header>
+
+    <section>
+      <h2>Runtime check</h2>
+      <div id="runtime-status" role="status" aria-live="polite">Checking JSPI support and local runtime assets...</div>
+    </section>
+
+    <fieldset>
+      <legend>Convert one DOCX file</legend>
+      <label>
+        DOCX file
+        <input id="docx-file" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" disabled>
+      </label>
+      <button id="convert" type="button" disabled>Convert to PDF</button>
+      <p id="status" role="status" aria-live="polite">The runtime check must pass before conversion.</p>
+      <div>
+        <a id="download" hidden download="converted.pdf">Download PDF</a>
+      </div>
+    </fieldset>
+
+    <section>
+      <h2>Generated PDF preview</h2>
+      <iframe id="preview" title="Generated PDF preview" hidden></iframe>
+    </section>
+
+    <section>
+      <h2>Run details</h2>
+      <pre id="details">No conversion has been run.</pre>
+    </section>
+
+    <p class="muted">
+      The selected DOCX is passed to the local WebAssembly runtime. The upstream conversion API
+      does not expose in-flight cancellation. If a job becomes unresponsive, close or reload this
+      harness. This is not a guarantee of immediate operating-system memory reclamation.
+    </p>
+  </main>
+  <script type="module" src="./browser-docx-to-pdf.js"></script>
+</body>
+</html>
