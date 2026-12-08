@@ -136,11 +136,11 @@ The release also publishes `SHA256SUMS`. Any local asset-fetch script must verif
 LibreOffice WASM remains the best candidate for a controlled prototype because it uses the full LibreOffice document layout/export engine and does not require cross-origin isolation. It is not production-ready by evidence currently available. The alpha LibreOffice core, roughly 80.4 MB initial runtime download, approximately 1 GB reported per-job WASM memory, and lack of an explicit cancellation API are open blockers.
 
 **Next P0/P1 actions**
-1. Build a separate browser harness that loads the pinned `v0.2.0` runtime from same-origin local assets; keep it out of the production entry point.
-2. Add a checksum-verifying asset-fetch script and retain upstream license/notice files outside the application bundle.
-3. Run a real DOCX-to-PDF smoke test in localhost Chrome/Edge, then test Firefox and Safari only where available.
-4. Record initialization time, conversion time, output size, browser console errors, peak-memory observations, and whether the runtime releases resources after success and failure.
-5. Add explicit PDF signature/output validation and a tested cancellation/timeout strategy before deciding whether the candidate can proceed to P2 fidelity testing.
+1. [x] Build a separate browser harness that loads the pinned `v0.2.0` runtime from same-origin local assets; keep it out of the production entry point.
+2. [x] Add a checksum-verifying asset-fetch script and retain upstream license/notice files outside the application bundle.
+3. [ ] Run a real DOCX-to-PDF smoke test in localhost Chrome/Edge, then test Firefox and Safari only where available.
+4. [ ] Record runtime-boot/conversion time, output size, browser console errors, peak-memory observations, and whether the runtime releases resources after success and failure.
+5. [x] Add PDF signature/output validation to the harness. A tested cancellation/timeout strategy remains open because the upstream public API has no cancellation method.
 
 **P0 status:** source/release review complete; runtime execution and device measurements remain pending. No application dependency, production source code, or UI has been changed.
 
@@ -174,10 +174,13 @@ If no candidate passes, record a No-Go decision and defer DOCX-to-PDF. Do not ad
 - [x] Confirm Phase 9 is integrated into `main` through PR #16; the owner-reported 12-category browser QA is recorded.
 - [x] Create the Phase 10 engine research branch from `main`.
 - [x] Perform initial desk research and identify candidates.
+- [x] Pin and verify the LibreOffice WASM v0.2.0 source/release metadata, asset checksums, and license-notice locations.
+- [x] Add an isolated browser harness and checksum-verifying runtime fetch script; the downloaded runtime remains outside Git.
+- [ ] Execute the browser harness with a real DOCX and record runtime, memory, and cleanup observations.
 - [ ] Obtain/build the representative DOCX fixture corpus and reference PDFs.
 - [ ] Run the LibreOffice WASM feasibility harness on the target browser/device.
 - [ ] Compare a second full-layout candidate if needed.
 - [ ] Agree on the visual-fidelity threshold.
 - [ ] Record the Go/No-Go decision before production implementation.
 
-**No application dependency, production source code, or production UI has been changed by this research checkpoint.**
+**No application dependency, production source code, or production UI has been changed by this research checkpoint.** The isolated harness and its runtime download script are research tooling only. Their browser execution remains pending.
