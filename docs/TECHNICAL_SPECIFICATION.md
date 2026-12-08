@@ -577,12 +577,12 @@ The implementation and contracts in this specification describe the first stable
 
 The published release notes record 156/156 automated tests passing, a successful production build, passing GitHub Actions checks, and completed integrated browser verification. These are release-recorded results, not tests rerun as part of this documentation update.
 
-Known release limitations remain in effect: the startup skeleton uses the light theme even when dark theme is selected; HEIC/HEIF is input-only; animated GIF preservation is limited to GIF-to-GIF; TIFF output is baseline uncompressed and processes only the first page; raster-to-SVG embeds PNG rather than vectorizing; JPEG/WebP optimization is best-effort; and Metadata Management is not included.
+At the time of the original `v1.0.0` release, the startup skeleton theme mismatch was a known limitation. The project owner confirmed on 2026-12-08 that it is fixed on `main`; this later fix is not part of the published `v1.0.0` tag. Other image-workflow limitations remain: HEIC/HEIF is input-only; animated GIF preservation is limited to GIF-to-GIF; TIFF output is baseline uncompressed and processes only the first page; raster-to-SVG embeds PNG rather than vectorizing; JPEG/WebP optimization is best-effort; and Metadata Management is not included.
 
 
-## 30. Planned document-processing architecture (post-v1.0.0)
+## 30. Document-processing architecture (post-v1.0.0)
 
-This section records future architectural direction only. It does not describe implemented modules, approved dependencies, or currently supported conversion paths.
+Phases 8 and 9 are implemented and integrated into `main`. This section records their approved architecture and the constraints for future document workflows. Their integration into `main` does not retroactively include them in the published `v1.0.0` release.
 
 ### Separation from the image pipeline
 
@@ -611,7 +611,7 @@ The exact module boundaries and worker ownership must be designed against the im
 | docx-preview | Render DOCX content in a browser for preview | Preview does not establish a reliable PDF export path or Word-equivalent layout |
 | LibreOffice | Reference renderer for DOCX fidelity evaluation | A remote service is outside the privacy model; local/WASM feasibility must be demonstrated before adoption |
 
-jsPDF 4.2.1 is approved and pinned in the merged Phase 8 Image to PDF engine. pdf-lib is not installed. PDF.js `6.5.438` is the Phase 9 candidate only; it is not yet installed. Verify package/runtime compatibility, Vite local-worker emission, supporting local assets, production bundle contribution, browser support, and representative real-file behavior before adding it to application dependencies.
+jsPDF `4.2.1` is approved and pinned in the Phase 8 Image to PDF engine, merged into `main` through PR #13. PDF.js is approved and pinned as `pdfjs-dist@5.4.624` in the Phase 9 PDF to Image engine, merged into `main` through PR #15. Version `6.5.438` failed in the tested browser because it required `Map.prototype.getOrInsertComputed`, which was unavailable there; pinning `5.4.624` resolved the observed preview failure. `pdf-lib` is not installed and remains a candidate for future PDF management evaluation.
 
 ### Cross-pipeline contracts and constraints
 
@@ -628,7 +628,7 @@ Implementation must follow the phase-specific scope and acceptance criteria in d
 
 ## 31. Phase 8–13 implementation contracts and release gates
 
-This section records planning constraints only. It does not approve dependencies or make PDF/DOCX currently supported formats.
+Phases 8 and 9 are integrated into `main`. Phase 10 remains a research/prototype gate, and Phases 11–13 remain planned. PDF/DOCX document workflows remain separate from the raster image capability registry.
 
 ### Ownership and integration
 - Andra (andra-gs) owns document engines, library evaluation, validation, page/document contracts, resource limits, and core automated tests.
@@ -658,9 +658,9 @@ If these conditions are not met, defer production DOCX-to-PDF and keep it out of
 Release only after included workflows pass automated tests, representative real-file tests, browser QA, production build, CI, resource cleanup, and documentation review. DOCX-to-PDF is conditional. Legacy DOC, OCR, PDF-to-DOCX, cloud storage, and online collaboration are outside the planned baseline.
 
 
-## 31. Phase 8 Image to PDF engine implementation
+## 32. Phase 8 Image to PDF engine implementation
 
-**Feature branch status:** `phase-8-image-to-pdf`. This section records branch work pending merge and does not imply that the stable `main` application already exposes PDF generation.
+**Integration status:** The engine was merged into `main` through PR #13 and the UI integration through PR #14. This section retains implementation details from the original feature-branch work.
 
 ### Engine module
 
@@ -684,10 +684,10 @@ Release only after included workflows pass automated tests, representative real-
 - Processing is sequential. Cancellation is checked between safe processing steps. Browser decoding and synchronous PDF serialization cannot be interrupted mid-operation.
 - White page background is the only enabled production background. Transparent output remains disabled until generated PDFs pass the agreed independent-viewer tests.
 
-### Verification status on the feature branch
+### Verification and remaining limitations
 
-- Automated tests cover page geometry, page size presets, auto orientation, mixed page dimensions, margins, contain/cover crop, invalid settings, fail-fast validation/decode errors, cancellation before and during processing, resource cleanup, progress completion counts, callback isolation, and multi-page output.
-- Manual browser QA harness: `tests/browser-image-to-pdf.html` and `tests/browser-image-to-pdf.js`. The checklist is `docs/PHASE_8_ENGINE_QA.md`.
-- GitHub Actions runs on the engine branch have passed `npm ci`, `npm test`, and `npm run build`.
-- Real-browser checks with representative source images, independent PDF viewer checks, actual bundle contribution measurement, mobile memory testing, and transparency verification are still pending.
-- Do not mark Phase 8 complete until those checks and the UI integration acceptance criteria pass.
+- The engine's automated tests and production build passed in the Phase 8 integration history. The owner reported 180/180 automated tests passing, a successful production build, and successful integrated browser checks after UI integration; see `docs/PHASE_8_PDF_UI.md`.
+- The detailed engine harness checklist remains in `docs/PHASE_8_ENGINE_QA.md`. Its unchecked items are not claimed as individually verified by this document.
+- Transparent page background remains disabled pending its separate verification gate.
+- Production bundle contribution and memory behavior measurements remain follow-up items. Do not claim those measurements are complete.
+- Phase 8 is integrated into `main`; publication in a future stable release is a separate release decision.
