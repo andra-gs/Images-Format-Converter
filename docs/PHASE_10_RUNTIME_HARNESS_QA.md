@@ -1,0 +1,90 @@
+# Phase 10 — LibreOffice WASM Runtime Harness QA
+
+**Status:** Harness source added. Real-browser execution is pending.  
+**Branch:** `phase-10-docx-engine`  
+**Pinned runtime:** `eze-paz/libreoffice-wasm v0.2.0`
+
+This is an isolated feasibility harness. It is not production UI and does not add DOCX to the application's supported formats.
+
+## 1. Prepare the local runtime
+
+Requirements:
+- Node.js version compatible with the repository's Vite toolchain.
+- Network access to GitHub release assets for the one-time runtime download.
+- A modern browser with WebAssembly JSPI support.
+
+From the repository root:
+
+```bash
+node scripts/fetch-docx-runtime.mjs
+npm run dev
+```
+
+Open:
+
+`http://localhost:5173/tests/browser-docx-to-pdf.html`
+
+The fetch script downloads the pinned upstream wrapper, engine page, cooperative-thread helper, license notices, and four compressed runtime assets. It verifies each compressed binary with its recorded SHA-256 before extraction.
+
+The runtime is placed in `public/docx-runtime/`, which is ignored by Git. Do not commit the extracted binaries. The harness loads them from the same origin as the Vite development server.
+
+## 2. Runtime and browser checks
+
+- [ ] Runtime check reports JSPI support.
+- [ ] Runtime check finds all local assets.
+- [ ] Unsupported-browser state appears when either `WebAssembly.Suspending` or `WebAssembly.promising` is unavailable.
+- [ ] No COOP/COEP or cross-origin-isolation headers are required for the prototype.
+- [ ] First run loads the runtime assets successfully.
+- [ ] Second run uses browser cache where available.
+- [ ] No runtime asset request is made to an undocumented third-party CDN.
+
+## 3. Conversion checks
+
+- [ ] Convert one simple DOCX file to a non-empty PDF.
+- [ ] Output starts with the `%PDF-` signature.
+- [ ] Downloaded PDF opens in a separate PDF viewer.
+- [ ] Generated PDF preview loads in the harness.
+- [ ] Input DOCX remains usable after conversion.
+- [ ] Invalid extension is rejected before conversion.
+- [ ] Empty input is rejected.
+- [ ] Corrupt DOCX failure is reported without leaving the harness permanently busy.
+- [ ] A second conversion works after the first conversion succeeds.
+- [ ] A second conversion works after a failed conversion.
+
+## 4. Privacy, performance, and cleanup observations
+
+Use browser DevTools Network and the browser's process/task manager:
+
+- [ ] Confirm the DOCX content is not sent in a network request. Only same-origin runtime assets should be requested.
+- [ ] Record input file size, runtime asset transfer sizes, input-read time, and combined runtime-boot/conversion time.
+- [ ] Record cold-cache and warm-cache behavior separately.
+- [ ] Observe peak browser-process memory during initialization and conversion. The harness does not measure peak WebAssembly memory directly.
+- [ ] Observe whether browser memory returns toward baseline after success, failure, and closing the harness.
+- [ ] Record console errors, long tasks, and whether the rest of the browser remains responsive.
+- [ ] Repeat in a lower-memory device/browser if available.
+
+## 5. Known harness limitations
+
+- The upstream `convert()` API does not expose an AbortSignal or explicit cancellation. The harness intentionally does not display a fake Cancel button.
+- Closing/reloading the page terminates the iframe context, but immediate operating-system memory reclamation is not guaranteed.
+- The timing displayed as **Runtime boot + conversion** combines both operations because the upstream public API does not expose a separate runtime-ready callback.
+- Peak WASM memory is not measured by this harness. Record browser-process observations separately.
+- A valid PDF signature and successful download prove only that a PDF container was produced. They do not establish Word layout fidelity.
+- This harness currently tests one input per job. Batch conversion is outside the P0 smoke test.
+- No production dependency, production UI, or supported-format entry is added.
+
+## 6. Test record
+
+| Field | Result |
+|---|---|
+| Test date | Pending |
+| Browser and version | Pending |
+| Operating system/device | Pending |
+| DOCX fixture | Pending |
+| Input size | Pending |
+| Cold-cache runtime + conversion | Pending |
+| Warm-cache runtime + conversion | Pending |
+| Output size | Pending |
+| Peak memory observation | Pending |
+| Privacy/network check | Pending |
+| Result / notes | Pending |
