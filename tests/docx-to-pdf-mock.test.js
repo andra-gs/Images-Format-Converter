@@ -19,8 +19,8 @@ test("mock validates a local non-empty DOCX file and returns the proposed result
   assert.ok(result.blob.size > 0);
   const pdfText = await result.blob.text();
   assert.ok(pdfText.startsWith("%PDF-1.4"));
-  assert.match(pdfText, /\\/Type \\/Catalog/);
-  assert.match(pdfText, /\\/Count 1/);
+  assert.match(pdfText, /\/Type \/Catalog/);
+  assert.match(pdfText, /\/Count 1/);
   assert.match(pdfText, /SYNTHETIC PDF PREVIEW/);
   assert.match(pdfText, /xref/);
   assert.ok(pdfText.endsWith("%%EOF"));
