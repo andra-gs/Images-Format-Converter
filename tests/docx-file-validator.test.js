@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { inspectDocxFile } from "../src/js/documents/docx-file-validator.js";
 
 const makeFile = (name, bytes, type = "") => {
-  const file = new Blob([bytes], { type });
+  const file = new Blob([Uint8Array.from(bytes)], { type });
   Object.defineProperty(file, "name", { value: name });
   return file;
 };
