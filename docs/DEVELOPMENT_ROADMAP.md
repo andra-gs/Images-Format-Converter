@@ -766,7 +766,7 @@ Phase 8 and Phase 9 are complete and integrated into `main`. The following Phase
 - Make a joint Go/No-Go recommendation with Farrel. Draft and finalize the production API contract only after feasibility evidence is reviewed.
 
 **Farrel (FarrelPtrv), experimental workflow UI**
-- **10.1 — UI Foundation & Mock API:** establish an isolated mock `convertDocxToPdf()` contract, progress stages, result shape, typed errors, and focused tests.
+- **10.1 — UI Foundation & Mock API:** **Implementation and local verification complete; PR #18 awaiting Andra's review.** Established an isolated mock `convertDocxToPdf()` contract, progress stages, result shape, typed errors, and focused tests. Owner-reported verification: `npm test` 235/235 passed, `npm run build` succeeded, and browser smoke checks confirmed existing production workflows remain unaffected. Not yet merged into `main`.
 - **10.2 — Document Selection & Validation:** single-file DOCX picker/dropzone, basic validation feedback, replacement, and removal.
 - **10.3 — Conversion Workflow & Progress:** stage messaging, indeterminate progress, and duplicate-run prevention. No Cancel control.
 - **10.4 — PDF Preview:** preview only the mock result in the experimental prototype; clearly label it as synthetic.
