@@ -2,7 +2,7 @@
 
 **Owner:** FarrelPtrv  
 **Branch:** `phase-10-docx-ui`  
-**Status:** Implementation committed; automated verification and browser QA are pending owner execution.  
+**Status:** Complete — owner-reported automated tests, production build, and browser QA passed on 2026-12-11.  
 **Scope:** Isolated experimental prototype only. No production navigation or real DOCX conversion.
 
 ## Objective
@@ -41,19 +41,19 @@ Legacy `.doc` files are rejected. A ZIP signature is only a basic filter; it doe
 
 ## Verification checklist
 
-- [ ] `npm test`
-- [ ] `npm run build`
-- [ ] Open `http://localhost:5173/tests/docx-to-pdf-prototype.html`.
-- [ ] Select a valid DOCX and confirm filename, size, and validation success appear.
-- [ ] Drop a valid DOCX and confirm the same behavior.
-- [ ] Select a `.doc` file and confirm it is rejected.
-- [ ] Select a non-DOCX file renamed to `.docx` and confirm the ZIP signature check rejects it.
-- [ ] Select an empty `.docx` file and confirm it is rejected.
-- [ ] Confirm an empty or generic MIME type does not reject a valid DOCX.
-- [ ] Replace a selected file and confirm only the latest valid selection is shown.
-- [ ] Remove the selected document and confirm the selected-file card clears.
-- [ ] Confirm no document contents are sent over the network.
-- [ ] Confirm the production app has no DOCX navigation or conversion entry point.
+- [x] `npm test` — owner-reported passing, 0 failed.
+- [x] `npm run build` — owner-reported successful.
+- [x] Open the normal development app at `http://localhost:5173` and select the development-only DOCX to PDF workspace.
+- [x] Select a valid DOCX and confirm filename, size, and validation success appear.
+- [x] Drop a valid DOCX and confirm the same behavior.
+- [x] Select a `.doc` file and confirm it is rejected.
+- [x] Select a non-DOCX file renamed to `.docx` and confirm the ZIP signature check rejects it.
+- [x] Select an empty `.docx` file and confirm it is rejected.
+- [x] Confirm an empty or generic MIME type does not reject a valid DOCX.
+- [x] Replace a selected file and confirm only the latest valid selection is shown.
+- [x] Remove the selected document and confirm the selected-file card clears.
+- [x] Confirm no document contents are sent over the network.
+- [x] Confirm the production app has no DOCX navigation or conversion entry point.
 
 ## Boundary
 
