@@ -82,8 +82,7 @@ const clearSelection = () => {
 const selectFile = async (file) => {
   if (!file) return;
   const token = ++validationToken;
-  selectedFile = null;
-  fileCard.hidden = true;
+  // Keep the current valid selection visible until the replacement passes validation.
   validating = true;
   updateControls();
   showFeedback("Checking the selected file locally…");
