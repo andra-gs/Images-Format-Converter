@@ -1765,3 +1765,9 @@ Add newest entries first.
 - The mock emits paced stage events so the progress UI can be observed during browser QA. It still returns a synthetic PDF fixture and does not convert DOCX content.
 - No Cancel control, remote service, production navigation, supported-format registry change, or production engine integration was introduced.
 - Verification for Phase 10.3: automated tests, build, and owner-run browser QA are pending.
+
+
+### 2026-12-11 — Phase 10.3 Lucide console warning fix
+- Replaced the unavailable legacy `play` and `check-circle-2` Lucide identifiers in the DOCX prototype with a small inline play SVG and the current `circle-check` icon export.
+- This removes the runtime icon lookup warnings without changing conversion workflow behavior or adding dependencies.
+- Automated verification and browser console re-check remain pending owner execution.
