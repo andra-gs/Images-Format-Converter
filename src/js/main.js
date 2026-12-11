@@ -88,6 +88,7 @@ if (import.meta.env.DEV) {
   docxButton.className = "workspace-mode-option";
   docxButton.type = "button";
   docxButton.setAttribute("aria-pressed", "false");
+  docxButton.dataset.workspaceMode = "docx-prototype";
   docxButton.innerHTML = `
     <span class="workspace-mode-icon" aria-hidden="true"><i data-lucide="file-output"></i></span>
     <span class="workspace-mode-copy">
@@ -105,16 +106,26 @@ if (import.meta.env.DEV) {
 
   workspacePicker?.append(docxButton);
   workspaceModeButtons.push(docxButton);
-  mainContent?.append(docxPanel);
+  // Keep the prototype panel adjacent to the workspace picker so it appears
+  // in the same visible flow as the existing converter workspaces.
+  workspacePicker?.insertAdjacentElement("afterend", docxPanel);
 
   let docxPrototypeLoaded = false;
   docxButton.addEventListener("click", async () => {
     selectWorkspaceMode("docx-prototype");
+    docxPanel.hidden = false;
+    docxPanel.style.display = "block";
     docxButton.classList.add("is-active");
     docxButton.setAttribute("aria-pressed", "true");
     if (!docxPrototypeLoaded) {
-      await import("./ui/docx-to-pdf-prototype.js");
-      docxPrototypeLoaded = true;
+      try {
+        await import("./ui/docx-to-pdf-prototype.js");
+        docxPrototypeLoaded = true;
+      } catch (error) {
+        const root = docxPanel.querySelector("#docx-prototype-root");
+        if (root) root.textContent = "The DOCX prototype could not be loaded. Check the browser console and restart the development server.";
+        console.error("[DOCX Prototype] Failed to load:", error);
+      }
     }
   });
   renderIcons();
