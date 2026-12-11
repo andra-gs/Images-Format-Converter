@@ -17,7 +17,7 @@ root.innerHTML = \`
       <span class="docx-prototype-tag">UI prototype only</span>
     </header>
     <input id="docx-file-input" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
-    <div class="docx-upload" id="docx-dropzone" role="button" tabindex="0" aria-label="Choose a DOCX document or drop it here">
+    <div class="docx-upload" id="docx-dropzone" role="group" aria-label="DOCX document drop area">
       <i data-lucide="cloud-upload" aria-hidden="true"></i>
       <strong>Drop a DOCX document here</strong>
       <span>or browse your device · One document at a time</span>
@@ -117,13 +117,7 @@ browse.addEventListener("click", () => input.click());
 dropzone.addEventListener("click", (event) => {
   if (!event.target.closest("button")) input.click();
 });
-dropzone.addEventListener("keydown", (event) => {
-  if (event.target !== dropzone) return;
-  if (event.key === "Enter" || event.key === " ") {
-    event.preventDefault();
-    input.click();
-  }
-});
+
 input.addEventListener("change", () => {
   const files = [...(input.files || [])];
   if (files.length > 1) showFeedback("Select one DOCX document at a time.", "error");
