@@ -1,7 +1,7 @@
 # Phase 10.2 — Document Selection and Basic Validation
 
 **Owner:** FarrelPtrv  
-**Branch:** \`phase-10-docx-ui\`  
+**Branch:** `phase-10-docx-ui`  
 **Status:** Implementation committed; automated verification and browser QA are pending owner execution.  
 **Scope:** Isolated experimental prototype only. No production navigation or real DOCX conversion.
 
@@ -16,39 +16,39 @@ Provide a small browser-only workflow for selecting one modern DOCX document and
 - Remove the selected document or replace it with another selection.
 - Show local validation progress and readable validation feedback.
 - Prevent a stale asynchronous validation result from replacing a newer selection.
-- Keep the prototype in \`tests/docx-to-pdf-prototype.html\`; it is not exposed through production navigation.
+- Keep the prototype in `tests/docx-to-pdf-prototype.html`; it is not exposed through production navigation.
 
 ## Validation contract
 
-The shared \`inspectDocxFile(file)\` helper checks:
+The shared `inspectDocxFile(file)` helper checks:
 
 1. Input is a Blob/File-like browser object with a filename.
-2. Filename ends in \`.docx\` (case-insensitive).
+2. Filename ends in `.docx` (case-insensitive).
 3. File size is greater than zero.
 4. First four bytes match the ZIP local-file-header signature.
 5. MIME type is informational only because browsers may report it as empty or generic.
 
-Legacy \`.doc\` files are rejected. A ZIP signature is only a basic filter; it does not prove that the full OOXML package is valid, complete, safe, or supported. Full package validation belongs to the engine layer.
+Legacy `.doc` files are rejected. A ZIP signature is only a basic filter; it does not prove that the full OOXML package is valid, complete, safe, or supported. Full package validation belongs to the engine layer.
 
 ## Files
 
-- \`src/js/documents/docx-file-validator.js\`
-- \`src/js/ui/docx-to-pdf-prototype.js\`
-- \`src/styles/docx-to-pdf-prototype.css\`
-- \`tests/docx-to-pdf-prototype.html\`
-- \`tests/docx-file-validator.test.js\`
-- \`src/js/documents/docx-to-pdf-mock.js\` now reuses the shared validator.
+- `src/js/documents/docx-file-validator.js`
+- `src/js/ui/docx-to-pdf-prototype.js`
+- `src/styles/docx-to-pdf-prototype.css`
+- `tests/docx-to-pdf-prototype.html`
+- `tests/docx-file-validator.test.js`
+- `src/js/documents/docx-to-pdf-mock.js` now reuses the shared validator.
 
 ## Verification checklist
 
-- [ ] \`npm test\`
-- [ ] \`npm run build\`
-- [ ] Open \`http://localhost:5173/tests/docx-to-pdf-prototype.html\`.
+- [ ] `npm test`
+- [ ] `npm run build`
+- [ ] Open `http://localhost:5173/tests/docx-to-pdf-prototype.html`.
 - [ ] Select a valid DOCX and confirm filename, size, and validation success appear.
 - [ ] Drop a valid DOCX and confirm the same behavior.
-- [ ] Select a \`.doc\` file and confirm it is rejected.
-- [ ] Select a non-DOCX file renamed to \`.docx\` and confirm the ZIP signature check rejects it.
-- [ ] Select an empty \`.docx\` file and confirm it is rejected.
+- [ ] Select a `.doc` file and confirm it is rejected.
+- [ ] Select a non-DOCX file renamed to `.docx` and confirm the ZIP signature check rejects it.
+- [ ] Select an empty `.docx` file and confirm it is rejected.
 - [ ] Confirm an empty or generic MIME type does not reject a valid DOCX.
 - [ ] Replace a selected file and confirm only the latest valid selection is shown.
 - [ ] Remove the selected document and confirm the selected-file card clears.
