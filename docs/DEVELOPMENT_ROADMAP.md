@@ -535,6 +535,22 @@ Completion criteria:
 
 Objective: investigate and, only if quality is acceptable, add browser-local conversion of modern Microsoft Word DOCX documents to PDF.
 
+### FarrelPtrv — experimental UI prototype workstream
+
+The prototype is isolated from production navigation and must not be presented as a supported production conversion feature. It uses the Phase 10.1 mock API until Andra completes feasibility research and the team approves the final API contract.
+
+| Subphase | Scope | Status |
+|---|---|---|
+| 10.1 | Workflow UI foundation and mock API | [x] Implemented; owner-reported tests, build, and smoke checks passed |
+| 10.2 | Document selection and basic local validation | In progress on `phase-10-docx-ui` |
+| 10.3 | Conversion workflow and indeterminate progress UI | Planned |
+| 10.4 | PDF preview | Planned |
+| 10.5 | Result management and resource cleanup | Planned |
+| 10.6 | Error handling and UI refinement | Planned |
+| 10.7 | Prototype integration and final UI QA | Planned |
+
+Submit one Pull Request for the complete 10.1–10.7 UI prototype workstream. Do not request review or merge an intermediate subphase. Production engine integration remains blocked on the joint Go decision and approved API contract.
+
 Scope boundary:
 - Target DOCX first. Legacy binary DOC is explicitly out of scope for this phase.
 - This phase begins with a technical spike and representative-document test corpus. It is not permission to promise Word-compatible rendering.
