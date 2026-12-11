@@ -541,9 +541,9 @@ The prototype is isolated from production navigation and must not be presented a
 
 | Subphase | Scope | Status |
 |---|---|---|
-| 10.1 | Workflow UI foundation and mock API | [x] Implemented; owner-reported tests, build, and smoke checks passed |
-| 10.2 | Document selection and basic local validation | Complete — owner-reported automated tests, build, and browser QA passed |
-| 10.3 | Conversion workflow and indeterminate progress UI | In progress on `phase-10-docx-ui` |
+| 10.1 | Workflow UI foundation and mock API | [x] Complete — owner-reported tests, build, and smoke checks passed |
+| 10.2 | Document selection and basic local validation | [x] Complete — owner-reported automated tests, build, and browser QA passed |
+| 10.3 | Conversion workflow and indeterminate progress UI | [x] Complete — owner-reported automated tests, build, and browser QA passed; Lucide icon warnings corrected |
 | 10.4 | PDF preview | Planned |
 | 10.5 | Result management and resource cleanup | Planned |
 | 10.6 | Error handling and UI refinement | Planned |
@@ -782,9 +782,9 @@ Phase 8 and Phase 9 are complete and integrated into `main`. The following Phase
 - Make a joint Go/No-Go recommendation with Farrel. Draft and finalize the production API contract only after feasibility evidence is reviewed.
 
 **Farrel (FarrelPtrv), experimental workflow UI**
-- **10.1 — UI Foundation & Mock API:** **Implementation and owner-reported local verification complete; PR #18 remains Draft with review deferred until 10.1–10.7 are complete.** Established an isolated mock `convertDocxToPdf()` contract, progress stages, result shape, typed errors, and focused tests. Owner-reported verification: `npm test` 235/235 passed, `npm run build` succeeded, and browser smoke checks confirmed existing production workflows remain unaffected. Not yet merged into `main`.
-- **10.2 — Document Selection & Validation:** single-file DOCX picker/dropzone, basic validation feedback, replacement, and removal.
-- **10.3 — Conversion Workflow & Progress:** stage messaging, indeterminate progress, and duplicate-run prevention. No Cancel control.
+- **10.1 — UI Foundation & Mock API:** **Complete; PR #18 remains Draft with review deferred until 10.1–10.7 are complete.** Established an isolated mock `convertDocxToPdf()` contract, progress stages, result shape, typed errors, and focused tests. Owner-reported verification: `npm test` 235/235 passed, `npm run build` succeeded, and browser smoke checks confirmed existing production workflows remain unaffected. Not merged into `main`.
+- **10.2 — Document Selection & Validation:** **Complete.** Single-file DOCX picker/dropzone, basic validation feedback, replacement, and removal; owner-reported automated tests, build, and browser QA passed.
+- **10.3 — Conversion Workflow & Progress:** **Complete.** Stage messaging, indeterminate progress, duplicate-run prevention, and disabled file mutations during conversion. Owner-reported automated tests, build, and browser QA passed; reported Lucide icon warnings were corrected and rechecked. No Cancel control.
 - **10.4 — PDF Preview:** preview only the mock result in the experimental prototype; clearly label it as synthetic.
 - **10.5 — Result Management & Cleanup:** local download behavior for the mock fixture and safe Object URL lifecycle.
 - **10.6 — Error Handling & UI Refinement:** map proposed error codes to user-facing messages and refine responsive, keyboard, light/dark behavior.
