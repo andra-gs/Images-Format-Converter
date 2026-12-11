@@ -65,7 +65,11 @@ const selectWorkspaceMode = (mode) => {
   if (imageFormatWorkspace) imageFormatWorkspace.hidden = mode !== "format";
   if (imageToPdfWorkspace) imageToPdfWorkspace.hidden = mode !== "pdf";
   if (pdfToImageWorkspace) pdfToImageWorkspace.hidden = mode !== "pdf-to-image";
-  if (docxPrototypeWorkspace) docxPrototypeWorkspace.hidden = mode !== "docx-prototype";
+  if (docxPrototypeWorkspace) {
+    const showDocxPrototype = mode === "docx-prototype";
+    docxPrototypeWorkspace.hidden = !showDocxPrototype;
+    docxPrototypeWorkspace.style.display = showDocxPrototype ? "block" : "none";
+  }
 
   workspaceModeButtons.forEach((button) => {
     const selected = button.dataset.workspaceMode === mode;
