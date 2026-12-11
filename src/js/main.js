@@ -104,6 +104,7 @@ if (import.meta.env.DEV) {
   docxPanel.innerHTML = '<div id="docx-prototype-root"></div>';
 
   workspacePicker?.append(docxButton);
+  workspaceModeButtons.push(docxButton);
   mainContent?.append(docxPanel);
 
   let docxPrototypeLoaded = false;
