@@ -786,7 +786,7 @@ Phase 8 and Phase 9 are complete and integrated into `main`. The following Phase
 - **10.2 — Document Selection & Validation:** **Complete.** Single-file DOCX picker/dropzone, basic validation feedback, replacement, and removal; owner-reported automated tests, build, and browser QA passed.
 - **10.3 — Conversion Workflow & Progress:** **Complete.** Stage messaging, indeterminate progress, duplicate-run prevention, and disabled file mutations during conversion. Owner-reported automated tests, build, and browser QA passed; reported Lucide icon warnings were corrected and rechecked. No Cancel control.
 - **10.4 — PDF Preview:** **Complete; owner confirmed automated tests, production build, and browser QA passed.** The mock PDF is validated and displayed in an embedded viewer, clearly labeled as synthetic, with an open-in-new-tab fallback and preview Object URL cleanup. No download action or production engine integration was added.
-- **10.5 — Result Management & Cleanup:** local download behavior for the mock fixture and safe Object URL lifecycle.
+- **10.5 — Result Management & Cleanup:** implementation committed; owner verification pending. Add a download link for the synthetic PDF using the preview Blob URL, a clear-result action that preserves the selected DOCX, and coordinated Object URL cleanup/recreation.
 - **10.6 — Error Handling & UI Refinement:** map proposed error codes to user-facing messages and refine responsive, keyboard, light/dark behavior.
 - **10.7 — Prototype Integration & UI QA:** verify the complete mock workflow and document its limitations.
 
