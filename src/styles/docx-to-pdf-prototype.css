@@ -1,0 +1,40 @@
+/* Experimental Phase 10 prototype. Not imported by production UI. */
+.docx-prototype {
+  display: grid; gap: 18px; max-width: 900px; margin: 32px auto; padding: 26px;
+  color: var(--color-text); background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+.docx-prototype-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.docx-prototype-eyebrow { color: var(--color-accent); font-size: .65rem; font-weight: 800; letter-spacing: .13em; }
+.docx-prototype h1 { margin: 7px 0 5px; font-size: 1.45rem; letter-spacing: -.04em; }
+.docx-prototype p { margin: 0; color: var(--color-muted); font-size: .78rem; line-height: 1.6; }
+.docx-prototype-tag { flex: 0 0 auto; padding: 6px 10px; color: var(--color-accent); background: var(--color-accent-soft); border-radius: 999px; font-size: .66rem; font-weight: 750; }
+.docx-upload { display: grid; min-height: 190px; padding: 24px; place-items: center; align-content: center; gap: 10px; background: var(--color-surface-muted); border: 1.5px dashed var(--color-border); border-radius: 14px; text-align: center; cursor: pointer; transition: border-color .16s ease, background .16s ease; }
+.docx-upload:hover, .docx-upload:focus-visible, .docx-upload.is-dragging { border-color: var(--color-accent); background: var(--color-accent-soft); outline: none; }
+.docx-upload svg { width: 30px; height: 30px; color: var(--color-accent); }
+.docx-upload strong { font-size: .9rem; }
+.docx-upload span { color: var(--color-muted); font-size: .72rem; }
+.docx-browse-button, .docx-remove-button { min-height: 39px; padding: 0 14px; border: 0; border-radius: 9px; font: inherit; font-size: .74rem; font-weight: 750; cursor: pointer; }
+.docx-browse-button { color: white; background: var(--color-accent); }
+.docx-remove-button { color: var(--color-danger); background: transparent; border: 1px solid var(--color-border); }
+.docx-browse-button:focus-visible, .docx-remove-button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.docx-file-card { display: flex; min-width: 0; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--color-border); border-radius: 12px; }
+.docx-file-icon { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; color: var(--color-accent); background: var(--color-accent-soft); border-radius: 11px; }
+.docx-file-copy { display: grid; min-width: 0; flex: 1; gap: 5px; }
+.docx-file-copy strong { overflow: hidden; font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
+.docx-file-copy small { color: var(--color-muted); font-size: .68rem; }
+.docx-validation-state { color: #15803d; font-size: .67rem; font-weight: 750; }
+.docx-feedback { padding: 11px 13px; color: var(--color-muted); background: var(--color-surface-muted); border: 1px solid var(--color-border); border-radius: 10px; font-size: .73rem; line-height: 1.55; }
+.docx-feedback[data-state="error"] { color: var(--color-danger); }
+.docx-feedback[hidden], .docx-file-card[hidden] { display: none; }
+.docx-prototype-note { padding: 12px 14px; background: var(--color-surface-muted); border-radius: 10px; font-size: .7rem !important; }
+.docx-prototype button:disabled { opacity: .55; cursor: wait; }
+@media (max-width: 600px) {
+  .docx-prototype { margin: 18px 12px; padding: 18px; }
+  .docx-prototype-header { flex-direction: column; }
+  .docx-prototype-tag { align-self: flex-start; }
+  .docx-file-card { align-items: flex-start; flex-wrap: wrap; }
+  .docx-remove-button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .docx-upload { transition: none; } }
