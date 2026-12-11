@@ -542,8 +542,8 @@ The prototype is isolated from production navigation and must not be presented a
 | Subphase | Scope | Status |
 |---|---|---|
 | 10.1 | Workflow UI foundation and mock API | [x] Implemented; owner-reported tests, build, and smoke checks passed |
-| 10.2 | Document selection and basic local validation | In progress on `phase-10-docx-ui` |
-| 10.3 | Conversion workflow and indeterminate progress UI | Planned |
+| 10.2 | Document selection and basic local validation | Complete — owner-reported automated tests, build, and browser QA passed |
+| 10.3 | Conversion workflow and indeterminate progress UI | In progress on `phase-10-docx-ui` |
 | 10.4 | PDF preview | Planned |
 | 10.5 | Result management and resource cleanup | Planned |
 | 10.6 | Error handling and UI refinement | Planned |
