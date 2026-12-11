@@ -544,7 +544,7 @@ The prototype is isolated from production navigation and must not be presented a
 | 10.1 | Workflow UI foundation and mock API | [x] Complete — owner-reported tests, build, and smoke checks passed |
 | 10.2 | Document selection and basic local validation | [x] Complete — owner-reported automated tests, build, and browser QA passed |
 | 10.3 | Conversion workflow and indeterminate progress UI | [x] Complete — owner-reported automated tests, build, and browser QA passed; Lucide icon warnings corrected |
-| 10.4 | PDF preview | Planned |
+| 10.4 | PDF preview | Implementation committed; owner verification pending |
 | 10.5 | Result management and resource cleanup | Planned |
 | 10.6 | Error handling and UI refinement | Planned |
 | 10.7 | Prototype integration and final UI QA | Planned |
@@ -785,7 +785,7 @@ Phase 8 and Phase 9 are complete and integrated into `main`. The following Phase
 - **10.1 — UI Foundation & Mock API:** **Complete; PR #18 remains Draft with review deferred until 10.1–10.7 are complete.** Established an isolated mock `convertDocxToPdf()` contract, progress stages, result shape, typed errors, and focused tests. Owner-reported verification: `npm test` 235/235 passed, `npm run build` succeeded, and browser smoke checks confirmed existing production workflows remain unaffected. Not merged into `main`.
 - **10.2 — Document Selection & Validation:** **Complete.** Single-file DOCX picker/dropzone, basic validation feedback, replacement, and removal; owner-reported automated tests, build, and browser QA passed.
 - **10.3 — Conversion Workflow & Progress:** **Complete.** Stage messaging, indeterminate progress, duplicate-run prevention, and disabled file mutations during conversion. Owner-reported automated tests, build, and browser QA passed; reported Lucide icon warnings were corrected and rechecked. No Cancel control.
-- **10.4 — PDF Preview:** preview only the mock result in the experimental prototype; clearly label it as synthetic.
+- **10.4 — PDF Preview:** implementation committed; owner verification pending. Display the mock PDF Blob in an embedded viewer, clearly label it as synthetic, and manage the temporary preview Object URL.
 - **10.5 — Result Management & Cleanup:** local download behavior for the mock fixture and safe Object URL lifecycle.
 - **10.6 — Error Handling & UI Refinement:** map proposed error codes to user-facing messages and refine responsive, keyboard, light/dark behavior.
 - **10.7 — Prototype Integration & UI QA:** verify the complete mock workflow and document its limitations.
