@@ -66,3 +66,15 @@
 @keyframes docx-progress-indeterminate { 0% { transform: translateX(-110%); } 100% { transform: translateX(300%); } }
 @media (max-width: 600px) { .docx-stage-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .docx-progress-heading { align-items: flex-start; flex-direction: column; } }
 @media (prefers-reduced-motion: reduce) { .docx-convert-button.is-loading svg, .docx-progress-track span { animation: none; } }
+
+
+/* Phase 10.4 — embedded preview of the synthetic PDF fixture. */
+.docx-preview { display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--color-border); }
+.docx-preview[hidden] { display: none; }
+.docx-preview-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.docx-preview-heading > strong { font-size: .78rem; }
+.docx-preview-tag { padding: 5px 8px; color: var(--color-accent); background: var(--color-accent-soft); border-radius: 999px; font-size: .58rem; font-weight: 800; letter-spacing: .06em; }
+.docx-preview iframe { display: block; width: 100%; min-height: 560px; border: 1px solid var(--color-border); border-radius: 9px; background: #fff; }
+.docx-preview-fallback, .docx-preview-disclaimer { font-size: .67rem !important; }
+.docx-preview-fallback a { color: var(--color-accent); font-weight: 750; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 600px) { .docx-preview iframe { min-height: 440px; } }
