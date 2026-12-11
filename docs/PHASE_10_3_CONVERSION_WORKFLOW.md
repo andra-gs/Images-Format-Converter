@@ -2,7 +2,7 @@
 
 **Owner:** FarrelPtrv  
 **Branch:** `phase-10-docx-ui`  
-**Status:** Implementation committed; automated verification, build, and browser QA are pending owner execution.  
+**Status:** Complete; owner confirmed automated tests, production build, and browser QA passed.  
 **Scope:** Experimental development-only prototype using the local mock API. No production conversion.
 
 ## Objective
@@ -34,19 +34,19 @@ The mock API creates a synthetic PDF fixture and does not convert DOCX content. 
 
 ## Verification checklist
 
-- [ ] `npm test`
-- [ ] `npm run build`
-- [ ] Run `npm run dev` and open the normal app home page.
-- [ ] Open the development-only DOCX to PDF workspace.
-- [ ] Select a valid DOCX and confirm the Convert to PDF button appears.
-- [ ] Start the simulation and confirm all six stages appear in order.
-- [ ] Confirm the progress indicator is indeterminate and no percentage is shown.
-- [ ] Confirm the action cannot be started twice while it is running.
-- [ ] Confirm file replacement and removal controls are unavailable during the run.
-- [ ] Confirm the final state clearly says this is a synthetic mock result, not a real conversion.
-- [ ] Confirm a failed run displays its error code/stage/message and can be retried (where a failure can be induced in the available test harness).
-- [ ] Confirm existing Image Format Converter, Images to PDF, and PDF to Image workspaces remain functional.
-- [ ] Confirm no new browser-console errors.
+- [x] `npm test`
+- [x] `npm run build`
+- [x] Run `npm run dev` and open the normal app home page.
+- [x] Open the development-only DOCX to PDF workspace.
+- [x] Select a valid DOCX and confirm the Convert to PDF button appears.
+- [x] Start the simulation and confirm all six stages appear in order.
+- [x] Confirm the progress indicator is indeterminate and no percentage is shown.
+- [x] Confirm the action cannot be started twice while it is running.
+- [x] Confirm file replacement and removal controls are unavailable during the run.
+- [x] Confirm the final state clearly says this is a synthetic mock result, not a real conversion.
+- [x] Confirm a failed run displays its error code/stage/message and can be retried (where a failure can be induced in the available test harness).
+- [x] Confirm existing Image Format Converter, Images to PDF, and PDF to Image workspaces remain functional.
+- [x] Confirm no new browser-console errors.
 
 ## Exit criteria
 
