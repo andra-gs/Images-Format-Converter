@@ -1,3 +1,13 @@
+## 2026-12-11 — Phase 10.1 local verification complete
+
+- **Status:** Phase 10.1 implementation and local verification are complete on `phase-10-docx-ui`; PR #18 is ready for Andra's review. The changes are not merged into `main`.
+- **Automated tests:** the project owner ran `npm test`; all 235 tests passed (0 failed).
+- **Production build:** the project owner ran `npm run build`; Vite completed successfully. The build still reports the existing large-chunk advisory, including HEIC assets of approximately 3.23 MB; this is a warning, not a build failure.
+- **Browser smoke checks:** the project owner confirmed the existing Image Converter, Images to PDF, and PDF to Image workflows continue to behave as expected, no DOCX entry has appeared in production navigation, and no new browser-console issue was observed.
+- **Isolation boundary:** the Phase 10.1 change set is limited to the isolated DOCX mock, its focused tests, and Phase 10 documentation. It does not add production navigation, change the supported-format registry, add runtime dependencies, or integrate a real DOCX engine. The mock remains a synthetic UI fixture, not a DOCX conversion implementation.
+- The full mock conversion UI workflow is intentionally deferred to Phase 10.2–10.7; Phase 10.1 establishes only the mock API foundation.
+- The production API contract still requires joint approval after Andra's feasibility and fidelity work. No production integration or Go decision is implied.
+
 ## 2026-12-08 — Phase 10.1: DOCX workflow UI foundation and mock API
 
 - **Status:** Initial mock API, focused tests, and phase documentation added to `phase-10-docx-ui`. Automated tests, production build, and browser checks have not yet been run; Phase 10.1 is not marked complete.
