@@ -1,3 +1,11 @@
+## 2026-12-11 — Phase 10.4 synthetic PDF preview implementation
+
+- **Status:** Preview implementation and focused mock-fixture test updates are committed to `phase-10-docx-ui`; owner-run automated tests, production build, and browser QA remain pending. Phase 10.4 is not yet marked complete.
+- The local mock now returns a structurally valid, one-page synthetic PDF fixture with visible "SYNTHETIC PDF PREVIEW" content and a generated cross-reference table. It still contains no content converted from the selected DOCX.
+- The experimental UI validates the returned Blob's MIME type, non-empty size, and PDF signature before creating an embedded preview. An open-in-new-tab fallback is provided for browsers without an embedded PDF viewer.
+- Preview visibility is tied to successful mock completion. It is cleared on a new simulation, valid file replacement, or document removal. Temporary Object URLs are revoked when cleared or when leaving the page, and recreated when restored from the back-forward cache.
+- No download control, production navigation, supported-format registry change, remote service, or real DOCX engine integration was added. PR #18 remains Draft.
+
 ## 2026-12-11 — Phase 10.3 conversion workflow verified
 
 - **Status:** Phase 10.3 is complete on `phase-10-docx-ui`, based on the project owner's confirmation that all automated tests, production build, and browser checks passed after the Lucide icon warning fix.
