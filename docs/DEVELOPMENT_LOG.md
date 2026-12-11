@@ -1741,3 +1741,14 @@ Add newest entries first.
 - Dependency documentation: Confirmed Phase 8 uses `jspdf@4.2.1` and Phase 9 uses `pdfjs-dist@5.4.624`; corrected outdated statements that PDF.js was not yet installed.
 - Cross-branch review: Inspected documentation snapshots on the available phase and maintenance branches. Older feature branches retain historical statuses and were not modified. The unmerged `phase-10-docx-engine` branch is divergent from `main` (4 commits ahead and 15 behind at the final comparison); no open PR was found during this audit. Its unmerged documentation was not copied into `main`.
 - Verification: GitHub documentation contents and merge status were inspected. No `npm test`, `npm run build`, or browser QA was run because this was a documentation-only update.
+
+
+### 2026-12-11 — Phase 10.2 DOCX selection prototype started
+- Status: Implementation is in progress on `phase-10-docx-ui`; not yet owner-verified in a browser.
+- Added a shared local DOCX file inspector for extension, non-empty size, and ZIP-container signature checks. MIME type is recorded when available but is not trusted as the validation source.
+- Added an isolated browser prototype harness under `tests/docx-to-pdf-prototype.html`; it is not linked from production navigation.
+- Implemented single-file selection, browse and drag/drop input, validation feedback, selected-file metadata, replacement, and removal.
+- Explicitly excludes legacy `.doc`; does not claim full OOXML package validation or perform document conversion.
+- Added focused automated tests for accepted/rejected file signals and refactored the Phase 10.1 mock to share the same validator.
+- PR #18 remains Draft with its review request withdrawn. The single Phase 10 PR will be reviewed after subphases 10.1–10.7 and final browser QA are complete.
+- Verification: automated tests, production build, and real-browser checks are pending owner execution.
