@@ -1756,3 +1756,12 @@ Add newest entries first.
 - Follow-up QA usability adjustment: added a development-only `DOCX to PDF` workspace option to the normal app home page. It loads the existing Phase 10.2 prototype inside the familiar workspace layout; it is guarded by Vite's `import.meta.env.DEV` and is omitted from production builds.
 - Updated `docs/PHASE_10_2_DOCUMENT_SELECTION.md` so browser QA uses the normal `npm run dev` app URL and the development-only workspace option, not the standalone test HTML page.
 - Follow-up correction after owner browser feedback: hardened the development workspace selector so the DOCX panel is inserted immediately after the workspace picker, receives its own `data-workspace-mode` key, and explicitly synchronizes visibility when switching between workspaces. Added visible fallback feedback if the prototype module fails to load.
+
+
+### 2026-12-11 — Phase 10.2 verification and Phase 10.3 workflow UI
+- Phase 10.2: owner confirmed browser QA passed, including invalid replacement preserving the previously selected valid DOCX. Owner also confirmed automated tests and production build passed after the selection-preservation fix.
+- Phase 10.3: added a Convert to PDF action to the development-only DOCX prototype workspace, wired to the existing local mock API.
+- Added visible stage messaging for all six agreed mock stages, an indeterminate progress indicator (no fabricated percentage), duplicate-run prevention, and a clearly labeled synthetic-result state.
+- The mock emits paced stage events so the progress UI can be observed during browser QA. It still returns a synthetic PDF fixture and does not convert DOCX content.
+- No Cancel control, remote service, production navigation, supported-format registry change, or production engine integration was introduced.
+- Verification for Phase 10.3: automated tests, build, and owner-run browser QA are pending.
