@@ -1755,3 +1755,4 @@ Add newest entries first.
 
 - Follow-up QA usability adjustment: added a development-only `DOCX to PDF` workspace option to the normal app home page. It loads the existing Phase 10.2 prototype inside the familiar workspace layout; it is guarded by Vite's `import.meta.env.DEV` and is omitted from production builds.
 - Updated `docs/PHASE_10_2_DOCUMENT_SELECTION.md` so browser QA uses the normal `npm run dev` app URL and the development-only workspace option, not the standalone test HTML page.
+- Follow-up correction after owner browser feedback: hardened the development workspace selector so the DOCX panel is inserted immediately after the workspace picker, receives its own `data-workspace-mode` key, and explicitly synchronizes visibility when switching between workspaces. Added visible fallback feedback if the prototype module fails to load.
