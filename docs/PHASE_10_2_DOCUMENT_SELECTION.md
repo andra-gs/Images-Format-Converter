@@ -16,7 +16,7 @@ Provide a small browser-only workflow for selecting one modern DOCX document and
 - Remove the selected document or replace it with another selection.
 - Show local validation progress and readable validation feedback.
 - Prevent a stale asynchronous validation result from replacing a newer selection.
-- Keep the prototype in `tests/docx-to-pdf-prototype.html`; it is not exposed through production navigation.
+- Keep the prototype out of production navigation. During local Vite development, access it through a development-only `DOCX to PDF` workspace option on the normal application home page. The option is omitted from production builds.
 
 ## Validation contract
 
