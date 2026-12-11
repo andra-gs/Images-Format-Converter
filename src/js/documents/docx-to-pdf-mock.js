@@ -117,15 +117,15 @@ export async function convertDocxToPdf(file, options = {}) {
 
   stage = "checking-runtime";
   emitProgress(options.onProgress, stage, "Checking browser runtime support.");
-  await Promise.resolve();
+  await new Promise((resolve) => setTimeout(resolve, 140));
 
   stage = "loading-engine";
   emitProgress(options.onProgress, stage, "Preparing the UI prototype mock.");
-  await Promise.resolve();
+  await new Promise((resolve) => setTimeout(resolve, 140));
 
   stage = "converting";
   emitProgress(options.onProgress, stage, "Simulating DOCX-to-PDF conversion.");
-  await Promise.resolve();
+  await new Promise((resolve) => setTimeout(resolve, 140));
 
   stage = "validating-output";
   emitProgress(options.onProgress, stage, "Checking the simulated PDF output.");
