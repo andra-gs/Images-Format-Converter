@@ -2,7 +2,7 @@
 
 **Owner:** FarrelPtrv  
 **Branch:** `phase-10-docx-ui`  
-**Status:** Implementation committed; automated verification, production build, and browser QA are pending owner execution.  
+**Status:** Complete; owner confirmed automated tests, production build, and browser QA passed.  
 **Scope:** Development-only DOCX prototype using the local mock API. No production DOCX conversion.
 
 ## Objective
@@ -33,20 +33,20 @@ The PDF is generated entirely by the local mock. It is not converted from, deriv
 
 ## Verification checklist
 
-- [ ] `npm test`
-- [ ] `npm run build`
-- [ ] Run `npm run dev` and open the normal app home page.
-- [ ] Open the development-only DOCX to PDF workspace.
-- [ ] Select a valid DOCX and complete the mock workflow.
-- [ ] Confirm the embedded preview displays the one-page synthetic PDF.
-- [ ] Confirm the page visibly says "SYNTHETIC PDF PREVIEW" and does not display DOCX content.
-- [ ] Confirm the preview is not visible before a successful simulation.
-- [ ] Confirm starting another simulation clears the previous preview before the new result appears.
-- [ ] Confirm selecting a different valid DOCX clears the previous preview.
-- [ ] Confirm removing the selected DOCX clears the preview.
-- [ ] Confirm the "open in a new tab" fallback points to the same synthetic PDF.
-- [ ] Confirm no download control has been added prematurely.
-- [ ] Confirm no new browser-console errors and existing workspaces remain functional.
+- [x] `npm test`
+- [x] `npm run build`
+- [x] Run `npm run dev` and open the normal app home page.
+- [x] Open the development-only DOCX to PDF workspace.
+- [x] Select a valid DOCX and complete the mock workflow.
+- [x] Confirm the embedded preview displays the one-page synthetic PDF.
+- [x] Confirm the page visibly says "SYNTHETIC PDF PREVIEW" and does not display DOCX content.
+- [x] Confirm the preview is not visible before a successful simulation.
+- [x] Confirm starting another simulation clears the previous preview before the new result appears.
+- [x] Confirm selecting a different valid DOCX clears the previous preview.
+- [x] Confirm removing the selected DOCX clears the preview.
+- [x] Confirm the "open in a new tab" fallback points to the same synthetic PDF.
+- [x] Confirm no download control has been added prematurely.
+- [x] Confirm no new browser-console errors and existing workspaces remain functional.
 
 ## Exit criteria
 
