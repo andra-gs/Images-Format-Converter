@@ -7,6 +7,8 @@
  * real document conversion.
  */
 
+import { inspectDocxFile } from "./docx-file-validator.js";
+
 export const DOCX_CONVERSION_STAGES = Object.freeze([
   "validating-input",
   "checking-runtime",
@@ -59,35 +61,9 @@ const safePdfFileName = (sourceName) => {
 };
 
 const validateInput = async (file) => {
-  if (!(file instanceof Blob) || typeof file.name !== "string") {
-    throw new DocxConversionError(
-      "INVALID_FILE",
-      "validating-input",
-      "Choose a DOCX file to continue."
-    );
-  }
-
-  if (!file.name.toLowerCase().endsWith(".docx") || file.size === 0) {
-    throw new DocxConversionError(
-      "INVALID_FILE",
-      "validating-input",
-      "The selected file must be a non-empty DOCX document."
-    );
-  }
-
-  const header = new Uint8Array(await file.slice(0, 4).arrayBuffer());
-  const isZipContainer = header.length === 4
-    && header[0] === 0x50
-    && header[1] === 0x4b
-    && header[2] === 0x03
-    && header[3] === 0x04;
-
-  if (!isZipContainer) {
-    throw new DocxConversionError(
-      "INVALID_FILE",
-      "validating-input",
-      "The selected file does not have a valid DOCX ZIP-container signature."
-    );
+  const result = await inspectDocxFile(file);
+  if (!result.valid) {
+    throw new DocxConversionError("INVALID_FILE", "validating-input", result.message);
   }
 };
 
