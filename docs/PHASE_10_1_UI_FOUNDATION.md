@@ -2,7 +2,7 @@
 
 **Owner:** FarrelPtrv  
 **Branch:** `phase-10-docx-ui`  
-**Status:** Foundation implementation committed to this branch; local automated tests and production build have not yet been run.  
+**Status:** Implementation and owner-reported local verification complete on `phase-10-docx-ui`; PR #18 is held as Draft until the complete 10.1–10.7 prototype workstream is ready.  
 **Scope:** Experimental UI prototype only. No production navigation, supported-format registry, DOCX engine, or real document conversion.
 
 ## Objective
@@ -32,8 +32,8 @@ The mock does not inspect DOCX XML, render document content, or produce a faithf
 
 **Owner-reported browser smoke checks:** existing Image Converter, Images to PDF, and PDF to Image workflows remain functional; no DOCX entry is exposed in production navigation; no new browser-console issue was observed.
 
-**Review status:** implementation, automated tests, build, and Phase 10.1 smoke checks are complete. PR #18 is awaiting Andra's review; it has not been merged. Full mock-workflow browser QA is part of Phase 10.2–10.7, not the Phase 10.1 foundation gate.
+**Review status:** implementation, automated tests, build, and Phase 10.1 smoke checks are complete. PR #18 remains Draft and no review has been requested; the single Phase 10 PR will be reviewed after 10.1–10.7 and final browser QA are complete. Full mock-workflow browser QA is part of Phase 10.2–10.7.
 
 ## Exit criteria
 
-Phase 10.1 implementation and local verification are complete: automated tests and production build pass, and the owner-reported smoke checks confirm existing production workflows remain unaffected. The branch review and merge are still pending; do not describe the work as integrated into `main` until PR #18 is reviewed and merged. Full mock-workflow browser checks belong to later UI phases.
+Phase 10.1 implementation and local verification are complete: automated tests and production build pass, and the owner-reported smoke checks confirm existing production workflows remain unaffected. The branch review and merge are intentionally deferred until the complete Phase 10.1–10.7 prototype is ready; do not describe this work as integrated into `main`. Full mock-workflow browser checks belong to later UI phases.
