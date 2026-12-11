@@ -1,3 +1,40 @@
+## 2026-12-11 — Phase 10.4 synthetic PDF preview implementation
+
+- **Status:** Preview implementation and focused mock-fixture test updates are committed to `phase-10-docx-ui`; owner-run automated tests, production build, and browser QA remain pending. Phase 10.4 is not yet marked complete.
+- The local mock now returns a structurally valid, one-page synthetic PDF fixture with visible "SYNTHETIC PDF PREVIEW" content and a generated cross-reference table. It still contains no content converted from the selected DOCX.
+- The experimental UI validates the returned Blob's MIME type, non-empty size, and PDF signature before creating an embedded preview. An open-in-new-tab fallback is provided for browsers without an embedded PDF viewer.
+- Preview visibility is tied to successful mock completion. It is cleared on a new simulation, valid file replacement, or document removal. Temporary Object URLs are revoked when cleared or when leaving the page, and recreated when restored from the back-forward cache.
+- No download control, production navigation, supported-format registry change, remote service, or real DOCX engine integration was added. PR #18 remains Draft.
+
+## 2026-12-11 — Phase 10.3 conversion workflow verified
+
+- **Status:** Phase 10.3 is complete on `phase-10-docx-ui`, based on the project owner's confirmation that all automated tests, production build, and browser checks passed after the Lucide icon warning fix.
+- Browser follow-up specifically confirmed the conversion workflow and its UI icons render without the reported `play` / `check-circle-2` icon lookup warnings.
+- The workflow remains an experimental development-only prototype using the local mock API. Its generated PDF is synthetic; no real DOCX conversion, production navigation, supported-format registry change, or production engine integration is included.
+- The progress display remains indeterminate, duplicate runs and file mutations are blocked during conversion, and no Cancel control is provided.
+- PR #18 remains the single Draft UI PR for Phase 10.1–10.7. Review and merge remain deferred until Phase 10.7 and the complete UI QA gate are finished.
+
+## 2026-12-11 — Phase 10.1 local verification complete
+
+- **Status:** Phase 10.1 implementation and local verification are complete on `phase-10-docx-ui`; PR #18 is ready for Andra's review. The changes are not merged into `main`.
+- **Automated tests:** the project owner ran `npm test`; all 235 tests passed (0 failed).
+- **Production build:** the project owner ran `npm run build`; Vite completed successfully. The build still reports the existing large-chunk advisory, including HEIC assets of approximately 3.23 MB; this is a warning, not a build failure.
+- **Browser smoke checks:** the project owner confirmed the existing Image Converter, Images to PDF, and PDF to Image workflows continue to behave as expected, no DOCX entry has appeared in production navigation, and no new browser-console issue was observed.
+- **Isolation boundary:** the Phase 10.1 change set is limited to the isolated DOCX mock, its focused tests, and Phase 10 documentation. It does not add production navigation, change the supported-format registry, add runtime dependencies, or integrate a real DOCX engine. The mock remains a synthetic UI fixture, not a DOCX conversion implementation.
+- The full mock conversion UI workflow is intentionally deferred to Phase 10.2–10.7; Phase 10.1 establishes only the mock API foundation.
+- The production API contract still requires joint approval after Andra's feasibility and fidelity work. No production integration or Go decision is implied.
+
+## 2026-12-08 — Phase 10.1: DOCX workflow UI foundation and mock API
+
+- **Status:** Initial mock API, focused tests, and phase documentation added to `phase-10-docx-ui`. Automated tests, production build, and browser checks have not yet been run; Phase 10.1 is not marked complete.
+- Added `src/js/documents/docx-to-pdf-mock.js` as an isolated UI-only implementation of the proposed `convertDocxToPdf(file, options)` contract.
+- The mock emits the six agreed indeterminate progress stages, isolates progress-callback exceptions, returns a synthetic `application/pdf` Blob and the proposed metadata shape, and exposes `DocxConversionError` with code and stage.
+- Basic mock input checks cover a local File-like Blob, `.docx` extension, non-empty content, and ZIP-container signature. This is not full OOXML package validation.
+- The generated PDF is synthetic and does not contain converted DOCX content. The mock identifies itself as a UI mock, not LibreOffice WASM.
+- Added `tests/docx-to-pdf-mock.test.js` and `docs/PHASE_10_1_UI_FOUNDATION.md`.
+- No production navigation, supported-format registry, package dependencies, or real engine integration were changed.
+- Verification remains pending because no local repository checkout is available in this environment. The phase checklist records the required local test/build and isolation checks.
+
 ## 2026-11-30 — Phase 9 integrated and manual browser QA completed
 
 - **Status:** Phase 9 PDF-to-Image implementation is merged into `main` through PR #16 (merge commit `1843e9b`). The project owner subsequently reported all 12 manual browser QA categories passed.
@@ -1720,3 +1757,55 @@ Add newest entries first.
 - Dependency documentation: Confirmed Phase 8 uses `jspdf@4.2.1` and Phase 9 uses `pdfjs-dist@5.4.624`; corrected outdated statements that PDF.js was not yet installed.
 - Cross-branch review: Inspected documentation snapshots on the available phase and maintenance branches. Older feature branches retain historical statuses and were not modified. The unmerged `phase-10-docx-engine` branch is divergent from `main` (4 commits ahead and 15 behind at the final comparison); no open PR was found during this audit. Its unmerged documentation was not copied into `main`.
 - Verification: GitHub documentation contents and merge status were inspected. No `npm test`, `npm run build`, or browser QA was run because this was a documentation-only update.
+
+
+### 2026-12-11 — Phase 10.2 DOCX selection prototype started
+- Status: Implementation is in progress on `phase-10-docx-ui`; not yet owner-verified in a browser.
+- Added a shared local DOCX file inspector for extension, non-empty size, and ZIP-container signature checks. MIME type is recorded when available but is not trusted as the validation source.
+- Added an isolated browser prototype harness under `tests/docx-to-pdf-prototype.html`; it is not linked from production navigation.
+- Implemented single-file selection, browse and drag/drop input, validation feedback, selected-file metadata, replacement, and removal.
+- Explicitly excludes legacy `.doc`; does not claim full OOXML package validation or perform document conversion.
+- Added focused automated tests for accepted/rejected file signals and refactored the Phase 10.1 mock to share the same validator.
+- PR #18 remains Draft with its review request withdrawn. The single Phase 10 PR will be reviewed after subphases 10.1–10.7 and final browser QA are complete.
+- Verification: automated tests, production build, and real-browser checks are pending owner execution.
+
+- Follow-up QA usability adjustment: added a development-only `DOCX to PDF` workspace option to the normal app home page. It loads the existing Phase 10.2 prototype inside the familiar workspace layout; it is guarded by Vite's `import.meta.env.DEV` and is omitted from production builds.
+- Updated `docs/PHASE_10_2_DOCUMENT_SELECTION.md` so browser QA uses the normal `npm run dev` app URL and the development-only workspace option, not the standalone test HTML page.
+- Follow-up correction after owner browser feedback: hardened the development workspace selector so the DOCX panel is inserted immediately after the workspace picker, receives its own `data-workspace-mode` key, and explicitly synchronizes visibility when switching between workspaces. Added visible fallback feedback if the prototype module fails to load.
+
+
+### 2026-12-11 — Phase 10.2 verification and Phase 10.3 workflow UI
+- Phase 10.2: owner confirmed browser QA passed, including invalid replacement preserving the previously selected valid DOCX. Owner also confirmed automated tests and production build passed after the selection-preservation fix.
+- Phase 10.3: added a Convert to PDF action to the development-only DOCX prototype workspace, wired to the existing local mock API.
+- Added visible stage messaging for all six agreed mock stages, an indeterminate progress indicator (no fabricated percentage), duplicate-run prevention, and a clearly labeled synthetic-result state.
+- The mock emits paced stage events so the progress UI can be observed during browser QA. It still returns a synthetic PDF fixture and does not convert DOCX content.
+- No Cancel control, remote service, production navigation, supported-format registry change, or production engine integration was introduced.
+- Verification for Phase 10.3: automated tests, build, and owner-run browser QA are pending.
+
+
+### 2026-12-11 — Phase 10.3 Lucide console warning fix
+- Replaced the unavailable legacy `play` and `check-circle-2` Lucide identifiers in the DOCX prototype with a small inline play SVG and the current `circle-check` icon export.
+- This removes the runtime icon lookup warnings without changing conversion workflow behavior or adding dependencies.
+- Automated verification and browser console re-check remain pending owner execution.
+
+
+### 2026-12-11 — Phase 10.4 synthetic PDF preview verified
+- Status: Complete on `phase-10-docx-ui`; PR #18 remains Draft and unmerged.
+- The project owner confirmed that all Phase 10.4 checks passed:
+  - Automated test suite.
+  - Production build.
+  - Browser QA through the normal development app and its development-only DOCX workspace.
+- Accepted behavior includes the embedded one-page synthetic PDF preview, explicit synthetic-fixture labeling, open-in-new-tab fallback, preview clearing on workflow/file changes, and Object URL cleanup.
+- The preview contains no selected DOCX content and does not demonstrate DOCX conversion fidelity.
+- No download control, Cancel action, production navigation, supported-format registry change, or real-engine integration was introduced.
+- Phase 10.4 is marked complete in the roadmap and phase checklist. Proceed to Phase 10.5: result management and resource cleanup.
+
+
+### 2026-12-11 — Phase 10.5 result management implementation
+- Status: Implementation committed on `phase-10-docx-ui`; owner verification pending.
+- Added a clearly labeled download link for the synthetic PDF fixture. The link reuses the same Blob Object URL as the embedded preview rather than allocating a second URL.
+- Added a Clear result action that removes the preview and download target while preserving the currently selected DOCX so the user can run the simulation again.
+- Centralized preview, open-in-new-tab, and download URL assignment/removal in the existing Object URL lifecycle helpers. Page-leave cleanup revokes the URL; a back-forward-cache restore recreates it and reconnects both preview and download links.
+- Displayed output size from the actual Blob and guarded the filename/duration metadata used by the UI.
+- The download remains a synthetic mock fixture and is not converted DOCX content. No production engine, production navigation, supported-format registry change, or Cancel action was introduced.
+- Automated tests, production build, and owner browser QA remain pending.

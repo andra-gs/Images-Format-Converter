@@ -535,6 +535,22 @@ Completion criteria:
 
 Objective: investigate and, only if quality is acceptable, add browser-local conversion of modern Microsoft Word DOCX documents to PDF.
 
+### FarrelPtrv — experimental UI prototype workstream
+
+The prototype is isolated from production navigation and must not be presented as a supported production conversion feature. It uses the Phase 10.1 mock API until Andra completes feasibility research and the team approves the final API contract.
+
+| Subphase | Scope | Status |
+|---|---|---|
+| 10.1 | Workflow UI foundation and mock API | [x] Complete — owner-reported tests, build, and smoke checks passed |
+| 10.2 | Document selection and basic local validation | [x] Complete — owner-reported automated tests, build, and browser QA passed |
+| 10.3 | Conversion workflow and indeterminate progress UI | [x] Complete — owner-reported automated tests, build, and browser QA passed; Lucide icon warnings corrected |
+| 10.4 | PDF preview | Implementation committed; owner verification pending |
+| 10.5 | Result management and resource cleanup | Planned |
+| 10.6 | Error handling and UI refinement | Planned |
+| 10.7 | Prototype integration and final UI QA | Planned |
+
+Submit one Pull Request for the complete 10.1–10.7 UI prototype workstream. Do not request review or merge an intermediate subphase. Production engine integration remains blocked on the joint Go decision and approved API contract.
+
 Scope boundary:
 - Target DOCX first. Legacy binary DOC is explicitly out of scope for this phase.
 - This phase begins with a technical spike and representative-document test corpus. It is not permission to promise Word-compatible rendering.
@@ -758,18 +774,33 @@ Phase 8 and Phase 9 are complete and integrated into `main`. The following Phase
 **Gate:** selected pages render in correct order/dimensions, outputs open as valid images, resource limits hold, and image-export regressions are absent.
 
 ### Phase 10: DOCX to PDF research and prototype
-**Andra, research and fidelity gate**
-- Evaluate Mammoth.js, docx-preview, and feasible local/LibreOffice approaches as candidates only.
-- Build a representative DOCX corpus covering fonts, margins, headings, tables, images, headers/footers, page breaks, lists, and embedded objects.
-- Compare output against reference rendering. Document compatibility, bundle size, memory, browser support, performance, and licensing.
-- Produce a Go/No-Go recommendation. Do not claim Word-equivalent output without evidence.
 
-**Farrel, prototype UI and test workflow**
-- Build a clearly marked prototype for DOCX upload, document information, preview, progress, and errors.
-- Organize test fixtures and visual comparison checklist. Record unsupported features.
-- Keep the prototype out of production choices until a Go decision.
+**Andra (andra-gs), engine research and fidelity gate**
+- Evaluate the local DOCX rendering candidate and its browser/runtime requirements.
+- Build a representative DOCX fixture corpus and reference PDFs covering fonts, margins, headings, tables, images, headers/footers, page breaks, lists, and embedded objects.
+- Compare engine output against reference rendering. Record compatibility, bundle size, memory, browser support, performance, local-only behavior, cleanup, and licensing.
+- Make a joint Go/No-Go recommendation with Farrel. Draft and finalize the production API contract only after feasibility evidence is reviewed.
 
-**Gate:** proceed only if local processing and agreed layout fidelity are demonstrated. Otherwise defer DOCX-to-PDF. Legacy .doc is out of scope.
+**Farrel (FarrelPtrv), experimental workflow UI**
+- **10.1 — UI Foundation & Mock API:** **Complete; PR #18 remains Draft with review deferred until 10.1–10.7 are complete.** Established an isolated mock `convertDocxToPdf()` contract, progress stages, result shape, typed errors, and focused tests. Owner-reported verification: `npm test` 235/235 passed, `npm run build` succeeded, and browser smoke checks confirmed existing production workflows remain unaffected. Not merged into `main`.
+- **10.2 — Document Selection & Validation:** **Complete.** Single-file DOCX picker/dropzone, basic validation feedback, replacement, and removal; owner-reported automated tests, build, and browser QA passed.
+- **10.3 — Conversion Workflow & Progress:** **Complete.** Stage messaging, indeterminate progress, duplicate-run prevention, and disabled file mutations during conversion. Owner-reported automated tests, build, and browser QA passed; reported Lucide icon warnings were corrected and rechecked. No Cancel control.
+- **10.4 — PDF Preview:** **Complete; owner confirmed automated tests, production build, and browser QA passed.** The mock PDF is validated and displayed in an embedded viewer, clearly labeled as synthetic, with an open-in-new-tab fallback and preview Object URL cleanup. No download action or production engine integration was added.
+- **10.5 — Result Management & Cleanup:** implementation committed; owner verification pending. Add a download link for the synthetic PDF using the preview Blob URL, a clear-result action that preserves the selected DOCX, and coordinated Object URL cleanup/recreation.
+- **10.6 — Error Handling & UI Refinement:** map proposed error codes to user-facing messages and refine responsive, keyboard, light/dark behavior.
+- **10.7 — Prototype Integration & UI QA:** verify the complete mock workflow and document its limitations.
+
+**Prototype boundary:** 10.1–10.7 are experimental UI work only. Keep the prototype out of production navigation and the supported-format registry. Do not integrate a real engine, claim document fidelity, or begin production UI integration before the joint Go decision and final API approval.
+
+**Integration after Go**
+- **10.8 — Contract approval:** review and approve the final engine/UI API together.
+- **10.9 — Production UI preparation:** align the prototype with the approved contract without exposing the feature prematurely.
+- **10.10 — Engine/UI integration:** Andra's engine PR merges first; Farrel updates the UI branch from latest `main` and replaces the mock.
+- **10.11 — Automated and browser QA:** verify supported browsers, local assets, progress, errors, preview, download, and cleanup.
+- **10.12 — Fidelity verification:** compare output against the agreed DOCX fixture corpus and reference PDFs.
+- **10.13 — Documentation and release gate:** update limitations, supported-format records, and release documentation only if the joint gate passes.
+
+**Gate:** proceed to production only if local processing, resource behavior, runtime distribution/licensing, and agreed layout fidelity are demonstrated. Otherwise defer DOCX-to-PDF. Legacy `.doc` is out of scope.
 
 ### Phase 11: PDF document management
 **Andra, PDF manipulation engine**
@@ -820,7 +851,7 @@ Create branches from latest main when each phase starts. Names are conventions, 
 |---|---|---|
 | 8 | phase-8-pdf-engine | phase-8-pdf-ui |
 | 9 | phase-9-pdf-engine | phase-9-pdf-ui |
-| 10 | phase-10-docx-research | phase-10-docx-prototype |
+| 10 | phase-10-docx-engine | phase-10-docx-ui |
 | 11 | phase-11-pdf-engine | phase-11-pdf-management-ui |
 | 12 | phase-12-document-core | phase-12-unified-ui |
 | 13 | phase-13-release-qa | phase-13-ui-qa-docs |

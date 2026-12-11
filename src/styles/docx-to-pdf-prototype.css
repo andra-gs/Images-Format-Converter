@@ -1,0 +1,99 @@
+/* Experimental Phase 10 prototype. Not imported by production UI. */
+.docx-prototype {
+  display: grid; gap: 18px; max-width: 900px; margin: 32px auto; padding: 26px;
+  color: var(--color-text); background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+.docx-prototype-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.docx-prototype-eyebrow { color: var(--color-accent); font-size: .65rem; font-weight: 800; letter-spacing: .13em; }
+.docx-prototype h1 { margin: 7px 0 5px; font-size: 1.45rem; letter-spacing: -.04em; }
+.docx-prototype p { margin: 0; color: var(--color-muted); font-size: .78rem; line-height: 1.6; }
+.docx-prototype-tag { flex: 0 0 auto; padding: 6px 10px; color: var(--color-accent); background: var(--color-accent-soft); border-radius: 999px; font-size: .66rem; font-weight: 750; }
+.docx-upload { display: grid; min-height: 190px; padding: 24px; place-items: center; align-content: center; gap: 10px; background: var(--color-surface-muted); border: 1.5px dashed var(--color-border); border-radius: 14px; text-align: center; cursor: pointer; transition: border-color .16s ease, background .16s ease; }
+.docx-upload:hover, .docx-upload:focus-visible, .docx-upload.is-dragging { border-color: var(--color-accent); background: var(--color-accent-soft); outline: none; }
+.docx-upload svg { width: 30px; height: 30px; color: var(--color-accent); }
+.docx-upload strong { font-size: .9rem; }
+.docx-upload span { color: var(--color-muted); font-size: .72rem; }
+.docx-browse-button, .docx-remove-button { min-height: 39px; padding: 0 14px; border: 0; border-radius: 9px; font: inherit; font-size: .74rem; font-weight: 750; cursor: pointer; }
+.docx-browse-button { color: white; background: var(--color-accent); }
+.docx-remove-button { color: var(--color-danger); background: transparent; border: 1px solid var(--color-border); }
+.docx-browse-button:focus-visible, .docx-remove-button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.docx-file-card { display: flex; min-width: 0; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--color-border); border-radius: 12px; }
+.docx-file-icon { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; color: var(--color-accent); background: var(--color-accent-soft); border-radius: 11px; }
+.docx-file-copy { display: grid; min-width: 0; flex: 1; gap: 5px; }
+.docx-file-copy strong { overflow: hidden; font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
+.docx-file-copy small { color: var(--color-muted); font-size: .68rem; }
+.docx-validation-state { color: #15803d; font-size: .67rem; font-weight: 750; }
+.docx-feedback { padding: 11px 13px; color: var(--color-muted); background: var(--color-surface-muted); border: 1px solid var(--color-border); border-radius: 10px; font-size: .73rem; line-height: 1.55; }
+.docx-feedback[data-state="error"] { color: var(--color-danger); }
+.docx-feedback[hidden], .docx-file-card[hidden] { display: none; }
+.docx-prototype-note { padding: 12px 14px; background: var(--color-surface-muted); border-radius: 10px; font-size: .7rem !important; }
+.docx-prototype button:disabled { opacity: .55; cursor: wait; }
+@media (max-width: 600px) {
+  .docx-prototype { margin: 18px 12px; padding: 18px; }
+  .docx-prototype-header { flex-direction: column; }
+  .docx-prototype-tag { align-self: flex-start; }
+  .docx-file-card { align-items: flex-start; flex-wrap: wrap; }
+  .docx-remove-button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .docx-upload { transition: none; } }
+
+/* Phase 10.3 — mock conversion workflow and indeterminate progress. */
+.docx-conversion { display: grid; gap: 14px; }
+.docx-convert-button { display: inline-flex; width: fit-content; min-height: 42px; align-items: center; justify-content: center; gap: 9px; padding: 0 17px; color: white; background: var(--color-accent); border: 0; border-radius: 9px; font: inherit; font-size: .76rem; font-weight: 750; cursor: pointer; }
+.docx-convert-button svg { width: 16px; height: 16px; }
+.docx-convert-button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.docx-convert-button:disabled { opacity: .6; cursor: wait; }
+.docx-convert-button.is-loading svg { animation: docx-spin 1s linear infinite; }
+.docx-progress-panel, .docx-result { display: grid; gap: 12px; padding: 16px; background: var(--color-surface-muted); border: 1px solid var(--color-border); border-radius: 12px; }
+.docx-progress-panel[hidden], .docx-result[hidden], .docx-conversion[hidden] { display: none; }
+.docx-progress-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.docx-progress-heading strong { font-size: .8rem; }
+.docx-progress-indeterminate-label { color: var(--color-muted); font-size: .67rem; }
+.docx-progress-track { position: relative; overflow: hidden; height: 7px; background: var(--color-border); border-radius: 999px; }
+.docx-progress-track span { position: absolute; inset: 0 auto 0 0; width: 34%; background: var(--color-accent); border-radius: inherit; animation: docx-progress-indeterminate 1.2s ease-in-out infinite; }
+.docx-progress-panel > p { font-size: .72rem; }
+.docx-stage-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.docx-stage-list li { padding: 8px 9px; color: var(--color-muted); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; font-size: .65rem; }
+.docx-stage-list li[data-state="active"] { color: var(--color-accent); border-color: var(--color-accent); }
+.docx-stage-list li[data-state="complete"] { color: #15803d; border-color: #15803d66; }
+.docx-result > strong { display: flex; align-items: center; gap: 8px; font-size: .8rem; }
+.docx-result > strong svg { width: 17px; height: 17px; color: #15803d; }
+.docx-result > span { font-size: .72rem; font-weight: 700; }
+.docx-result > p { font-size: .7rem; }
+@keyframes docx-spin { to { transform: rotate(360deg); } }
+@keyframes docx-progress-indeterminate { 0% { transform: translateX(-110%); } 100% { transform: translateX(300%); } }
+@media (max-width: 600px) { .docx-stage-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .docx-progress-heading { align-items: flex-start; flex-direction: column; } }
+@media (prefers-reduced-motion: reduce) { .docx-convert-button.is-loading svg, .docx-progress-track span { animation: none; } }
+
+
+/* Phase 10.4 — embedded preview of the synthetic PDF fixture. */
+.docx-preview { display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--color-border); }
+.docx-preview[hidden] { display: none; }
+.docx-preview-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.docx-preview-heading > strong { font-size: .78rem; }
+.docx-preview-tag { padding: 5px 8px; color: var(--color-accent); background: var(--color-accent-soft); border-radius: 999px; font-size: .58rem; font-weight: 800; letter-spacing: .06em; }
+.docx-preview iframe { display: block; width: 100%; min-height: 560px; border: 1px solid var(--color-border); border-radius: 9px; background: #fff; }
+.docx-preview-fallback, .docx-preview-disclaimer { font-size: .67rem !important; }
+.docx-preview-fallback a { color: var(--color-accent); font-weight: 750; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 600px) { .docx-preview iframe { min-height: 440px; } }
+
+
+/* Phase 10.5 — synthetic result download and clear actions. */
+.docx-result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.docx-download-button, .docx-clear-result-button {
+  display: inline-flex; min-height: 38px; align-items: center; justify-content: center;
+  padding: 0 13px; border: 1px solid var(--color-border); border-radius: 9px;
+  font: inherit; font-size: .7rem; font-weight: 750; text-decoration: none; cursor: pointer;
+}
+.docx-download-button { color: white; background: var(--color-accent); border-color: var(--color-accent); }
+.docx-clear-result-button { color: var(--color-text); background: var(--color-surface); }
+.docx-download-button:focus-visible, .docx-clear-result-button:focus-visible {
+  outline: 2px solid var(--color-accent); outline-offset: 3px;
+}
+.docx-download-button[hidden] { display: none; }
+@media (max-width: 600px) {
+  .docx-result-actions { align-items: stretch; flex-direction: column; }
+  .docx-download-button, .docx-clear-result-button { width: 100%; }
+}
