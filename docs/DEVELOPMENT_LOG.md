@@ -1787,3 +1787,15 @@ Add newest entries first.
 - Replaced the unavailable legacy `play` and `check-circle-2` Lucide identifiers in the DOCX prototype with a small inline play SVG and the current `circle-check` icon export.
 - This removes the runtime icon lookup warnings without changing conversion workflow behavior or adding dependencies.
 - Automated verification and browser console re-check remain pending owner execution.
+
+
+### 2026-12-11 — Phase 10.4 synthetic PDF preview verified
+- Status: Complete on `phase-10-docx-ui`; PR #18 remains Draft and unmerged.
+- The project owner confirmed that all Phase 10.4 checks passed:
+  - Automated test suite.
+  - Production build.
+  - Browser QA through the normal development app and its development-only DOCX workspace.
+- Accepted behavior includes the embedded one-page synthetic PDF preview, explicit synthetic-fixture labeling, open-in-new-tab fallback, preview clearing on workflow/file changes, and Object URL cleanup.
+- The preview contains no selected DOCX content and does not demonstrate DOCX conversion fidelity.
+- No download control, Cancel action, production navigation, supported-format registry change, or real-engine integration was introduced.
+- Phase 10.4 is marked complete in the roadmap and phase checklist. Proceed to Phase 10.5: result management and resource cleanup.
