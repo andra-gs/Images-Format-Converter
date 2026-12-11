@@ -38,3 +38,31 @@
   .docx-remove-button { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .docx-upload { transition: none; } }
+
+/* Phase 10.3 — mock conversion workflow and indeterminate progress. */
+.docx-conversion { display: grid; gap: 14px; }
+.docx-convert-button { display: inline-flex; width: fit-content; min-height: 42px; align-items: center; justify-content: center; gap: 9px; padding: 0 17px; color: white; background: var(--color-accent); border: 0; border-radius: 9px; font: inherit; font-size: .76rem; font-weight: 750; cursor: pointer; }
+.docx-convert-button svg { width: 16px; height: 16px; }
+.docx-convert-button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.docx-convert-button:disabled { opacity: .6; cursor: wait; }
+.docx-convert-button.is-loading svg { animation: docx-spin 1s linear infinite; }
+.docx-progress-panel, .docx-result { display: grid; gap: 12px; padding: 16px; background: var(--color-surface-muted); border: 1px solid var(--color-border); border-radius: 12px; }
+.docx-progress-panel[hidden], .docx-result[hidden], .docx-conversion[hidden] { display: none; }
+.docx-progress-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.docx-progress-heading strong { font-size: .8rem; }
+.docx-progress-indeterminate-label { color: var(--color-muted); font-size: .67rem; }
+.docx-progress-track { position: relative; overflow: hidden; height: 7px; background: var(--color-border); border-radius: 999px; }
+.docx-progress-track span { position: absolute; inset: 0 auto 0 0; width: 34%; background: var(--color-accent); border-radius: inherit; animation: docx-progress-indeterminate 1.2s ease-in-out infinite; }
+.docx-progress-panel > p { font-size: .72rem; }
+.docx-stage-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.docx-stage-list li { padding: 8px 9px; color: var(--color-muted); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; font-size: .65rem; }
+.docx-stage-list li[data-state="active"] { color: var(--color-accent); border-color: var(--color-accent); }
+.docx-stage-list li[data-state="complete"] { color: #15803d; border-color: #15803d66; }
+.docx-result > strong { display: flex; align-items: center; gap: 8px; font-size: .8rem; }
+.docx-result > strong svg { width: 17px; height: 17px; color: #15803d; }
+.docx-result > span { font-size: .72rem; font-weight: 700; }
+.docx-result > p { font-size: .7rem; }
+@keyframes docx-spin { to { transform: rotate(360deg); } }
+@keyframes docx-progress-indeterminate { 0% { transform: translateX(-110%); } 100% { transform: translateX(300%); } }
+@media (max-width: 600px) { .docx-stage-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .docx-progress-heading { align-items: flex-start; flex-direction: column; } }
+@media (prefers-reduced-motion: reduce) { .docx-convert-button.is-loading svg, .docx-progress-track span { animation: none; } }
