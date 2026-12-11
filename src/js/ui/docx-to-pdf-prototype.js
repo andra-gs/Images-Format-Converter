@@ -6,7 +6,7 @@ import { inspectDocxFile } from "../documents/docx-file-validator.js";
 const root = document.querySelector("#docx-prototype-root");
 if (!root) throw new Error("DOCX prototype root was not found.");
 
-root.innerHTML = \`
+root.innerHTML = `
   <section class="docx-prototype" aria-labelledby="docx-prototype-title">
     <header class="docx-prototype-header">
       <div>
@@ -37,7 +37,7 @@ root.innerHTML = \`
       <strong>Prototype boundary:</strong> this step checks the file extension, non-empty size, and ZIP-container signature only. It does not inspect the full OOXML package or convert the document. Legacy <code>.doc</code> files are not supported. No document content is uploaded.
     </p>
   </section>
-\`;
+`;
 
 const icons = { FileText, CloudUpload, ShieldCheck };
 const renderIcons = () => createIcons({ icons, attrs: { "aria-hidden": "true" }, root });
