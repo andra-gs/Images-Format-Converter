@@ -1752,3 +1752,6 @@ Add newest entries first.
 - Added focused automated tests for accepted/rejected file signals and refactored the Phase 10.1 mock to share the same validator.
 - PR #18 remains Draft with its review request withdrawn. The single Phase 10 PR will be reviewed after subphases 10.1–10.7 and final browser QA are complete.
 - Verification: automated tests, production build, and real-browser checks are pending owner execution.
+
+- Follow-up QA usability adjustment: added a development-only `DOCX to PDF` workspace option to the normal app home page. It loads the existing Phase 10.2 prototype inside the familiar workspace layout; it is guarded by Vite's `import.meta.env.DEV` and is omitted from production builds.
+- Updated `docs/PHASE_10_2_DOCUMENT_SELECTION.md` so browser QA uses the normal `npm run dev` app URL and the development-only workspace option, not the standalone test HTML page.
