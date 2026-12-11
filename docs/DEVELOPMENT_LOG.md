@@ -1799,3 +1799,13 @@ Add newest entries first.
 - The preview contains no selected DOCX content and does not demonstrate DOCX conversion fidelity.
 - No download control, Cancel action, production navigation, supported-format registry change, or real-engine integration was introduced.
 - Phase 10.4 is marked complete in the roadmap and phase checklist. Proceed to Phase 10.5: result management and resource cleanup.
+
+
+### 2026-12-11 — Phase 10.5 result management implementation
+- Status: Implementation committed on `phase-10-docx-ui`; owner verification pending.
+- Added a clearly labeled download link for the synthetic PDF fixture. The link reuses the same Blob Object URL as the embedded preview rather than allocating a second URL.
+- Added a Clear result action that removes the preview and download target while preserving the currently selected DOCX so the user can run the simulation again.
+- Centralized preview, open-in-new-tab, and download URL assignment/removal in the existing Object URL lifecycle helpers. Page-leave cleanup revokes the URL; a back-forward-cache restore recreates it and reconnects both preview and download links.
+- Displayed output size from the actual Blob and guarded the filename/duration metadata used by the UI.
+- The download remains a synthetic mock fixture and is not converted DOCX content. No production engine, production navigation, supported-format registry change, or Cancel action was introduced.
+- Automated tests, production build, and owner browser QA remain pending.
