@@ -18,7 +18,7 @@ root.innerHTML = `
       <span class="docx-prototype-tag">UI prototype only</span>
     </header>
     <input id="docx-file-input" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
-    <div class="docx-upload" id="docx-dropzone" role="group" aria-label="DOCX document drop area">
+    <div class="docx-upload" id="docx-dropzone" role="group" aria-label="DOCX document drop area" tabindex="0">
       <i data-lucide="cloud-upload" aria-hidden="true"></i>
       <strong>Drop a DOCX document here</strong>
       <span>or browse your device · One document at a time</span>
@@ -111,6 +111,25 @@ let selectedFile = null;
 let validationToken = 0;
 let validating = false;
 let converting = false;
+
+const USER_ERROR_MESSAGES = Object.freeze({
+  INVALID_FILE: "The selected file is not a valid DOCX document. Check the file and try again.",
+  UNSUPPORTED_BROWSER: "This browser does not support the required conversion runtime.",
+  RUNTIME_ASSET_MISSING: "A required local conversion component is missing.",
+  RUNTIME_INIT_FAILED: "The conversion runtime could not be initialized.",
+  CONVERSION_FAILED: "The document could not be converted. Try another DOCX file.",
+  OUTPUT_MISSING: "The conversion did not produce a PDF file.",
+  INVALID_PDF_OUTPUT: "The generated file did not pass PDF validation.",
+  TIMEOUT: "The conversion took too long and was stopped by the runtime.",
+  RESOURCE_EXHAUSTED: "The browser ran out of resources while processing this document.",
+  ENGINE_BUSY: "Another document conversion is already running.",
+  INTERNAL_ERROR: "An unexpected error interrupted the operation. Please try again."
+});
+
+const formatStage = (stage) => String(stage || "unknown")
+  .split("-")
+  .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+  .join(" ");
 
 const formatBytes = (bytes) => {
   if (bytes < 1024) return bytes + " B";
@@ -278,10 +297,29 @@ const runConversion = async () => {
     showFeedback("The mock workflow completed. No DOCX content was converted.", "success");
     renderIcons();
   } catch (error) {
-    const code = error?.code || "INTERNAL_ERROR";
-    const stage = error?.stage || "unknown";
-    showFeedback("The conversion simulation could not finish (" + code + ", " + stage + "). " + (error?.message || "Please try again."), "error");
+    const knownCodes = new Set([
+      "INVALID_FILE", "UNSUPPORTED_BROWSER", "RUNTIME_ASSET_MISSING",
+      "RUNTIME_INIT_FAILED", "CONVERSION_FAILED", "OUTPUT_MISSING",
+      "INVALID_PDF_OUTPUT", "TIMEOUT", "RESOURCE_EXHAUSTED",
+      "ENGINE_BUSY", "INTERNAL_ERROR"
+    ]);
+    const code = knownCodes.has(error?.code) ? error.code : "INTERNAL_ERROR";
+    const stage = DOCX_CONVERSION_STAGES.includes(error?.stage) && error.stage !== "completed"
+      ? error.stage
+      : "unknown";
+    const failedIndex = DOCX_CONVERSION_STAGES.indexOf(stage);
+    root.querySelectorAll(".docx-stage-list li").forEach((item, index) => {
+      item.dataset.state = index < failedIndex
+        ? "complete"
+        : index === failedIndex
+          ? "failed"
+          : "pending";
+    });
     progressTitle.textContent = "Simulation failed";
+    progressMessage.textContent = stage === "unknown"
+      ? "The operation stopped before its stage could be identified."
+      : "Stopped during " + formatStage(stage) + ".";
+    showFeedback(USER_ERROR_MESSAGES[code] + " (Code: " + code + ")", "error");
   } finally {
     converting = false;
     convertButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5-12-7.5Z"></path></svg> Try again';
@@ -294,6 +332,13 @@ const runConversion = async () => {
 browse.addEventListener("click", () => input.click());
 dropzone.addEventListener("click", (event) => {
   if (!event.target.closest("button")) input.click();
+});
+dropzone.addEventListener("keydown", (event) => {
+  if (event.target !== dropzone) return;
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    input.click();
+  }
 });
 
 input.addEventListener("change", () => {
