@@ -1809,3 +1809,24 @@ Add newest entries first.
 - Displayed output size from the actual Blob and guarded the filename/duration metadata used by the UI.
 - The download remains a synthetic mock fixture and is not converted DOCX content. No production engine, production navigation, supported-format registry change, or Cancel action was introduced.
 - Automated tests, production build, and owner browser QA remain pending.
+
+
+## 2026-12-28 — Phase 10 UI workstream handover and Phase 10.6 implementation
+
+- **Ownership:** Andra is taking over the experimental DOCX workflow UI workstream on `phase-10-docx-ui` while Farrel is unavailable. The revised API proposal is maintained as the working contract; a separate Farrel review is not blocking prototype work. This does not approve a production engine or final production API.
+- **Existing branch work:** inspected Farrel's latest UI branch commit `c820e56` (2026-12-11), including Phase 10.1–10.5 mock workflow, selection, progress, preview, and result-management implementation. Preserved the existing work and continued from that branch rather than recreating it.
+- **Phase 10.6 changes:**
+  - Added a centralized user-facing message map for all 11 proposed error codes, with a generic fallback for unknown codes.
+  - Removed direct display of arbitrary exception messages in the UI. The UI now displays mapped messages and a validated error code only.
+  - Added an explicit failed state for the active progress stage. Error stage values cannot be shown as `completed`.
+  - Added keyboard focus and Enter/Space activation to the DOCX drop area.
+  - Isolated asynchronous `onProgress` callback rejections in the mock API, in addition to synchronous callback exceptions.
+  - Sanitized source filename metadata and retained a safe PDF output basename.
+  - Strengthened local DOCX selection checks to require a browser `File`, a `.docx` extension, non-empty content, and the expected `[Content_Types].xml` and `word/document.xml` ZIP package entries. This is a structural sanity check, not a complete security or OOXML-validity guarantee.
+  - Added automated tests for error-message mapping, unknown-code fallback, DOCX package structure, and async callback isolation.
+- **CI:** added `.github/workflows/phase-10-docx-ui.yml` to run `npm ci`, `npm test`, and `npm run build` on pushes to this branch and pull requests to `main`.
+- **Documentation:** added `docs/PHASE_10_6_ERROR_HANDLING.md`, updated the Phase 10.2 validation description, recorded the UI workstream handover in the roadmap, and transferred Phase 10.5 verification ownership.
+- **Commits:** implementation and documentation were committed incrementally, including `9ab2d5f`, `ca36290`, `244d7b4`, `1a39179`, `f922d29`, `de92cdf`, `e5bef24`, and `a41cb5b`.
+- **Verification:** no local checkout is available in this environment, so `npm test`, `npm run build`, and browser QA have not been run here. The new GitHub Actions workflow was added, but no workflow run was returned at the time of this entry. Do not mark Phase 10.5 or 10.6 complete until the test/build and browser checks pass.
+- **Scope boundary:** the UI still uses a synthetic PDF mock. No real DOCX content is converted; no LibreOffice WASM integration, production navigation, supported-format registry change, or Cancel control was added.
+- **Next:** verify the GitHub Actions run, fix any test/build failures, then complete the Phase 10.5 and 10.6 browser checks before starting the final Phase 10.7 UI QA pass.
