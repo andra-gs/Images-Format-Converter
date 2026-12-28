@@ -2,7 +2,7 @@
 
 **Owner:** Andra (andra-gs), following workstream handover.  
 **Branch:** `phase-10-docx-ui`  
-**Status:** Implementation committed; automated verification, production build, and browser QA are pending owner execution.  
+**Status:** Implementation committed; automated tests and production build passed in Phase 10 UI GitHub Actions run #1. Browser QA remains pending.  
 **Scope:** Development-only DOCX prototype using the local mock API. The downloadable PDF is synthetic, not converted DOCX content.
 
 ## Objective
@@ -32,10 +32,12 @@ The downloaded file is the same synthetic PDF fixture shown in the preview. It c
 - `docs/DEVELOPMENT_ROADMAP.md`
 - `docs/DEVELOPMENT_LOG.md`
 
+CI evidence: run #1 on commit `a41cb5b5498acaa7c133a3b594686a22d4dbf226`, 2026-12-28. The run validates the Phase 10.5 result-management code together with the Phase 10.6 changes. Browser checks for preview/download consistency, clearing, replacement, and cleanup remain pending.
+
 ## Verification checklist
 
-- [ ] `npm test`
-- [ ] `npm run build`
+- [x] `npm test` — GitHub Actions run #1 passed, 246/246 tests.
+- [x] `npm run build` — GitHub Actions run #1 succeeded.
 - [ ] Run `npm run dev` and open the normal app home page.
 - [ ] Open the development-only DOCX to PDF workspace.
 - [ ] Confirm no download link or result-clear action is visible before a successful simulation.
