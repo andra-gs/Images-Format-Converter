@@ -1,9 +1,12 @@
+import JSZip from "jszip";
+
 /**
- * Shared local-only DOCX selection validation.
- * A ZIP signature does not prove that a package is valid OOXML.
+ * Local-only DOCX package sanity check.
+ * Required package entries are checked without extracting document text.
+ * This does not prove that the document is safe, complete, or fully supported.
  */
 export async function inspectDocxFile(file) {
-  if (!(file instanceof Blob) || typeof file.name !== "string") {
+  if (typeof File === "undefined" || !(file instanceof File)) {
     return { valid: false, code: "INVALID_FILE", message: "Choose a DOCX file to continue." };
   }
   if (!file.name.toLowerCase().endsWith(".docx")) {
@@ -13,18 +16,24 @@ export async function inspectDocxFile(file) {
     return { valid: false, code: "INVALID_FILE", message: "The selected DOCX file is empty." };
   }
 
-  let header;
   try {
-    header = new Uint8Array(await file.slice(0, 4).arrayBuffer());
-  } catch {
-    return { valid: false, code: "INVALID_FILE", message: "The selected file could not be read locally." };
-  }
+    const zip = await JSZip.loadAsync(file, { checkCRC32: false });
+    const hasContentTypes = Boolean(zip.file("[Content_Types].xml"));
+    const hasDocumentXml = Boolean(zip.file("word/document.xml"));
 
-  const isZipContainer = header.length === 4
-    && header[0] === 0x50 && header[1] === 0x4b
-    && header[2] === 0x03 && header[3] === 0x04;
-  if (!isZipContainer) {
-    return { valid: false, code: "INVALID_FILE", message: "The file does not have the expected DOCX ZIP-container signature." };
+    if (!hasContentTypes || !hasDocumentXml) {
+      return {
+        valid: false,
+        code: "INVALID_FILE",
+        message: "The ZIP archive is missing required DOCX package components."
+      };
+    }
+  } catch {
+    return {
+      valid: false,
+      code: "INVALID_FILE",
+      message: "The selected file is not a readable DOCX ZIP package."
+    };
   }
 
   return {
