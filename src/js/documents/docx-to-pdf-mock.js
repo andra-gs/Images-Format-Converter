@@ -56,8 +56,8 @@ const emitProgress = (callback, stage, message) => {
 
 const safeSourceBaseName = (sourceName) => {
   const basename = String(sourceName || "")
-    .split(/[\\\\/]/)
-    .pop()
+    .split(String.fromCharCode(92)).pop()
+    .split("/").pop()
     .replace(/[<>:"|?*\\u0000-\\u001f\\u007f]/g, "_")
     .trim();
 
