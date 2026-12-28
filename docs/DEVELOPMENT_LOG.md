@@ -1848,3 +1848,10 @@ Add newest entries first.
 - Added `docs/PHASE_10_7_UI_QA.md` covering document selection, mock progress, synthetic preview/download, result cleanup, error messaging, keyboard accessibility, responsive layouts, light/dark themes, production isolation, and regression checks for existing workspaces.
 - The checklist distinguishes errors that can be triggered by the mock from error-code messages covered by unit tests. No undocumented test-only API options were added.
 - Real-browser QA has not been run. Phase 10.7 remains pending until the checklist is executed and its QA record is filled with actual browser/device observations.
+
+
+## 2026-12-28 — Phase 10 UI PR status correction
+
+- GitHub reports PR #18 is closed and was not merged (`closed_at: 2026-12-28`, `merged: false`).
+- Updated current Phase 10 UI subphase documentation and roadmap references so they no longer describe PR #18 as an open Draft.
+- The existing `phase-10-docx-ui` branch remains the active working branch. A new PR should be opened after Phase 10.7 browser QA and the complete prototype gate; no changes from this branch are represented as merged into `main`.
