@@ -2,7 +2,7 @@
 
 **Owner:** FarrelPtrv  
 **Branch:** `phase-10-docx-ui`  
-**Status:** Implementation and owner-reported local verification complete on `phase-10-docx-ui`; PR #18 is held as Draft until the complete 10.1–10.7 prototype workstream is ready.  
+**Status:** Implementation and owner-reported local verification complete on `phase-10-docx-ui`; PR #18 was closed unmerged on 2026-12-28; a new PR will be created after Phase 10.7 and final QA until the complete 10.1–10.7 prototype workstream is ready.  
 **Scope:** Experimental UI prototype only. No production navigation, supported-format registry, DOCX engine, or real document conversion.
 
 ## Objective
@@ -32,7 +32,7 @@ The mock does not inspect DOCX XML, render document content, or produce a faithf
 
 **Owner-reported browser smoke checks:** existing Image Converter, Images to PDF, and PDF to Image workflows remain functional; no DOCX entry is exposed in production navigation; no new browser-console issue was observed.
 
-**Review status:** implementation, automated tests, build, and Phase 10.1 smoke checks are complete. PR #18 remains Draft and no review has been requested; the single Phase 10 PR will be reviewed after 10.1–10.7 and final browser QA are complete. Full mock-workflow browser QA is part of Phase 10.2–10.7.
+**Review status:** implementation, automated tests, build, and Phase 10.1 smoke checks are complete. PR #18 was closed unmerged on 2026-12-28; a new PR will be created after Phase 10.7 and final QA and no review has been requested; the single Phase 10 PR will be reviewed after 10.1–10.7 and final browser QA are complete. Full mock-workflow browser QA is part of Phase 10.2–10.7.
 
 ## Exit criteria
 
