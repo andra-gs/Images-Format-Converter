@@ -1841,3 +1841,10 @@ Add newest entries first.
 - This CI run includes the Phase 10.5 result-management implementation and Phase 10.6 source/test changes. Later commits in this workstream updated documentation only.
 - Phase 10.5 and 10.6 browser QA remains pending. Do not mark either subphase fully complete until the preview/download, cleanup, error-state, keyboard, and existing-workspace regression checks pass in a real browser.
 - Workflow run: https://github.com/andra-gs/Images-Format-Converter/actions/runs/52333159446
+
+
+## 2026-12-28 — Phase 10.7 complete mock UI QA checklist prepared
+
+- Added `docs/PHASE_10_7_UI_QA.md` covering document selection, mock progress, synthetic preview/download, result cleanup, error messaging, keyboard accessibility, responsive layouts, light/dark themes, production isolation, and regression checks for existing workspaces.
+- The checklist distinguishes errors that can be triggered by the mock from error-code messages covered by unit tests. No undocumented test-only API options were added.
+- Real-browser QA has not been run. Phase 10.7 remains pending until the checklist is executed and its QA record is filled with actual browser/device observations.
