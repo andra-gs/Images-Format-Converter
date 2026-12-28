@@ -43,7 +43,12 @@ export class DocxConversionError extends Error {
 
 const emitProgress = (callback, stage, message) => {
   try {
-    callback?.({ stage, message, progress: null });
+    const callbackResult = callback?.({ stage, message, progress: null });
+    // A rejected async callback is isolated just like a synchronous throw.
+    // Do not await it or allow consumer UI code to control the conversion.
+    if (callbackResult && typeof callbackResult.then === "function") {
+      Promise.resolve(callbackResult).catch(() => {});
+    }
   } catch {
     // Consumer progress callbacks must never interrupt conversion.
   }
@@ -140,56 +145,70 @@ export async function convertDocxToPdf(file, options = {}) {
 
   const startedAt = globalThis.performance?.now?.() ?? Date.now();
   let stage = "validating-input";
-  emitProgress(options.onProgress, stage, "Validating the selected DOCX file.");
-  await validateInput(file);
 
-  stage = "checking-runtime";
-  emitProgress(options.onProgress, stage, "Checking browser runtime support.");
-  await new Promise((resolve) => setTimeout(resolve, 140));
+  try {
+    emitProgress(options.onProgress, stage, "Validating the selected DOCX file.");
+    await validateInput(file);
 
-  stage = "loading-engine";
-  emitProgress(options.onProgress, stage, "Preparing the UI prototype mock.");
-  await new Promise((resolve) => setTimeout(resolve, 140));
+    stage = "checking-runtime";
+    emitProgress(options.onProgress, stage, "Checking browser runtime support.");
+    await new Promise((resolve) => setTimeout(resolve, 140));
 
-  stage = "converting";
-  emitProgress(options.onProgress, stage, "Simulating DOCX-to-PDF conversion.");
-  await new Promise((resolve) => setTimeout(resolve, 140));
+    stage = "loading-engine";
+    emitProgress(options.onProgress, stage, "Preparing the UI prototype mock.");
+    await new Promise((resolve) => setTimeout(resolve, 140));
 
-  stage = "validating-output";
-  emitProgress(options.onProgress, stage, "Checking the simulated PDF output.");
-  const blob = createSyntheticPdf();
-  const signature = new Uint8Array(await blob.slice(0, 5).arrayBuffer());
-  if (blob.size === 0 || String.fromCharCode(...signature) !== "%PDF-") {
+    stage = "converting";
+    emitProgress(options.onProgress, stage, "Simulating DOCX-to-PDF conversion.");
+    await new Promise((resolve) => setTimeout(resolve, 140));
+
+    stage = "validating-output";
+    emitProgress(options.onProgress, stage, "Checking the simulated PDF output.");
+    const blob = createSyntheticPdf();
+    const signature = new Uint8Array(await blob.slice(0, 5).arrayBuffer());
+    if (blob.size === 0 || String.fromCharCode(...signature) !== "%PDF-") {
+      throw new DocxConversionError(
+        "INVALID_PDF_OUTPUT",
+        stage,
+        "The mock did not produce a PDF-like output."
+      );
+    }
+
+    const durationMs = Math.max(
+      0,
+      Math.round((globalThis.performance?.now?.() ?? Date.now()) - startedAt)
+    );
+    const fileName = safePdfFileName(file.name);
+
+    const result = {
+      blob,
+      fileName,
+      input: {
+        fileName: safeSourceBaseName(file.name),
+        size: file.size
+      },
+      output: {
+        size: blob.size
+      },
+      engine: {
+        name: "UI mock (not a conversion engine)",
+        version: "phase-10.1"
+      },
+      durationMs
+    };
+
+    stage = "completed";
+    emitProgress(options.onProgress, stage, "Prototype conversion simulation completed.");
+    return result;
+  } catch (error) {
+    if (error instanceof DocxConversionError) throw error;
+
+    const code = stage === "converting" ? "CONVERSION_FAILED" : "INTERNAL_ERROR";
     throw new DocxConversionError(
-      "INVALID_PDF_OUTPUT",
+      code,
       stage,
-      "The mock did not produce a PDF-like output."
+      "The conversion simulation could not be completed.",
+      { cause: error }
     );
   }
-
-  const durationMs = Math.max(
-    0,
-    Math.round((globalThis.performance?.now?.() ?? Date.now()) - startedAt)
-  );
-  const fileName = safePdfFileName(file.name);
-
-  stage = "completed";
-  emitProgress(options.onProgress, stage, "Prototype conversion simulation completed.");
-
-  return {
-    blob,
-    fileName,
-    input: {
-      fileName: file.name,
-      size: file.size
-    },
-    output: {
-      size: blob.size
-    },
-    engine: {
-      name: "UI mock (not a conversion engine)",
-      version: "phase-10.1"
-    },
-    durationMs
-  };
 }
