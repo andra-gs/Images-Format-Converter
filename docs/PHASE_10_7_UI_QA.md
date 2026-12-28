@@ -7,14 +7,14 @@
 
 ## 1. Prepare the application
 
-- [ ] Check out and pull the latest `phase-10-docx-ui` branch.
-- [ ] Run `npm ci`.
-- [ ] Run `npm test`.
-- [ ] Run `npm run build`.
-- [ ] Run `npm run dev`.
-- [ ] Open the local Vite application.
-- [ ] Confirm the development-only DOCX to PDF workspace is available in development.
-- [ ] Confirm the production build does not expose DOCX navigation or a supported-format entry.
+- [x] Check out and pull the latest `phase-10-docx-ui` branch.
+- [x] Run `npm ci`.
+- [x] Run `npm test`.
+- [x] Run `npm run build`.
+- [x] Run `npm run dev`.
+- [x] Open the local Vite application.
+- [x] Confirm the development-only DOCX to PDF workspace is available in development.
+- [x] Confirm the production build does not expose DOCX navigation or a supported-format entry.
 
 ## 2. Document selection and validation
 
