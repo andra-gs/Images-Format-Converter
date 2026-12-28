@@ -195,3 +195,10 @@ If no candidate passes, record a No-Go decision and defer DOCX-to-PDF. Do not ad
 - [ ] Record the Go/No-Go decision before production implementation.
 
 **No application dependency, production source code, or production UI has been changed by this research checkpoint.** The isolated harness and its runtime download script are research tooling only. Their browser execution remains pending.
+
+
+### 2026-12-28 — Phase 10 fixture/reference-PDF test deferred
+- Status: Deferred by owner due to an unresolved local testing obstacle.
+- The Word-exported reference-PDF and fixture fidelity comparison step is paused. No fixture fidelity result or Word-equivalence claim is made.
+- This pause does not change the LibreOffice WASM candidate's research status and does not constitute a Go/No-Go decision.
+- Continue work that does not depend on reference PDFs, including API contract refinement and independent runtime feasibility checks.
