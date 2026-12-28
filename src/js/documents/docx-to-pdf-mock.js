@@ -54,6 +54,17 @@ const emitProgress = (callback, stage, message) => {
   }
 };
 
+const safeSourceBaseName = (sourceName) => {
+  const basename = String(sourceName || "")
+    .replace(/\\\\/g, "/")
+    .split("/")
+    .pop()
+    .replace(/[<>:"|?*\\u0000-\\u001f\\u007f]/g, "_")
+    .trim();
+
+  return basename || "converted-document.docx";
+};
+
 const safePdfFileName = (sourceName) => {
   const basename = String(sourceName || "")
     .split(/[\\/]/)
