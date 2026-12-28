@@ -779,15 +779,15 @@ Phase 8 and Phase 9 are complete and integrated into `main`. The following Phase
 - Evaluate the local DOCX rendering candidate and its browser/runtime requirements.
 - Build a representative DOCX fixture corpus and reference PDFs covering fonts, margins, headings, tables, images, headers/footers, page breaks, lists, and embedded objects.
 - Compare engine output against reference rendering. Record compatibility, bundle size, memory, browser support, performance, local-only behavior, cleanup, and licensing.
-- Make a joint Go/No-Go recommendation with Farrel. Draft and finalize the production API contract only after feasibility evidence is reviewed.
+- Make the Go/No-Go recommendation from documented feasibility evidence. Farrel's availability or review is not a prerequisite for continuing the experimental UI work. Finalize the production API contract only after the feasibility gate.
 
-**Farrel (FarrelPtrv), experimental workflow UI**
+**Andra (andra-gs), experimental workflow UI (workstream handover from FarrelPtrv)**
 - **10.1 — UI Foundation & Mock API:** **Complete; PR #18 remains Draft with review deferred until 10.1–10.7 are complete.** Established an isolated mock `convertDocxToPdf()` contract, progress stages, result shape, typed errors, and focused tests. Owner-reported verification: `npm test` 235/235 passed, `npm run build` succeeded, and browser smoke checks confirmed existing production workflows remain unaffected. Not merged into `main`.
 - **10.2 — Document Selection & Validation:** **Complete.** Single-file DOCX picker/dropzone, basic validation feedback, replacement, and removal; owner-reported automated tests, build, and browser QA passed.
 - **10.3 — Conversion Workflow & Progress:** **Complete.** Stage messaging, indeterminate progress, duplicate-run prevention, and disabled file mutations during conversion. Owner-reported automated tests, build, and browser QA passed; reported Lucide icon warnings were corrected and rechecked. No Cancel control.
 - **10.4 — PDF Preview:** **Complete; owner confirmed automated tests, production build, and browser QA passed.** The mock PDF is validated and displayed in an embedded viewer, clearly labeled as synthetic, with an open-in-new-tab fallback and preview Object URL cleanup. No download action or production engine integration was added.
 - **10.5 — Result Management & Cleanup:** implementation committed; owner verification pending. Add a download link for the synthetic PDF using the preview Blob URL, a clear-result action that preserves the selected DOCX, and coordinated Object URL cleanup/recreation.
-- **10.6 — Error Handling & UI Refinement:** map proposed error codes to user-facing messages and refine responsive, keyboard, light/dark behavior.
+- **10.6 — Error Handling & UI Refinement:** initial implementation committed by Andra. Added a centralized safe error-message map, failed-stage UI state, keyboard access to the drop area, async progress-callback isolation, safe filename metadata, and structural DOCX package checks. Automated tests, build, and browser QA are pending.
 - **10.7 — Prototype Integration & UI QA:** verify the complete mock workflow and document its limitations.
 
 **Prototype boundary:** 10.1–10.7 are experimental UI work only. Keep the prototype out of production navigation and the supported-format registry. Do not integrate a real engine, claim document fidelity, or begin production UI integration before the joint Go decision and final API approval.
@@ -859,8 +859,8 @@ Create branches from latest main when each phase starts. Names are conventions, 
 ### Working agreement
 1. Confirm scope, acceptance criteria, branches, and shared files before each phase.
 2. Andra owns engines, contracts, validation, resource limits, and core tests. Farrel owns UI, interactions, and UI-engine integration.
-3. Agree on API signatures, input/output shapes, progress/cancellation, errors, and resource ownership before parallel work.
-4. Farrel may build against documented mocks while Andra builds the engine. Replace mocks only after the real contract is agreed.
+3. Andra maintains the working API contract and mock implementation while the experimental UI is developed. Production API behavior remains subject to the feasibility gate.
+4. The UI prototype uses the documented mock. Replace it with a real engine only after the Go decision and production contract are approved.
 5. Merge engine PR first. Farrel updates the UI branch from latest main before integration.
 6. Merge one PR at a time, then rerun full tests, build, and end-to-end browser checks.
 7. Keep all document content local. Never upload document bytes, rendered pages, extracted text, or metadata.
