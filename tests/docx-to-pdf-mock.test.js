@@ -51,6 +51,16 @@ test("progress callback exceptions do not interrupt the mock operation", async (
   assert.equal(result.blob.type, "application/pdf");
 });
 
+test("async progress callback rejection does not interrupt the mock operation", async () => {
+  const result = await convertDocxToPdf(makeDocx(), {
+    async onProgress() {
+      throw new Error("consumer callback rejection");
+    }
+  });
+
+  assert.equal(result.blob.type, "application/pdf");
+});
+
 test("mock rejects a non-File input", async () => {
   await assert.rejects(
     convertDocxToPdf(new Blob(["not a file"])),
@@ -92,4 +102,5 @@ test("mock rejects unsupported options and invalid progress callbacks", async ()
 test("mock returns a safe PDF basename for path-like source names", async () => {
   const result = await convertDocxToPdf(makeDocx("../private/report.docx"));
   assert.equal(result.fileName, "report.pdf");
+  assert.equal(result.input.fileName, "report.docx");
 });
