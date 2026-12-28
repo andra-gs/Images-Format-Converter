@@ -3,6 +3,7 @@ import "../../styles/main.css";
 import "../../styles/docx-to-pdf-prototype.css";
 import { inspectDocxFile } from "../documents/docx-file-validator.js";
 import { convertDocxToPdf, DOCX_CONVERSION_STAGES } from "../documents/docx-to-pdf-mock.js";
+import { getDocxConversionErrorMessage } from "../documents/docx-conversion-error-messages.js";
 
 const root = document.querySelector("#docx-prototype-root");
 if (!root) throw new Error("DOCX prototype root was not found.");
@@ -111,20 +112,6 @@ let selectedFile = null;
 let validationToken = 0;
 let validating = false;
 let converting = false;
-
-const USER_ERROR_MESSAGES = Object.freeze({
-  INVALID_FILE: "The selected file is not a valid DOCX document. Check the file and try again.",
-  UNSUPPORTED_BROWSER: "This browser does not support the required conversion runtime.",
-  RUNTIME_ASSET_MISSING: "A required local conversion component is missing.",
-  RUNTIME_INIT_FAILED: "The conversion runtime could not be initialized.",
-  CONVERSION_FAILED: "The document could not be converted. Try another DOCX file.",
-  OUTPUT_MISSING: "The conversion did not produce a PDF file.",
-  INVALID_PDF_OUTPUT: "The generated file did not pass PDF validation.",
-  TIMEOUT: "The conversion took too long and was stopped by the runtime.",
-  RESOURCE_EXHAUSTED: "The browser ran out of resources while processing this document.",
-  ENGINE_BUSY: "Another document conversion is already running.",
-  INTERNAL_ERROR: "An unexpected error interrupted the operation. Please try again."
-});
 
 const formatStage = (stage) => String(stage || "unknown")
   .split("-")
@@ -319,7 +306,7 @@ const runConversion = async () => {
     progressMessage.textContent = stage === "unknown"
       ? "The operation stopped before its stage could be identified."
       : "Stopped during " + formatStage(stage) + ".";
-    showFeedback(USER_ERROR_MESSAGES[code] + " (Code: " + code + ")", "error");
+    showFeedback(getDocxConversionErrorMessage(code) + " (Code: " + code + ")", "error");
   } finally {
     converting = false;
     convertButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5-12-7.5Z"></path></svg> Try again';
