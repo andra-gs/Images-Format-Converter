@@ -788,7 +788,7 @@ Phase 8 and Phase 9 are complete and integrated into `main`. The following Phase
 - **10.4 — PDF Preview:** **Complete; owner confirmed automated tests, production build, and browser QA passed.** The mock PDF is validated and displayed in an embedded viewer, clearly labeled as synthetic, with an open-in-new-tab fallback and preview Object URL cleanup. No download action or production engine integration was added.
 - **10.5 — Result Management & Cleanup:** implementation committed; owner verification pending. Add a download link for the synthetic PDF using the preview Blob URL, a clear-result action that preserves the selected DOCX, and coordinated Object URL cleanup/recreation.
 - **10.6 — Error Handling & UI Refinement:** initial implementation committed by Andra. Added a centralized safe error-message map, failed-stage UI state, keyboard access to the drop area, async progress-callback isolation, safe filename metadata, and structural DOCX package checks. Automated tests, build, and browser QA are pending.
-- **10.7 — Prototype Integration & UI QA:** verify the complete mock workflow and document its limitations.
+- **10.7 — Prototype Integration & UI QA:** QA checklist prepared in `docs/PHASE_10_7_UI_QA.md`; real-browser execution and the QA record remain pending.
 
 **Prototype boundary:** 10.1–10.7 are experimental UI work only. Keep the prototype out of production navigation and the supported-format registry. Do not integrate a real engine, claim document fidelity, or begin production UI integration before the joint Go decision and final API approval.
 
