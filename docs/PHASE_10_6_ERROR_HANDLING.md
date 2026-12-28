@@ -2,7 +2,7 @@
 
 **Owner:** Andra (andra-gs), taking over the experimental workflow UI workstream.  
 **Branch:** `phase-10-docx-ui`  
-**Status:** Initial implementation committed; automated tests, production build, and browser QA are pending.  
+**Status:** Initial implementation committed; GitHub Actions automated tests and production build passed. Browser QA is pending.  
 **Scope:** Development-only UI prototype using the local mock API. No real DOCX conversion or production integration.
 
 ## Objective
@@ -39,10 +39,12 @@ Make the mock workflow's error behavior consistent with the working API contract
 - `tests/docx-file-validator.test.js`
 - `tests/docx-to-pdf-mock.test.js`
 
+CI evidence: run #1 on commit `a41cb5b5498acaa7c133a3b594686a22d4dbf226`, 2026-12-28. All 246 tests passed and the Vite production build succeeded. The build retains the existing large-chunk advisory for HEIC/PDF-related assets. Browser QA remains pending.
+
 ## Verification checklist
 
-- [ ] `npm test`
-- [ ] `npm run build`
+- [x] `npm test` — GitHub Actions run #1 passed, 246/246 tests.
+- [x] `npm run build` — GitHub Actions run #1 succeeded.
 - [ ] Run the development-only DOCX workspace in a browser.
 - [ ] Verify every known error code displays its mapped user-facing message.
 - [ ] Verify an unknown error displays only the generic fallback and does not expose exception text.
