@@ -1,6 +1,6 @@
 # Phase 10 — DOCX-to-PDF API Proposal
 
-**Status:** Draft for Andra/Farrel review. This is a UI integration proposal, not an approved production API.
+**Status:** Working contract for the experimental UI mock. It is not an approved production API.
 **Branch:** `phase-10-docx-engine`
 **Engine candidate:** LibreOffice WASM `v0.2.0`
 **Scope:** One local `.docx` file to one local PDF Blob. Legacy `.doc` is unsupported.
@@ -9,7 +9,7 @@
 
 - Keep the input document, converted bytes, and output PDF on the user's device.
 - Keep the DOCX engine separate from the raster image conversion registry.
-- Give Farrel a stable shape for building the workflow UI against a mock.
+- Keep the experimental workflow UI aligned with a stable mock API shape.
 - Do not expose behavior that the current upstream runtime cannot guarantee.
 - Keep engine-specific details behind the document adapter so the candidate can be replaced after the Go/No-Go gate.
 
@@ -168,7 +168,7 @@ UI behavior:
 - Do not claim cancellation. A page/workspace close must not be presented as proof that the underlying runtime stopped.
 ## 5. UI integration responsibilities
 
-Farrel can build the workflow UI against a mock implementing this proposal:
+The experimental workflow UI uses a mock implementing this proposal:
 
 1. File selection and drag/drop for a single DOCX.
 2. File validation state and unsupported-file feedback.
@@ -199,12 +199,12 @@ Andra owns:
 
 ## 7. Approval and integration sequence
 
-1. Farrel reviews this proposal and records requested changes.
+1. Andra maintains this working contract and updates it when feasibility evidence changes the API requirements.
 2. Andra completes the runtime and fixture feasibility checks.
-3. Both owners agree on the final contract and fidelity threshold.
+3. The production contract and fidelity threshold are finalized only after the technical feasibility gate passes.
 4. Andra implements/tests the engine adapter only if the Go gate passes.
 5. Merge the engine PR first.
-6. Farrel updates the UI branch from latest `main`, replaces the mock with the approved engine API, and completes UI/browser QA.
+6. The UI branch is updated from the latest approved engine integration, the mock is replaced with the approved engine API, and UI/browser QA is completed.
 7. Do not add DOCX-to-PDF to the supported-format list until the complete release gate passes.
 
 ## 8. Current limitations
