@@ -195,7 +195,7 @@ Andra owns:
 - Does the runtime release memory after success, timeout, and failure?
 - Is there a safe, testable cancellation strategy? If not, cancellation remains unavailable.
 - Are runtime redistribution and bundled-font license obligations acceptable?
-- Does Farrel agree with the proposed progress stages, result shape, and error codes?
+- Does the mock implementation remain aligned with the documented progress stages, result shape, and error codes?
 
 ## 7. Approval and integration sequence
 
