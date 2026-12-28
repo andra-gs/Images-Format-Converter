@@ -57,4 +57,4 @@ CI evidence: run #1 on commit `a41cb5b5498acaa7c133a3b594686a22d4dbf226`, 2026-1
 
 ## Exit criteria
 
-Phase 10.5 is complete only after owner-run automated tests, production build, and browser QA pass. PR #18 remains Draft until Phase 10.7 and the complete UI QA gate are finished.
+Phase 10.5 is complete only after owner-run automated tests, production build, and browser QA pass. PR #18 was closed unmerged on 2026-12-28; a new PR will be created after Phase 10.7 and final QA until Phase 10.7 and the complete UI QA gate are finished.
