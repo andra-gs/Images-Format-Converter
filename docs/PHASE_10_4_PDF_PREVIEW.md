@@ -50,4 +50,4 @@ The PDF is generated entirely by the local mock. It is not converted from, deriv
 
 ## Exit criteria
 
-Phase 10.4 is complete only after owner-run automated tests, production build, and browser QA pass. PR #18 remains Draft until Phase 10.7 and the complete UI QA gate are finished.
+Phase 10.4 is complete only after owner-run automated tests, production build, and browser QA pass. PR #18 was closed unmerged on 2026-12-28; a new PR will be created after Phase 10.7 and final QA until Phase 10.7 and the complete UI QA gate are finished.
