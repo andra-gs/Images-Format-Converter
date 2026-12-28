@@ -1830,3 +1830,14 @@ Add newest entries first.
 - **Verification:** no local checkout is available in this environment, so `npm test`, `npm run build`, and browser QA have not been run here. The new GitHub Actions workflow was added, but no workflow run was returned at the time of this entry. Do not mark Phase 10.5 or 10.6 complete until the test/build and browser checks pass.
 - **Scope boundary:** the UI still uses a synthetic PDF mock. No real DOCX content is converted; no LibreOffice WASM integration, production navigation, supported-format registry change, or Cancel control was added.
 - **Next:** verify the GitHub Actions run, fix any test/build failures, then complete the Phase 10.5 and 10.6 browser checks before starting the final Phase 10.7 UI QA pass.
+
+
+## 2026-12-28 — Phase 10.5–10.6 automated verification passed
+
+- GitHub Actions workflow `Phase 10 DOCX UI prototype validation` run #1 completed successfully on commit `a41cb5b5498acaa7c133a3b594686a22d4dbf226`.
+- `npm ci`: passed.
+- `npm test`: 246/246 passed, 0 failed, 0 cancelled.
+- `npm run build`: passed. Vite retained its existing advisory for large HEIC/PDF-related chunks; the warning did not fail the build.
+- This CI run includes the Phase 10.5 result-management implementation and Phase 10.6 source/test changes. Later commits in this workstream updated documentation only.
+- Phase 10.5 and 10.6 browser QA remains pending. Do not mark either subphase fully complete until the preview/download, cleanup, error-state, keyboard, and existing-workspace regression checks pass in a real browser.
+- Workflow run: https://github.com/andra-gs/Images-Format-Converter/actions/runs/52333159446
