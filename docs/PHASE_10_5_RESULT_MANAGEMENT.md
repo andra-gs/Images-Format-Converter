@@ -1,6 +1,6 @@
 # Phase 10.5 — Result Management and Resource Cleanup
 
-**Owner:** FarrelPtrv  
+**Owner:** Andra (andra-gs), following workstream handover.  
 **Branch:** `phase-10-docx-ui`  
 **Status:** Implementation committed; automated verification, production build, and browser QA are pending owner execution.  
 **Scope:** Development-only DOCX prototype using the local mock API. The downloadable PDF is synthetic, not converted DOCX content.
