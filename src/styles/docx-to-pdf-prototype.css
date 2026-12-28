@@ -97,3 +97,17 @@
   .docx-result-actions { align-items: stretch; flex-direction: column; }
   .docx-download-button, .docx-clear-result-button { width: 100%; }
 }
+
+/* Phase 10.6 — explicit failure state for the current progress stage. */
+.docx-stage-list li[data-state="failed"] {
+  color: var(--color-danger);
+  font-weight: 750;
+}
+.docx-stage-list li[data-state="failed"]::before {
+  content: "×";
+  color: var(--color-danger);
+}
+.docx-upload:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
