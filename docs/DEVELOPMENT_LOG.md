@@ -1763,3 +1763,14 @@ Add newest entries first.
 - This result confirms basic DOCX-to-PDF conversion for one test document. It does not establish Word layout fidelity, compatibility across browsers, privacy/network behavior, memory safety, or reliable cleanup.
 - QA record: `docs/PHASE_10_RUNTIME_HARNESS_QA.md`.
 - Next: test a representative DOCX with tables, images, headers/footers, page breaks, and non-default fonts; capture browser/runtime measurements and compare the PDF against an independently exported reference PDF.
+
+
+### 2026-12-28 — Phase 10 DOCX API proposal revised after UI review
+- Status: Draft contract revised on `phase-10-docx-engine`; final agreement remains pending.
+- Incorporated Farrel's review: explicit `File` and options types, progress-callback failure isolation, fixed progress-stage order, and a `completed` event only after validated output.
+- Clarified end-to-end `durationMs`, safe basename-only output naming, typed error stages, upstream exception normalization, and separation of `TIMEOUT` from `RESOURCE_EXHAUSTED`.
+- Strengthened input validation beyond extension/MIME checks and specified readable-PDF validation rather than MIME/signature-only checks.
+- Documented the upstream timeout boundary as requiring verification against the pinned wrapper, and marked cleanup/reclamation behavior after success, failure, and timeout as unverified until tested.
+- Recorded the fixture/reference-PDF fidelity step as deferred by the owner due to a local testing obstacle. No fidelity or production-readiness claim is made.
+- No production conversion engine, dependency, UI integration, or supported-format registry change was made.
+- Next: ask Farrel to review the revised draft; continue independent feasibility checks that do not depend on reference PDFs.
