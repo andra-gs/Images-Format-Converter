@@ -58,7 +58,7 @@ const safeSourceBaseName = (sourceName) => {
   const basename = String(sourceName || "")
     .split(String.fromCharCode(92)).pop()
     .split("/").pop()
-    .replace(/[<>:"|?*\\u0000-\\u001f\\u007f]/g, "_")
+    .replace(/[<>:"|?*\u0000-\u001f]/g, "_")
     .trim();
 
   return basename || "converted-document.docx";
